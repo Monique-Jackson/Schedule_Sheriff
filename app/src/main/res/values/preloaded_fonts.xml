@@ -4,13 +4,8 @@
         <item>@font/inter_bold</item>
         <item>@font/inter_extrabold</item>
         <item>@font/inter_medium</item>
-        <item>@font/lato</item>
-        <item>@font/lato_bold</item>
         <item>@font/poppins</item>
         <item>@font/poppins_bold</item>
-        <item>@font/poppins_medium</item>
         <item>@font/poppins_semibold</item>
-        <item>@font/rubik_bold</item>
-        <item>@font/rye</item>
     </array>
 </resources>

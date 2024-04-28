@@ -7,57 +7,51 @@
     android:background="@drawable/background_schedulesheriff"
     tools:context=".ui.TrophyPath.TrophyPathFragment">
 
-    <ScrollView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-
-
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:text="Trophy Path"
+        style="@style/TxtTitleLight"
+        android:textAlignment="center"/>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
         <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="10dp"
-                android:text=""
-                style="@style/TxtTitleLight"
-                android:textAlignment="center"/>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="800dp"
-                android:orientation="horizontal">
+            android:layout_width="60dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_gravity="bottom">
+            <ImageView
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:layout_marginTop="100dp"
 
 
+                android:layout_marginBottom="-1dp"
 
-                <LinearLayout
-                    android:layout_width="60dp"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:layout_gravity="bottom">
-                    <ImageView
-                        android:id="@+id/TrophyBar"
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
-                        android:layout_marginTop="600dp"
-                        android:layout_marginBottom="-1dp"
-                        android:background="@drawable/trophy_solid"
-                        android:backgroundTint="#D1B000"/>
-                    <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="687dp"
-                        android:layout_marginStart="13dp"
-                        android:layout_weight="2"
-                        android:background="@color/PrimaryGreen"
+                android:background="@drawable/trophy_solid"
+                android:backgroundTint="#D1B000"/>
 
-                        />
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/trophy_path__1_">
 
-                </LinearLayout>
-            </LinearLayout>
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="687dp"
+                android:layout_marginStart="13dp"
+                android:layout_weight="2"
+                android:background="@color/PrimaryGreen"
+
+                />
         </LinearLayout>
-    </ScrollView>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/trophy_path__1_">
+
+        </LinearLayout>
+    </LinearLayout>
+
+
+
+
 </LinearLayout>

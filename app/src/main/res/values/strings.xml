@@ -10,9 +10,9 @@
     <string name="Shedule_Sheriff">
         SCHEDULE SHERIFF
     </string>
-    <!--string name="password"> Password </string-->
-    <string name="password"> Password@01 </string>
-
+    <string name="password">
+        Password
+    </string>
     <string name="NoAccount_Text">
         Don\'t have an account yet?
     </string>
@@ -37,7 +37,7 @@
         New Task
     </string>
     <string name="newTask_example">
-        Enter Name/Title of Task
+        Mobile App Interface Optimization
     </string>
 
 
@@ -45,7 +45,7 @@
         Task Description
     </string>
     <string name="taskDesc_example">
-        Enter Task Description
+        Optimize the user interface for our mobile app, ensuring a seamless and delightful user experience. Consider incorporating user feedback and modern design trends to enhance usability and aesthetics.
     </string>
 
 
@@ -63,7 +63,7 @@
         Deadline
     </string>
     <string name="deadline_example">
-        Select Date
+        October 15, 2023
     </string>
 
     <string name="times_string">
@@ -73,9 +73,11 @@
         Start:
     </string>
     <string name="am_example">
-        Select Time
+        02:30
     </string>
-
+    <string name="am_string">
+        a.m.
+    </string>
 
 
     <string name="picture">
@@ -111,11 +113,8 @@
     </string>
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
     <string name="howdy_there">Howdy, there!</string>
-    <!--string name="username">Username</string-->
     <string name="username">Username</string>
-
-    <string name="title_activity_timer">Timer</string>
-    <string name="create_a_pa">Create a password (must be 10 characters)</string>
+    <string name="create_a_pa">Create a password (must be 8 characters)</string>
     <string name="confirm_pas">Confirm password</string>
     <string name="repeat_pass">Repeat password</string>
     <string name="good_mornin">Good morning Sedrick!</string>
@@ -130,29 +129,4 @@
     </string-array>
     <string name="title_activity_sign_up">SignUpActivity</string>
     <string name="title_activity_main">MainActivity</string>
-    <string name="sedrick">Sedrick</string>
-    <string name="progress">Progress</string>
-    <string name="daily_time_goals">Daily Time Goals</string>
-    <string name="min">Min:</string>
-    <string name="minimum_hours">e.g. 2</string>
-    <string name="max">Max:</string>
-    <string name="maximum_hours">e.g. 16</string>
-    <string name="edit_profile_name">Edit profile name</string>
-    <string name="available_themes">Available Themes</string>
-    <string name="trophies">Trophies</string>
-    <string name="number_of_trophies">Number of trophies collected:</string>
-    <string name="outlaw">Outlaw</string>
-    <string name="citizen">Citizen</string>
-    <string name="bar_keep">Bar Keep</string>
-    <string name="cowboy">Cowboy</string>
-    <string name="save">Save</string>
-    <string name="activity_timer">00:00:00</string>
-    <string-array name="avatar_names">
-            <item>Mushroom Mike</item>
-            <item>Hungry Henry</item>
-        <item>Sally the Seal</item>
-        <item>Love Holster</item>
-        <item>Mushroom Gal</item>
-    </string-array>
-    <string name="notifications_title">Notifications</string>
 </resources>

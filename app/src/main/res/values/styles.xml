@@ -10,7 +10,7 @@
     </style>
     <style name="password">
         <item name="android:textSize">20sp</item>
-        <item name="android:textColor">#E69B84</item>
+        <item name="android:textColor">#FFFEF7</item>
     </style>
     <style name="NoAccount_Style">
         <item name="android:textSize">12sp</item>
@@ -73,9 +73,5 @@
         <item name="android:indeterminateDrawable">@android:drawable/progress_indeterminate_horizontal</item>
         <item name="android:minWidth">1dip</item>
         <item name="android:maxWidth">12dip</item>
-    </style>
-    <style name="SpinnerStyle" parent="Widget.AppCompat.Spinner">
-        <item name="android:background">@drawable/spinner_background</item>
-        <item name="android:padding">8dp</item>
     </style>
 </resources>
