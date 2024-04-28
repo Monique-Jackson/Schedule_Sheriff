@@ -1,6 +1,132 @@
 <resources>
-    <string name="app_name">ScheduleSheriff_ST10096757_Part_2</string>
+    <string name="app_name">Schedule_Sheriff</string>
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
     <string name="title_notifications">Notifications</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+
+    <!-- monique Text !-->
+    <string name="Shedule_Sheriff">
+        SCHEDULE SHERIFF
+    </string>
+    <string name="password">
+        Password
+    </string>
+    <string name="NoAccount_Text">
+        Don\'t have an account yet?
+    </string>
+    <string name="btnLogin">
+        Login
+    </string>
+
+    <string name="cn_string">
+        Create new task
+    </string>
+
+    <string name="sd_string">
+        Save to draft
+    </string>
+
+    <string name="star_string">
+        *
+    </string>
+
+
+    <string name="newTask_string">
+        New Task
+    </string>
+    <string name="newTask_example">
+        Mobile App Interface Optimization
+    </string>
+
+
+    <string name="newDesc_string">
+        Task Description
+    </string>
+    <string name="taskDesc_example">
+        Optimize the user interface for our mobile app, ensuring a seamless and delightful user experience. Consider incorporating user feedback and modern design trends to enhance usability and aesthetics.
+    </string>
+
+
+    <string name="category_string">
+        Category
+    </string>
+    <string name="category_example">
+        App Enhancements
+    </string>
+    <string name="newCategory_string">
+        Add new category
+    </string>
+
+    <string name="deadline_string">
+        Deadline
+    </string>
+    <string name="deadline_example">
+        October 15, 2023
+    </string>
+
+    <string name="times_string">
+        Times
+    </string>
+    <string name="start">
+        Start:
+    </string>
+    <string name="am_example">
+        02:30
+    </string>
+    <string name="am_string">
+        a.m.
+    </string>
+
+
+    <string name="picture">
+        Picture
+    </string>
+    <string name="add">
+        +
+    </string>
+
+    <string name="create_new_btn">
+        Create new task
+    </string>
+    <string name="title_activity_login">LoginActivity</string>
+    <!-- Mike Strings -->
+    <string name="create_new_">Create New Category</string>
+    <string name="good_morning">Hello Sedrick</string>
+    <string name="Date">23/04/2024</string>
+    <string name="CategoryHrs">10 Hours Spent</string>
+    <string name="title_activity_settings">SettingsActivity</string>
+
+    <!-- Preference Titles -->
+    <string name="messages_header">Messages</string>
+    <string name="sync_header">Sync</string>
+
+    <!-- Messages Preferences -->
+    <string name="signature_title">Your signature</string>
+    <string name="reply_title">Default reply action</string>
+
+    <!-- Sync Preferences -->
+    <string name="sync_title">Sync email periodically</string>
+    <string name="attachment_title">Download incoming attachments</string>
+    <string name="attachment_summary_on">Automatically download attachments for incoming emails
+    </string>
+    <string name="attachment_summary_off">Only download attachments when manually requested</string>
+    <string name="howdy_there">Howdy, there!</string>
+    <string name="username">Username</string>
+    <string name="create_a_pa">Create a password (must be 8 characters)</string>
+    <string name="confirm_pas">Confirm password</string>
+    <string name="repeat_pass">Repeat password</string>
+    <string name="good_mornin">Good morning Sedrick!</string>
+    <string name="sept_2024">21 Sept, 2024</string>
+    <string name="menu">dropDownMenuExample</string>
+    <string-array name="date_selection">
+        <item>Today</item>
+        <item>Week</item>
+        <item>Month</item>
+        <item>Year</item>
+        <item>All</item>
+    </string-array>
+    <string name="title_activity_sign_up">SignUpActivity</string>
+    <string name="title_activity_main">MainActivity</string>
 </resources>

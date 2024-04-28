@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto layout, variables, and unit scale are not yet supported -->
+<vector
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:aapt="http://schemas.android.com/aapt"
+android:width="128dp"
+android:height="25dp"
+android:viewportWidth="128"
+android:viewportHeight="25"
+    >
+<group>
+    <clip-path
+        android:pathData="M12 0H116C122.627 0 128 5.37258 128 12V13C128 19.6274 122.627 25 116 25H12C5.37258 25 0 19.6274 0 13V12C0 5.37258 5.37258 0 12 0Z"
+        />
+    <path
+        android:pathData="M0 0V25H128V0"
+        android:fillColor="#233F22"
+        />
+</group>
+</vector>

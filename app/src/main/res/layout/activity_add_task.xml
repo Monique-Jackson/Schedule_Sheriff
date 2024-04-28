@@ -1,0 +1,517 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".AddTaskActivity">
+    <View
+        android:id="@+id/wild_west_b"
+        android:layout_width="414dp"
+        android:layout_height="344dp"
+        android:background="@drawable/new_task_bg" />
+
+    <RelativeLayout
+        android:id="@+id/frame_42731"
+        android:layout_width="361dp"
+        android:layout_height="59dp"
+        android:layout_marginLeft="25dp"
+        android:layout_marginTop="40dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/backArrow"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_alignParentLeft="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/arrow_left" />
+
+            <TextView
+                android:id="@+id/createNew"
+                android:layout_width="199dp"
+                android:layout_height="23dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="25dp"
+                android:fontFamily="@font/poppins"
+                android:gravity="bottom"
+                android:text="@string/cn_string"
+                android:textAppearance="@style/cn_style" />
+
+            <TextView
+                android:id="@+id/saveDraft"
+                android:layout_width="109dp"
+                android:layout_height="17dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/poppins"
+                android:gravity="center_horizontal|bottom"
+                android:lineSpacingExtra="-1sp"
+                android:text="@string/sd_string"
+                android:textAppearance="@style/sd_style"
+                android:textColor="#EDF4ED"
+                android:textSize="12sp" />
+            <!--Might just hard code the size, color and string of this stuff-->
+        </LinearLayout>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/dataFrame"
+        android:layout_width="match_parent"
+        android:layout_height="825dp"
+        android:layout_alignParentLeft="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="135dp"
+        android:background="@drawable/data_frame" >
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" >
+
+                <View
+                    android:id="@+id/rectangle"
+                    android:layout_width="40dp"
+                    android:layout_height="4dp"
+                    android:layout_marginLeft="180dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/rectangle" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/star_taskName"
+                        android:layout_width="10dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="25dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/star_string"
+                        android:textAppearance="@style/star_style"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_taskName"
+                        android:layout_width="100dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/newTask_string"
+                        android:textAppearance="@style/newTask_style" />
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/taskName_frame"
+                    android:layout_width="379dp"
+                    android:layout_height="40dp"
+                    android:layout_marginLeft="15dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/task_name_frame" >
+
+                    <EditText
+                        android:id="@+id/et_taskName"
+                        android:layout_width="313dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="5dp"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="bottom"
+                        android:lineSpacingExtra="-1sp"
+                        android:text="@string/newTask_example"
+                        android:textAppearance="@style/editText_style" />
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/star_taskDesc"
+                        android:layout_width="10dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="25dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/star_string"
+                        android:textAppearance="@style/star_style"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_taskDesc"
+                        android:layout_width="100dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/newDesc_string"
+                        android:textAppearance="@style/newTask_style" />
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/taskDesc_frame"
+                    android:layout_width="379dp"
+                    android:layout_height="124dp"
+                    android:layout_marginLeft="15dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/task_desc_frame">
+
+                    <EditText
+                        android:id="@+id/tb_decs"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="bottom"
+                        android:lineSpacingExtra="-1sp"
+                        android:text="@string/taskDesc_example"
+                        android:textAppearance="@style/editText_style" />
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/star_category"
+                        android:layout_width="10dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="25dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/star_string"
+                        android:textAppearance="@style/star_style"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_category"
+                        android:layout_width="229dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/category_string"
+                        android:textAppearance="@style/newTask_style" />
+
+                    <ImageButton
+                        android:id="@+id/btn_newCategory"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/new_category_frame"
+                        android:text="@string/btnLogin"
+                        android:textAppearance="@style/btnStyle"/>
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/category_frame"
+                    android:layout_width="379dp"
+                    android:layout_height="40dp"
+                    android:layout_marginLeft="15dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/task_name_frame" >
+
+                    <EditText
+                        android:id="@+id/et_category"
+                        android:layout_width="313dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="5dp"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="bottom"
+                        android:lineSpacingExtra="-1sp"
+                        android:text="@string/category_example"
+                        android:textAppearance="@style/editText_style" />
+                    <!--Needs to be a dropdown menu that displays the categories-->
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/star_deadline"
+                        android:layout_width="10dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="25dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/star_string"
+                        android:textAppearance="@style/star_style"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_deadline"
+                        android:layout_width="100dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/deadline_string"
+                        android:textAppearance="@style/newTask_style" />
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/deadline_frame"
+                    android:layout_width="379dp"
+                    android:layout_height="40dp"
+                    android:layout_marginLeft="15dp"
+                    android:layout_marginTop="5dp"
+                    android:background="@drawable/task_name_frame" >
+
+                    <EditText
+                        android:id="@+id/et_deadline"
+                        android:layout_width="313dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginLeft="5dp"
+                        android:fontFamily="@font/poppins"
+                        android:gravity="bottom"
+                        android:lineSpacingExtra="-1sp"
+                        android:text="@string/deadline_example"
+                        android:textAppearance="@style/editText_style" />
+
+                    <!--Needs to be a dropdown menu with a calendar -->
+                </RelativeLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <TextView
+                        android:id="@+id/star_times"
+                        android:layout_width="10dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="25dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/star_string"
+                        android:textAppearance="@style/star_style"
+                        android:textSize="15sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_times"
+                        android:layout_width="100dp"
+                        android:layout_height="18dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginTop="5dp"
+                        android:gravity="bottom"
+                        android:text="@string/times_string"
+                        android:textAppearance="@style/newTask_style" />
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/times_frame"
+                    android:layout_width="match_parent"
+                    android:layout_height="132dp"
+                    android:clipToOutline="true" >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/start"
+                            android:layout_width="46dp"
+                            android:layout_height="18dp"
+                            android:layout_marginLeft="30dp"
+                            android:layout_marginTop="31dp"
+                            android:gravity="bottom"
+                            android:text="@string/start"
+                            android:textAppearance="@style/newTask_style" />
+
+                        <RelativeLayout
+                            android:id="@+id/start_frame"
+                            android:layout_width="192dp"
+                            android:layout_height="46dp"
+                            android:layout_marginLeft="30dp"
+                            android:layout_marginTop="17dp"
+                            android:background="@drawable/times_frame">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal">
+
+                                <EditText
+                                    android:id="@+id/et_am"
+                                    android:layout_width="75dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginLeft="10dp"
+                                    android:gravity="center_horizontal|bottom"
+                                    android:lineSpacingExtra="-1sp"
+                                    android:text="@string/am_example"
+                                    android:textAppearance="@style/newTask_style" />
+
+                                <RelativeLayout
+                                    android:id="@+id/am_frame"
+                                    android:layout_width="77dp"
+                                    android:layout_height="25dp"
+                                    android:layout_marginLeft="20dp"
+                                    android:background="@drawable/am_frame"
+                                    android:clipToOutline="true">
+
+                                    <TextView
+                                        android:id="@+id/a.m."
+                                        android:layout_width="46dp"
+                                        android:layout_height="18dp"
+                                        android:layout_marginLeft="10dp"
+                                        android:lineSpacingExtra="-3sp"
+                                        android:text="@string/am_string"
+                                        android:textAppearance="@style/newTask_style" />
+                                    <!--This needs to be a drop down-->
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/end"
+                            android:layout_width="46dp"
+                            android:layout_height="18dp"
+                            android:layout_marginLeft="30dp"
+                            android:layout_marginTop="31dp"
+                            android:gravity="bottom"
+                            android:text="@string/start"
+                            android:textAppearance="@style/newTask_style" />
+
+                        <RelativeLayout
+                            android:id="@+id/end_frame"
+                            android:layout_width="192dp"
+                            android:layout_height="46dp"
+                            android:layout_marginLeft="30dp"
+                            android:layout_marginTop="17dp"
+                            android:background="@drawable/times_frame">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:orientation="horizontal">
+
+                                <EditText
+                                    android:id="@+id/et_pm"
+                                    android:layout_width="75dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_marginLeft="10dp"
+                                    android:gravity="center_horizontal|bottom"
+                                    android:lineSpacingExtra="-1sp"
+                                    android:text="@string/am_example"
+                                    android:textAppearance="@style/newTask_style" />
+
+                                <RelativeLayout
+                                    android:id="@+id/pm_frame"
+                                    android:layout_width="77dp"
+                                    android:layout_height="25dp"
+                                    android:layout_marginLeft="20dp"
+                                    android:background="@drawable/am_frame"
+                                    android:clipToOutline="true">
+
+                                    <TextView
+                                        android:id="@+id/p.m."
+                                        android:layout_width="46dp"
+                                        android:layout_height="18dp"
+                                        android:layout_marginLeft="10dp"
+                                        android:lineSpacingExtra="-3sp"
+                                        android:text="@string/am_string"
+                                        android:textAppearance="@style/newTask_style" />
+                                    <!--This needs to be a drop down-->
+                                </RelativeLayout>
+                            </LinearLayout>
+                        </RelativeLayout>
+                    </LinearLayout>
+                    <!--Doesn't want to display because Android Studio-->
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/picture"
+                    android:layout_width="320dp"
+                    android:layout_height="18dp"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginTop="5dp"
+                    android:text="@string/picture"
+                    android:textAppearance="@style/newTask_style"
+                    android:lineSpacingExtra="-3sp"
+                    android:gravity="bottom"
+                    />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal">
+
+                    <RelativeLayout
+                        android:id="@+id/picture_frame"
+                        android:layout_width="148dp"
+                        android:layout_height="36dp"
+                        android:layout_marginLeft="20dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/picture_frame" />
+
+                    <RelativeLayout
+                        android:id="@+id/add_frame"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/add_frame"
+                        android:text="@string/picture"
+                        >
+                        <TextView
+                            android:id="@+id/plus"
+                            android:layout_width="320dp"
+                            android:layout_height="18dp"
+                            android:layout_marginLeft="10dp"
+                            android:text="@string/add"
+                            android:textAppearance="@style/newTask_style"
+                            android:textSize="30sp"
+                            />
+                    </RelativeLayout>
+                </LinearLayout>
+
+
+                <RelativeLayout
+                    android:id="@+id/addButton_frame"
+                    android:layout_width="320dp"
+                    android:layout_height="52dp"
+                    android:layout_marginLeft="35dp"
+                    android:layout_marginTop="15dp"
+                    android:background="@drawable/add_button_frame"
+                    >
+                    <Button
+                        android:id="@+id/btn_create_new"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:text="@string/create_new_btn"
+                        android:textAppearance="@style/create_new_style"
+                        android:lineSpacingExtra="-1sp"
+                        android:gravity="center_horizontal|bottom"
+                        />
+                </RelativeLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </RelativeLayout>
+
+</FrameLayout>

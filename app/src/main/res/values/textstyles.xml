@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TxtTitleLight">
+        <item name="android:textSize">40sp</item>
+        <item name="android:textColor">@color/TxtPrimary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TxtCategory">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+
+    </style>
+    <style name="TxtLightSecondary">
+        <item name="android:textColor">@color/TxtPrimary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:layout_height">30dp</item>
+    </style>
+    <style name="TxtLightBody">
+        <item name="android:textColor">@color/TxtPrimary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:layout_height">30dp</item>
+    </style>
+    <style name="TxtDarkBody">
+        <item name="android:textColor">@color/TxtPrimaryDark</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:layout_height">30dp</item>
+    </style>
+    <style name="TxtBtnDark">
+        <item name="android:textColor">@color/TxtPrimaryDark</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:layout_height">18dp</item>
+    </style>
+    <!-- Calendar Styles !-->
+    <style name="CalenderViewDateCustomText" >
+        <item name="android:textColor">@color/SandyWhite</item>
+    </style>
+</resources>

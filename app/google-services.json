@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "522100207056",
+    "firebase_url": "https://opsc7311poe-aabc2-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "opsc7311poe-aabc2",
+    "storage_bucket": "opsc7311poe-aabc2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:522100207056:android:ae13a90f37cd67dc271dd5",
+        "android_client_info": {
+          "package_name": "com.example.opsc7311_poe_schedulesheriff"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgpae_AW2sfVsa2ryVc7rOWCjChrs7_Vg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:522100207056:android:cba6ca57a46452a2271dd5",
+        "android_client_info": {
+          "package_name": "com.example.schedule_sheriff"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgpae_AW2sfVsa2ryVc7rOWCjChrs7_Vg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:522100207056:android:be383bec09bbc9a7271dd5",
+        "android_client_info": {
+          "package_name": "com.example.schedulesheriff_test"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDgpae_AW2sfVsa2ryVc7rOWCjChrs7_Vg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
