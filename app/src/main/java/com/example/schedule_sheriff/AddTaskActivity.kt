@@ -5,7 +5,6 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.firebase.database.FirebaseDatabase
 
 class NewTaskActivity : AppCompatActivity() {
     private lateinit var taskNameEditText: EditText
@@ -40,33 +39,44 @@ class NewTaskActivity : AppCompatActivity() {
 
             // Validate input (you can add validation logic here if needed)
             if (taskName.isNotEmpty() && taskDesc.isNotEmpty() && category.isNotEmpty() && deadline.isNotEmpty() && startTime.isNotEmpty() && endTime.isNotEmpty()) {
+
                 // Insert data into Firebase database
-                val database = FirebaseDatabase.getInstance().reference.child("tasks").push()
-                database.child("taskName").setValue(taskName)
-                database.child("taskDesc").setValue(taskDesc)
-                database.child("category").setValue(category)
-                database.child("deadline").setValue(deadline)
-                database.child("startTime").setValue(startTime)
-                database.child("endTime").setValue(endTime)
-                    .addOnSuccessListener {
-                        Toast.makeText(
-                            this, "Task created successfully.",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                        finish() // Close activity after successful creation
-                    }
-                    .addOnFailureListener { e ->
-                        Toast.makeText(
-                            this, "Failed to create task: ${e.message}",
-                            Toast.LENGTH_SHORT
-                        ).show()
-                    }
-            } else {
-                // Display error message if any field is empty
-                Toast.makeText(
-                    this, "Please fill in all fields.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                val userId = FirebaseHelper.getCurrentUser()
+                if (userId != null) {
+                    val taskRef =
+                        FirebaseHelper.databaseReference.child("users").child(userId).child("tasks")
+                            .child(taskName)
+                    val taskData = hashMapOf(
+                        "taskName" to taskName,
+                        "taskDesc" to taskDesc,
+                        "category" to category,
+                        "deadline" to deadline,
+                        "startTime" to startTime,
+                        "endTime" to endTime
+                    )
+
+                    taskRef.setValue(taskData)
+                        .addOnSuccessListener {
+                            Toast.makeText(
+                                this, "Task created successfully.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                            finish() // Close activity after successful creation
+                        }
+                        .addOnFailureListener { e ->
+                            Toast.makeText(
+                                this, "Failed to create task: ${e.message}",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                } else {
+                    // Display error message if any field is empty
+                    Toast.makeText(
+                        this, "Please fill in all fields.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
     }

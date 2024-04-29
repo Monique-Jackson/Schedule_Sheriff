@@ -61,6 +61,7 @@
 
             <!-- pops up when visibility is changed!-->
             <GridLayout
+                android:id="@+id/AddCategoryGrid"
                 android:layout_width="350dp"
                 android:layout_height="300dp"
                 android:layout_marginStart="30dp"

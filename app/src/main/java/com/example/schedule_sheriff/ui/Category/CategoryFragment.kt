@@ -1,60 +1,102 @@
 package com.example.schedule_sheriff.ui.Category
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.EditText
+import android.widget.GridLayout
+import android.widget.RadioGroup
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [CategoryFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class CategoryFragment : Fragment() {
-    // TODO: Rename and change types of parameters
-    private var param1: String? = null
-    private var param2: String? = null
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
+    private lateinit var BtnAddCategoryMain: Button
+    private lateinit var BtnAddCategory: Button
+    private lateinit var categoryNameEditText: EditText
+    private lateinit var categoryColorRadioGroup: RadioGroup
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_category, container, false)
+        val view = inflater.inflate(R.layout.fragment_category, container, false)
+
+        // Initialize views
+        BtnAddCategoryMain = view.findViewById(R.id.btn_add_category_main)
+        BtnAddCategory = view.findViewById(R.id.btn_add_category)
+        categoryNameEditText = view.findViewById(R.id.editTextText)
+        categoryColorRadioGroup = view.findViewById(R.id.radioGroupColor)
+
+        // Set click listener for the main add category button
+        BtnAddCategoryMain.setOnClickListener {
+            toggleAddCategoryView()
+        }
+
+        // Set click listener for the add category button
+        BtnAddCategory.setOnClickListener {
+            addCategory()
+        }
+
+        return view
     }
 
-    companion object {
-        /**
-         * Use this factory method to create a new instance of
-         * this fragment using the provided parameters.
-         *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
-         * @return A new instance of fragment CategoryFragment.
-         */
-        // TODO: Rename and change types and number of parameters
-        @JvmStatic
-        fun newInstance(param1: String, param2: String) =
-            CategoryFragment().apply {
-                arguments = Bundle().apply {
-                    putString(ARG_PARAM1, param1)
-                    putString(ARG_PARAM2, param2)
-                }
-            }
+    private fun toggleAddCategoryView() {
+        val addCategoryLayout = view?.findViewById<GridLayout>(R.id.AddCategoryGrid)
+
+        // Toggle the visibility of the grid layout
+        addCategoryLayout?.visibility = if (addCategoryLayout?.visibility == View.VISIBLE) View.GONE else View.VISIBLE
+
+        // Toggle the visibility of the main add category button
+        BtnAddCategoryMain.visibility = if (BtnAddCategoryMain.visibility == View.VISIBLE) View.GONE else View.VISIBLE
     }
+
+
+    private fun addCategory() {
+        val categoryName = categoryNameEditText.text.toString().trim()
+        val selectedColorId = categoryColorRadioGroup.checkedRadioButtonId
+        val categoryColor = when (selectedColorId) {
+            R.id.radioButtonBlue -> "#16697A" // SecondaryBlue
+            R.id.radioButtonOrange -> "#FFA62B" // OrangeSecondary
+            R.id.radioButtonGreen -> "#68AC65" // PrimaryGreen
+            R.id.radioButtonRed -> "#E64646" // PrimaryRed
+            else -> "#16697A" // Default to SecondaryBlue
+        }
+
+        // Validate category name
+        if (categoryName.isEmpty()) {
+            Toast.makeText(context, "Please enter a category name", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // Save category to Firebase
+        val userId = FirebaseHelper.getCurrentUser()
+
+        if (userId != null) {
+            val categoryRef = FirebaseHelper.databaseReference.child(userId).child("categories").child(categoryName)
+            val categoryData = HashMap<String, Any>()
+            categoryData["name"] = categoryName
+            categoryData["color"] = categoryColor
+
+            categoryRef.setValue(categoryData)
+                .addOnSuccessListener {
+                    Toast.makeText(requireContext(), "Category added successfully", Toast.LENGTH_SHORT).show()
+                    // Clear input fields after successful addition
+                    categoryNameEditText.setText("")
+                    categoryColorRadioGroup.clearCheck()
+                    // Hide the add category view
+                    toggleAddCategoryView()
+                }
+                .addOnFailureListener { e ->
+                    Toast.makeText(requireContext(), "Failed to add category: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+        }
+
+    }
+
 }

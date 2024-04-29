@@ -5,10 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
@@ -49,6 +46,9 @@ class LoginActivity : AppCompatActivity() {
                             // Check if the hashed passwords match
                             if (hashedPassword == enteredHashedPassword) {
                                 // Passwords match, login successful
+                                val userId = username
+                                FirebaseHelper.setCurrentUser(userId)
+
                                 Toast.makeText(
                                     this@LoginActivity,
                                     "Login successful",
