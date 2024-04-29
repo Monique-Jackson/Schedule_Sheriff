@@ -6,7 +6,7 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
-class NewTaskActivity : AppCompatActivity() {
+class AddTaskActivity : AppCompatActivity() {
     private lateinit var taskNameEditText: EditText
     private lateinit var taskDescEditText: EditText
     private lateinit var categoryEditText: EditText
