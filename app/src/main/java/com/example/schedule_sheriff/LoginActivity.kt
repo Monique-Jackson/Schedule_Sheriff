@@ -14,6 +14,7 @@ import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 import java.security.MessageDigest
 
+//This is a test. Lord be with us.
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var usernameEditText: EditText
