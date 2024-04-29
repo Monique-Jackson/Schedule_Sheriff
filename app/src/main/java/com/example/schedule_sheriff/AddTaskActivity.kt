@@ -1,20 +1,73 @@
 package com.example.schedule_sheriff
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.google.firebase.database.FirebaseDatabase
 
-class AddTaskActivity : AppCompatActivity() {
+class NewTaskActivity : AppCompatActivity() {
+    private lateinit var taskNameEditText: EditText
+    private lateinit var taskDescEditText: EditText
+    private lateinit var categoryEditText: EditText
+    private lateinit var deadlineEditText: EditText
+    private lateinit var startTimeEditText: EditText
+    private lateinit var endTimeEditText: EditText
+    private lateinit var createNewButton: Button
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContentView(R.layout.activity_add_task)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+
+        // Initialize views
+        taskNameEditText = findViewById(R.id.et_taskName)
+        taskDescEditText = findViewById(R.id.tb_decs)
+        categoryEditText = findViewById(R.id.et_category)
+        deadlineEditText = findViewById(R.id.et_deadline)
+        startTimeEditText = findViewById(R.id.et_am) // Assuming this is for start time
+        endTimeEditText = findViewById(R.id.et_pm) // Assuming this is for end time
+        createNewButton = findViewById(R.id.btn_create_new)
+
+        // Set click listener for create new button
+        createNewButton.setOnClickListener {
+            val taskName = taskNameEditText.text.toString().trim()
+            val taskDesc = taskDescEditText.text.toString().trim()
+            val category = categoryEditText.text.toString().trim()
+            val deadline = deadlineEditText.text.toString().trim()
+            val startTime = startTimeEditText.text.toString().trim()
+            val endTime = endTimeEditText.text.toString().trim()
+
+            // Validate input (you can add validation logic here if needed)
+            if (taskName.isNotEmpty() && taskDesc.isNotEmpty() && category.isNotEmpty() && deadline.isNotEmpty() && startTime.isNotEmpty() && endTime.isNotEmpty()) {
+                // Insert data into Firebase database
+                val database = FirebaseDatabase.getInstance().reference.child("tasks").push()
+                database.child("taskName").setValue(taskName)
+                database.child("taskDesc").setValue(taskDesc)
+                database.child("category").setValue(category)
+                database.child("deadline").setValue(deadline)
+                database.child("startTime").setValue(startTime)
+                database.child("endTime").setValue(endTime)
+                    .addOnSuccessListener {
+                        Toast.makeText(
+                            this, "Task created successfully.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        finish() // Close activity after successful creation
+                    }
+                    .addOnFailureListener { e ->
+                        Toast.makeText(
+                            this, "Failed to create task: ${e.message}",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+            } else {
+                // Display error message if any field is empty
+                Toast.makeText(
+                    this, "Please fill in all fields.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
         }
     }
 }
