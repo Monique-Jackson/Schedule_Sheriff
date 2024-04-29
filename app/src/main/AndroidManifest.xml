@@ -24,7 +24,9 @@
             android:theme="@style/Theme.Schedule_Sheriff" />
         <activity
             android:name=".AddTaskActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:label="AddTaskActivity"
+            android:theme="@style/Theme.Schedule_Sheriff"/>
         <activity
             android:name=".SignUpActivity"
             android:exported="true"
