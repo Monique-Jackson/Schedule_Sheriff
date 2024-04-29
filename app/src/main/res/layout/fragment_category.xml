@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.Category.CategoryFragment">
+    tools:context="com.example.schedule_sheriff.ui.Category.CategoryFragment">
 
     <ScrollView
         android:id="@+id/background"
@@ -49,10 +49,10 @@
                 />
 
             <Button
+                android:id="@+id/btn_add_category_main"
                 android:layout_width="200dp"
                 android:layout_height="70dp"
                 android:layout_marginStart="90dp"
-
                 android:backgroundTint="@color/OffWhite"
                 android:text="+ Add Category"
                 android:textColor="@color/TxtPrimaryDark"
@@ -64,20 +64,21 @@
                 android:layout_width="350dp"
                 android:layout_height="300dp"
                 android:layout_marginStart="30dp"
-                android:rowCount="3"
-                android:columnCount="2"
                 android:background="@drawable/roundedstyle"
                 android:backgroundTint="@color/OffWhite"
+                android:columnCount="2"
+                android:rowCount="3"
                 android:visibility="gone"
-                >
+                tools:visibility="gone">
+
                 <TextView
+                    style="@style/TxtTitleLight"
                     android:layout_width="130dp"
                     android:layout_height="110dp"
-                    style="@style/TxtTitleLight"
-                    android:textColor="@color/black"
-                    android:textSize="20sp"
+                    android:padding="20dp"
                     android:text="Category Name:"
-                    android:padding="20dp"/>
+                    android:textColor="@color/black"
+                    android:textSize="20sp" />
 
                 <EditText
                     android:id="@+id/editTextText"
@@ -85,10 +86,10 @@
                     android:layout_height="wrap_content"
                     android:layout_row="0"
                     android:layout_column="1"
+                    android:layout_marginTop="10dp"
                     android:ems="10"
                     android:inputType="text"
-                    android:text="Name"
-                    android:layout_marginTop="10dp"/>
+                    android:text="Name" />
 
                 <TextView
                     style="@style/TxtTitleLight"
@@ -102,33 +103,44 @@
                     android:textSize="20sp" />
 
                 <RadioGroup
+                    android:id="@+id/radioGroupColor"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_row="1"
                     android:layout_column="1"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="15dp">
+                    android:layout_marginTop="15dp"
+                    android:orientation="horizontal">
+
                     <RadioButton
+                        android:id="@+id/radioButtonBlue"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@color/SecondaryBlue"/>
+                        android:background="@color/SecondaryBlue" />
+
                     <RadioButton
+                        android:id="@+id/radioButtonOrange"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@color/OrangeSecondary"/>
+                        android:background="@color/OrangeSecondary" />
+
                     <RadioButton
+                        android:id="@+id/radioButtonGreen"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@color/PrimaryGreen"/>
+                        android:background="@color/PrimaryGreen" />
+
                     <RadioButton
+                        android:id="@+id/radioButtonRed"
                         android:layout_width="40dp"
                         android:layout_height="40dp"
-                        android:background="@color/PrimaryRed"/>
+                        android:background="@color/PrimaryRed" />
 
                 </RadioGroup>
+
                 <Button
-                    android:layout_width="160dp"
-                    android:layout_height="50dp"
+                    android:id="@+id/btn_add_category"
+                    android:layout_width="190dp"
+                    android:layout_height="60dp"
                     android:layout_row="2"
                     android:layout_column="1"
                     android:backgroundTint="@color/PrimaryGreen"

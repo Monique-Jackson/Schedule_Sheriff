@@ -5,122 +5,116 @@
     android:orientation="vertical"
     android:layout_height="match_parent"
     tools:context=".ui.Calendar.CalendarFragment">
-
-    <LinearLayout
-        android:layout_width="1020dp"
-        android:layout_height="match_parent"
-        android:background="@drawable/background_schedulesheriff">
-
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
         <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="10dp"
-            android:orientation="vertical">
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="45dp"
-                android:text="Calendar"
-                style="@style/TxtTitleLight"
-                />
+            android:layout_width="1020dp"
+            android:layout_height="wrap_content"
+            android:background="@drawable/background_schedulesheriff">
 
-            <CalendarView
-                android:layout_width="390dp"
-                android:layout_marginTop="20dp"
-                android:layout_height="wrap_content"
-                android:background="@drawable/roundedstyle"
-                android:backgroundTint="#B5FFA62B"
-                android:dateTextAppearance="@style/CalenderViewDateCustomText"
-                android:weekNumberColor="@color/SecondaryBlue"
-                />
             <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/roundedstyle"
-                android:backgroundTint="@color/OrangeSecondary"
-                android:layout_marginTop="10dp"
-                android:padding="10dp">
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="10dp"
+                android:orientation="vertical">
                 <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Time: "
-                    android:textSize="20sp"
-                    android:textColor="#540B0E"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:text="Calendar"
+                    style="@style/TxtTitleLight"
                     />
 
-                <TextClock
-                    android:id="@+id/textClock3"
-                    android:layout_width="match_parent"
+                <CalendarView
+                    android:layout_width="390dp"
+                    android:layout_marginTop="20dp"
                     android:layout_height="wrap_content"
-                    android:textSize="20sp"
-                    android:textColor="#540B0E"/>
-            </LinearLayout>
-
-
-            <ScrollView
-                android:layout_width="390dp"
-                android:layout_height="421dp"
-                android:layout_marginTop="10dp"
-                android:background="@drawable/roundedstyle"
-                android:backgroundTint="#CE58350B">
-
+                    android:background="@drawable/roundedstyle"
+                    android:backgroundTint="#B5FFA62B"
+                    android:dateTextAppearance="@style/CalenderViewDateCustomText"
+                    android:weekNumberColor="@color/SecondaryBlue"
+                    />
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-
+                    android:background="@drawable/roundedstyle"
+                    android:backgroundTint="@color/OrangeSecondary"
+                    android:layout_marginTop="10dp"
+                    android:padding="10dp">
                     <TextView
-                        style="@style/TxtTitleLight"
-                        android:layout_width="390dp"
-                        android:layout_height="60dp"
-                        android:background="@color/DarkBrown"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Time: "
+                        android:textSize="20sp"
+                        android:textColor="#540B0E"
+                        />
 
-                        android:gravity="center"
-                        android:text="Upcoming TASKS"
-                        android:textSize="18sp" />
-
-                    <TextView
-                        style="@style/TxtLightBody"
-                        android:layout_width="390dp"
-                        android:layout_height="60dp"
-                        android:layout_marginTop="10dp"
-                        android:background="#D758350B"
-                        android:backgroundTint="@color/DarkBrown"
-                        android:padding="10dp"
-                        android:text="08:00 - 10:00 AM     Work on OPSC POE"
-                        android:textSize="18sp" />
-
-                    <TextView
-                        style="@style/TxtLightBody"
-                        android:layout_width="390dp"
-                        android:layout_height="60dp"
-                        android:layout_marginTop="10dp"
-                        android:background="#D758350B"
-                        android:backgroundTint="@color/DarkBrown"
-                        android:padding="10dp"
-                        android:text="10:00 - 12:00 AM     Go to PROG lecture"
-                        android:textSize="18sp" />
-
-                    <TextView
-                        style="@style/TxtLightBody"
-                        android:layout_width="390dp"
-                        android:layout_height="60dp"
-                        android:layout_marginTop="10dp"
-                        android:background="#D758350B"
-                        android:backgroundTint="@color/DarkBrown"
-                        android:padding="10dp"
-                        android:text="12:00 - 13:00 PM     Break"
-                        android:textSize="18sp" />
-
-
-
+                    <TextClock
+                        android:id="@+id/textClock3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textSize="20sp"
+                        android:textColor="#540B0E"/>
                 </LinearLayout>
 
 
-            </ScrollView>
+                <ScrollView
+                    android:layout_width="390dp"
+                    android:layout_height="421dp"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/roundedstyle"
+                    android:backgroundTint="#CE58350B">
 
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
 
+                        <TextView
+                            style="@style/TxtTitleLight"
+                            android:layout_width="390dp"
+                            android:layout_height="60dp"
+                            android:background="@color/DarkBrown"
+
+                            android:gravity="center"
+                            android:text="Upcoming TASKS"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            style="@style/TxtLightBody"
+                            android:layout_width="390dp"
+                            android:layout_height="60dp"
+                            android:layout_marginTop="10dp"
+                            android:background="#D758350B"
+                            android:backgroundTint="@color/DarkBrown"
+                            android:padding="10dp"
+                            android:text="08:00 - 10:00 AM     Work on OPSC POE"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            style="@style/TxtLightBody"
+                            android:layout_width="390dp"
+                            android:layout_height="60dp"
+                            android:layout_marginTop="10dp"
+                            android:background="#D758350B"
+                            android:backgroundTint="@color/DarkBrown"
+                            android:padding="10dp"
+                            android:text="10:00 - 12:00 AM     Go to PROG lecture"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            style="@style/TxtLightBody"
+                            android:layout_width="390dp"
+                            android:layout_height="60dp"
+                            android:layout_marginTop="10dp"
+                            android:background="#D758350B"
+                            android:backgroundTint="@color/DarkBrown"
+                            android:padding="10dp"
+                            android:text="12:00 - 13:00 PM     Break"
+                            android:textSize="18sp" />
+                    </LinearLayout>
+                </ScrollView>
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
-
-
+    </ScrollView>
 </LinearLayout>
