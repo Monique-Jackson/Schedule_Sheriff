@@ -144,5 +144,5 @@
     <string name="citizen">Citizen</string>
     <string name="bar_keep">Bar Keep</string>
     <string name="cowboy">Cowboy</string>
-    <string name="title_activity_timer">TimerActivity</string>
+    <string name="save">Save</string>
 </resources>

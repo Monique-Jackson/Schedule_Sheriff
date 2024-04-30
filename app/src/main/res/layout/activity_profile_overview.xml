@@ -61,7 +61,8 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                tools:layout_editor_absoluteY="297dp">
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/profileAvatarImageView">
 
                 <TextView
                     android:id="@+id/textView23"
@@ -189,7 +190,7 @@
                             android:textSize="14sp" />
 
                         <EditText
-                            android:id="@+id/minGoalEditTextTime"
+                            android:id="@+id/minGoalEditTextNumber"
                             android:layout_width="115dp"
                             android:layout_height="wrap_content"
                             android:layout_marginRight="16dp"
@@ -222,7 +223,7 @@
                             android:textSize="14sp" />
 
                         <EditText
-                            android:id="@+id/maxGoalEditTextTime"
+                            android:id="@+id/maxGoalEditTextNumber"
                             android:layout_width="115dp"
                             android:layout_height="wrap_content"
                             android:layout_marginRight="16dp"
@@ -342,6 +343,19 @@
                     android:textSize="14sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textView29" />
+
+                <Button
+                    android:id="@+id/saveButton"
+                    android:layout_width="324dp"
+                    android:layout_height="68dp"
+                    android:layout_marginStart="36dp"
+                    android:layout_marginTop="24dp"
+                    android:backgroundTint="@color/SecondaryBlue"
+                    android:fontFamily="@font/rye"
+                    android:text="@string/save"
+                    android:textSize="34sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/numTrophiesTextView" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
