@@ -1,96 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:backgroundTint="@color/light_yellow_900">
+    android:orientation="vertical"
+    android:background="@drawable/background_sunset">
 
-    <ImageView
-        android:id="@+id/imageView15"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:scaleType="center"
-        app:srcCompat="@drawable/timer_bg" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <TextView
+        android:id="@+id/TxtCategoryTitle"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <LinearLayout
-            android:id="@+id/linearLayout3"
-            android:layout_width="410dp"
-            android:layout_height="99dp"
-            android:orientation="horizontal"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_bold"
+        android:text="Website Revamp"
+        android:textAlignment="center"
+        android:textColor="@color/dark_blue"
+        android:textSize="25sp" />
 
 
-            <ImageButton
-                android:id="@+id/imageView16"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginLeft="16dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginRight="16dp"
-                android:layout_weight="1"
-                android:background="@drawable/back"
-                android:contentDescription="back button" />
 
             <TextView
-                android:id="@+id/textView30"
-                android:layout_width="wrap_content"
+                android:id="@+id/TxtTaskTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginRight="16dp"
-                android:layout_weight="1"
                 android:fontFamily="@font/poppins_semibold"
                 android:text="Homepage Redesign"
                 android:textAlignment="center"
                 android:textColor="@color/dark_blue"
                 android:textSize="18sp" />
 
-            <TextView
-                android:id="@+id/textView32"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginRight="16dp"
-                android:layout_weight="1"
-                android:background="@drawable/big_green_block"
-                android:fontFamily="@font/poppins_medium"
-                android:padding="5dp"
-                android:text="Website Revamp"
-                android:textAlignment="center"
-                android:textColor="@color/light_green_7"
-                android:textSize="10sp" />
 
-        </LinearLayout>
-
-        <ImageView
-            android:id="@+id/imageView18"
-            android:layout_width="328dp"
-            android:layout_height="674dp"
-            android:layout_marginTop="80dp"
-            app:layout_constraintBottom_toBottomOf="@+id/scrollView2"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/linearLayout3"
-            app:srcCompat="@drawable/lg_timer_rectangle" />
 
         <ScrollView
             android:id="@+id/scrollView2"
-            android:layout_width="412dp"
-            android:layout_height="632dp"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent">
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/roundedstyle"
+            android:backgroundTint="@color/light_green_7">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="45dp"
-                android:layout_marginEnd="45dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
                 android:orientation="vertical">
 
                 <LinearLayout
@@ -98,7 +57,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="10dp"
                     android:layout_marginRight="10dp"
-                    android:background="@drawable/add_btn"
+                    android:background="@drawable/roundedstyle"
+                    android:backgroundTint="@color/white"
                     android:orientation="horizontal"
                     android:paddingTop="5dp"
                     android:paddingBottom="5dp">
@@ -189,7 +149,7 @@
 
                         <com.google.android.material.floatingactionbutton.FloatingActionButton
                             android:id="@+id/fab_pause"
-                            android:layout_width="match_parent"
+                            android:layout_width="100dp"
                             android:layout_height="wrap_content"
                             android:layout_marginRight="30dp"
                             android:backgroundTint="#FFFEF7"
@@ -222,10 +182,88 @@
 
 
                     </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/progressBar"
+                        style="?android:attr/progressBarStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
                 </LinearLayout>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="20dp"
+                    android:padding="5dp"
+                    android:background="@drawable/roundedstyle"
+                    android:backgroundTint="@color/TxtPrimaryDark"
+                    android:orientation="vertical">
+                    <!-- Time -->
+                    <LinearLayout
+                        android:layout_width="200dp"
+                        android:layout_height="30dp"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="It is now: "
+                            android:textSize="20sp"
+                            android:layout_marginStart="15dp"
+                            android:textColor="@color/white"/>
+                        <TextClock
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="20sp"
+                            android:textColor="@color/OffWhite"/>
+                    </LinearLayout>
+                    <!-- Time Left -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="You have :"
+                            android:textSize="20sp"
+                            android:layout_marginStart="15dp"
+                            android:textColor="@color/white"/>
+                        <TextView
+                            android:id="@+id/TxtHrsLeft"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textStyle="bold"
+                            android:text="8hrs"
+                            android:textSize="20sp"
+                            android:textColor="@color/white"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=" left."
+                            android:textSize="20sp"
+                            android:textColor="@color/white"/>
+                    </LinearLayout>
+
+
+                </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Picture:"
+                    style="@style/TxtCategory"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginStart="15dp"
+                    android:textColor="@color/TxtPrimaryDark"/>
+                <ImageView
+                    android:id="@+id/ImgTaskPic"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@color/OffWhite"/>
 
             </LinearLayout>
         </ScrollView>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</FrameLayout>
+</LinearLayout>
