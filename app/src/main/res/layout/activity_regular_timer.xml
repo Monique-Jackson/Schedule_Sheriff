@@ -86,9 +86,6 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent">
 
-
-
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -154,8 +151,11 @@
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginTop="15dp"
+                    android:layout_height="232dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+                    android:background="@drawable/sm_timer_rectangle"
                     android:orientation="vertical">
 
                     <TextView
@@ -167,7 +167,7 @@
                         android:fontFamily="@font/rubik_bold"
                         android:text="00:00:00"
                         android:textColor="#070417"
-                        android:textSize="64sp" />
+                        android:textSize="60sp" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -181,30 +181,47 @@
                             android:layout_height="wrap_content"
                             android:layout_marginLeft="40dp"
                             android:layout_marginRight="30dp"
+                            android:backgroundTint="#FFFEF7"
                             android:clickable="true"
                             android:contentDescription="stop"
-                            android:src="@drawable/refresh" />
+                            android:src="@drawable/refresh"
+                            app:iconTint="#2C502B" />
 
                         <com.google.android.material.floatingactionbutton.FloatingActionButton
                             android:id="@+id/fab_pause"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginRight="30dp"
+                            android:backgroundTint="#FFFEF7"
                             android:clickable="true"
                             android:contentDescription="stop"
-                            android:src="@drawable/square" />
+                            android:src="@drawable/square"
+                            app:iconTint="#2C502B" />
 
                         <com.google.android.material.floatingactionbutton.FloatingActionButton
                             android:id="@+id/fab_stop2"
-                            android:layout_width="match_parent"
+                            android:layout_width="66dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginRight="40dp"
-                            android:layout_weight="1"
+                            android:layout_marginRight="30dp"
+                            android:backgroundTint="#FFFEF7"
                             android:clickable="true"
                             android:contentDescription="stop"
-                            android:src="@drawable/pause" />
+                            android:src="@drawable/square"
+                            app:iconTint="#2C502B" />
                     </LinearLayout>
 
+                    <LinearLayout
+                        android:id="@+id/frame_42731"
+                        android:orientation="vertical"
+                        android:layout_width="297dp"
+                        android:layout_height="67dp"
+                        android:background="@drawable/roundedstyle"
+                        android:backgroundTint="@color/PrimaryGreen"
+                        android:elevation="10dp"
+                        >
+
+
+                    </LinearLayout>
                 </LinearLayout>
 
             </LinearLayout>
