@@ -7,19 +7,6 @@ import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.common.util.concurrent.ListenableFuture
-import java.util.concurrent.ExecutorService
-import android.provider.MediaStore
-import android.util.Log
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageCapture
-import androidx.camera.core.ImageCaptureException
-import androidx.camera.core.Preview
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.core.content.ContextCompat
-import java.io.File
-import java.util.concurrent.Executors
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var taskNameEditText: EditText
