@@ -57,7 +57,7 @@
         android:inputType="text"
         android:padding="16dip"
         android:singleLine="true"
-        android:text="Name"
+        android:hint="Username"
         android:textColor="#FFFFFF"
         android:textSize="16sp" />
 
@@ -86,7 +86,7 @@
         android:inputType="textPassword"
         android:padding="16dip"
         android:singleLine="true"
-        android:text="Password"
+        android:hint="Password"
         android:textColor="#FFFFFF"
         android:textSize="16sp" />
 
@@ -116,7 +116,7 @@
         android:inputType="textPassword"
         android:padding="16dip"
         android:singleLine="true"
-        android:text="Password"
+        android:hint="Confirm Password"
         android:textColor="#FFFFFF"
         android:textSize="16sp" />
 
