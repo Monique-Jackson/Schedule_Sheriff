@@ -76,6 +76,54 @@ class AddTaskActivity : AppCompatActivity() {
         }
 
 
+        val startTimeEditText = findViewById<EditText>(R.id.et_am)
+        deadlineEditText.setOnClickListener {
+            val currentHour = LocalDateTime.now().hour
+            val currentMinute = LocalDateTime.now().minute
+
+            // Show a time picker, starting from the current time
+            val listener = object : TimePickerDialog.OnTimeSetListener {
+                override fun onTimeSet(view: TimePicker?, hourOfDay: Int, minute: Int) {
+                    // Update the EditText's text with the selected time
+                    val selectedTime = "${String.format("%02d", hourOfDay)}:${String.format("%02d", minute)}"
+                    deadlineEditText.setText(selectedTime)
+                }
+            }
+
+            val timePickerDialog = TimePickerDialog(
+                this@AddTaskActivity,
+                listener,
+                currentHour,
+                currentMinute,
+                false
+            )
+            timePickerDialog.show()
+        }
+
+        val endTimeEditText = findViewById<EditText>(R.id.et_pm)
+        deadlineEditText.setOnClickListener {
+            val currentHour = LocalDateTime.now().hour
+            val currentMinute = LocalDateTime.now().minute
+
+            // Show a time picker, starting from the current time
+            val listener = object : TimePickerDialog.OnTimeSetListener {
+                override fun onTimeSet(view: TimePicker?, hourOfDay: Int, minute: Int) {
+                    // Update the EditText's text with the selected time
+                    val selectedTime = "${String.format("%02d", hourOfDay)}:${String.format("%02d", minute)}"
+                    deadlineEditText.setText(selectedTime)
+                }
+            }
+
+            val timePickerDialog = TimePickerDialog(
+                this@AddTaskActivity,
+                listener,
+                currentHour,
+                currentMinute,
+                false
+            )
+            timePickerDialog.show()
+        }
+
         // Set click listener for create new button
         createNewButton.setOnClickListener {
             val taskName = taskNameEditText.text.toString().trim()

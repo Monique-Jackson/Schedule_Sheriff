@@ -227,13 +227,13 @@
                     android:layout_height="match_parent"
                     android:layout_marginLeft="5dp"
                     android:backgroundTint="#FFFEF7"
-                    android:textColor="#6B664A"
+                    android:clickable="true"
                     android:fontFamily="@font/poppins"
                     android:gravity="bottom"
                     android:lineSpacingExtra="-1sp"
                     android:text="@string/deadline_example"
-                    android:clickable="true"
-                    android:textAppearance="@style/editText_style" />
+                    android:textAppearance="@style/editText_style"
+                    android:textColor="#6B664A" />
 
                 <!--Needs to be a dropdown menu with a calendar -->
             </RelativeLayout>
@@ -282,55 +282,36 @@
                         android:layout_width="46dp"
                         android:layout_height="18dp"
                         android:layout_marginLeft="30dp"
-                        android:layout_marginTop="31dp"
+                        android:layout_marginTop="20dp"
                         android:gravity="bottom"
                         android:text="@string/start"
                         android:textAppearance="@style/newTask_style" />
 
                     <RelativeLayout
                         android:id="@+id/start_frame"
-                        android:layout_width="192dp"
-                        android:layout_height="46dp"
+                        android:layout_width="113dp"
+                        android:layout_height="40dp"
                         android:layout_marginLeft="30dp"
                         android:layout_marginTop="17dp"
-                        android:background="@drawable/times_frame">
+                        android:background="@drawable/times_frame" >
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="horizontal">
+                        <EditText
+                            android:id="@+id/et_am"
+                            android:layout_width="102dp"
+                            android:layout_height="35dp"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginTop="5dp"
+                            android:backgroundTint="#FFFEF7"
+                            android:clickable="true"
+                            android:gravity="center_horizontal"
+                            android:lineSpacingExtra="-1sp"
+                            android:text="@string/am_example"
+                            android:textAppearance="@style/newTask_style"
+                            android:textColor="#6B664A" />
 
-                            <EditText
-                                android:id="@+id/et_am"
-                                android:layout_width="75dp"
-                                android:layout_height="match_parent"
-                                android:layout_marginLeft="10dp"
-                                android:gravity="center_horizontal|bottom"
-                                android:lineSpacingExtra="-1sp"
-                                android:text="@string/am_example"
-                                android:textAppearance="@style/newTask_style" />
-
-                            <RelativeLayout
-                                android:id="@+id/am_frame"
-                                android:layout_width="77dp"
-                                android:layout_height="25dp"
-                                android:layout_marginLeft="20dp"
-                                android:background="@drawable/am_frame"
-                                android:clipToOutline="true">
-
-                                <TextView
-                                    android:id="@+id/a.m."
-                                    android:layout_width="46dp"
-                                    android:layout_height="18dp"
-                                    android:layout_marginLeft="10dp"
-                                    android:lineSpacingExtra="-3sp"
-                                    android:text="@string/am_string"
-                                    android:textAppearance="@style/newTask_style" />
-                                <!--This needs to be a drop down-->
-                            </RelativeLayout>
-                        </LinearLayout>
                     </RelativeLayout>
                 </LinearLayout>
+
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -342,57 +323,34 @@
                         android:layout_width="46dp"
                         android:layout_height="18dp"
                         android:layout_marginLeft="30dp"
-                        android:layout_marginTop="31dp"
+                        android:layout_marginTop="80dp"
                         android:gravity="bottom"
-                        android:text="@string/start"
+                        android:text="End"
                         android:textAppearance="@style/newTask_style" />
+
 
                     <RelativeLayout
                         android:id="@+id/end_frame"
-                        android:layout_width="192dp"
-                        android:layout_height="46dp"
+                        android:layout_width="113dp"
+                        android:layout_height="40dp"
                         android:layout_marginLeft="30dp"
-                        android:layout_marginTop="17dp"
-                        android:background="@drawable/times_frame">
+                        android:layout_marginTop="80dp"
+                        android:background="@drawable/times_frame" >
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="horizontal">
+                        <EditText
+                            android:id="@+id/et_pm"
+                            android:layout_width="102dp"
+                            android:layout_height="35dp"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginTop="5dp"
+                            android:backgroundTint="#FFFEF7"
+                            android:clickable="true"
+                            android:gravity="center_horizontal"
+                            android:lineSpacingExtra="-1sp"
+                            android:text="@string/am_example"
+                            android:textAppearance="@style/newTask_style"
+                            android:textColor="#6B664A" />
 
-                            <EditText
-                                android:id="@+id/et_pm"
-                                android:layout_width="75dp"
-                                android:layout_height="35dp"
-                                android:layout_marginLeft="10dp"
-                                android:layout_marginTop="5dp"
-                                android:backgroundTint="#FFFEF7"
-                                android:clickable="true"
-                                android:gravity="center_horizontal"
-                                android:lineSpacingExtra="-1sp"
-                                android:text="@string/am_example"
-                                android:textAppearance="@style/newTask_style"
-                                android:textColor="#6B664A" />
-
-                            <RelativeLayout
-                                android:id="@+id/pm_frame"
-                                android:layout_width="77dp"
-                                android:layout_height="25dp"
-                                android:layout_marginLeft="20dp"
-                                android:background="@drawable/am_frame"
-                                android:clipToOutline="true">
-
-                                <TextView
-                                    android:id="@+id/p.m."
-                                    android:layout_width="46dp"
-                                    android:layout_height="18dp"
-                                    android:layout_marginLeft="10dp"
-                                    android:lineSpacingExtra="-3sp"
-                                    android:text="@string/am_string"
-                                    android:textAppearance="@style/newTask_style" />
-                                <!--This needs to be a drop down-->
-                            </RelativeLayout>
-                        </LinearLayout>
                     </RelativeLayout>
                 </LinearLayout>
                 <!--Doesn't want to display because Android Studio-->
