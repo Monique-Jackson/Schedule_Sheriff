@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AddTaskActivity">
+    >
 
     <ScrollView
         android:layout_width="match_parent"
@@ -115,7 +115,7 @@
                     android:fontFamily="@font/poppins"
                     android:gravity="top"
                     android:lineSpacingExtra="-1sp"
-                    android:text="@string/taskDesc_example"
+                    android:hint="@string/taskDesc_example"
                     android:textAppearance="@style/editText_style" />
             </RelativeLayout>
 
@@ -363,12 +363,16 @@
                             <EditText
                                 android:id="@+id/et_pm"
                                 android:layout_width="75dp"
-                                android:layout_height="match_parent"
+                                android:layout_height="35dp"
                                 android:layout_marginLeft="10dp"
-                                android:gravity="center_horizontal|bottom"
+                                android:layout_marginTop="5dp"
+                                android:backgroundTint="#FFFEF7"
+                                android:clickable="true"
+                                android:gravity="center_horizontal"
                                 android:lineSpacingExtra="-1sp"
                                 android:text="@string/am_example"
-                                android:textAppearance="@style/newTask_style" />
+                                android:textAppearance="@style/newTask_style"
+                                android:textColor="#6B664A" />
 
                             <RelativeLayout
                                 android:id="@+id/pm_frame"
