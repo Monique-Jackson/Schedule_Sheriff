@@ -19,6 +19,8 @@
     <color name="PrimaryRed">#E64646</color>
     <color name="DarkBrown">#58350B</color>
     <color name="LightBlue">#D1E7ED</color>
+    <color name="dark_blue">#0D101C</color>
+    <color name="neutral_gray_60">#6F6F6F</color>
 
     <color name="dark_yellow_10">#734B13</color>
     <color name="darkest_blue_13">#16697A</color>

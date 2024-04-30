@@ -131,4 +131,19 @@
     </string-array>
     <string name="title_activity_sign_up">SignUpActivity</string>
     <string name="title_activity_main">MainActivity</string>
+    <string name="sedrick">Sedrick</string>
+    <string name="progress">Progress</string>
+    <string name="daily_time_goals">Daily Time Goals</string>
+    <string name="min">Min:</string>
+    <string name="minimum_hours">Minimum hours</string>
+    <string name="max">Max:</string>
+    <string name="maximum_hours">Maximum hours</string>
+    <string name="edit_profile_name">Edit profile name</string>
+    <string name="available_themes">Available Themes</string>
+    <string name="trophies">Trophies</string>
+    <string name="number_of_trophies">Number of trophies:</string>
+    <string name="outlaw">Outlaw</string>
+    <string name="citizen">Citizen</string>
+    <string name="bar_keep">Bar Keep</string>
+    <string name="cowboy">Cowboy</string>
 </resources>
