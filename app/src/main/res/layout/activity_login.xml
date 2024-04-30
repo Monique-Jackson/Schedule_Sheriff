@@ -57,7 +57,7 @@
                 android:layout_gravity="center|top"
                 android:paddingLeft="10dp"
                 android:paddingTop="10dp"
-                android:text="@string/username"
+                android:hint="@string/username"
                 android:textAppearance="@style/username" />
         </RelativeLayout>
 
@@ -76,7 +76,7 @@
                 android:layout_gravity="center|top"
                 android:paddingLeft="10dp"
                 android:paddingTop="10dp"
-                android:text="@string/password"
+                android:hint="password"
                 android:textAppearance="@style/password"
                 android:textColor="#FFFEF7"
                 android:textSize="20sp" />
