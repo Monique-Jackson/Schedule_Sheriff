@@ -369,18 +369,16 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="58dp"
                 android:orientation="horizontal">
 
 
-
-                <ImageView
+                <TextView
                     android:id="@+id/picture_meta"
                     android:layout_width="148dp"
                     android:layout_height="36dp"
                     android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/picture_frame"/>
+                    android:background="@drawable/picture_frame" />
 
 
                 <Button

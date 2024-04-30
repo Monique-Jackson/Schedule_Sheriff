@@ -1,22 +1,33 @@
 package com.example.schedule_sheriff
 
+import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
+import android.provider.OpenableColumns
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.DatePicker
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.Spinner
+import android.widget.TextView
 import android.widget.TimePicker
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import com.google.firebase.database.core.view.View
 import java.time.LocalDateTime
 import java.util.Calendar
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var deadline : String
+    private lateinit var pictureMeta : TextView
 
     private lateinit var taskNameEditText: EditText
     private lateinit var taskDescEditText: EditText
@@ -26,11 +37,19 @@ class AddTaskActivity : AppCompatActivity() {
     private lateinit var endTimeEditText: EditText
     private lateinit var createNewButton: Button
 
+    // Request code for image pick
+    private val IMAGE_PICK_CODE = 1002
+    // Request code for permission
+    private val PERMISSION_REQUEST_CODE = 1001
+
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_task)
         // calling the action bar
         var actionBar = getSupportActionBar()
+
 
         // showing the back button in action bar
         if (actionBar != null) {
@@ -124,6 +143,14 @@ class AddTaskActivity : AppCompatActivity() {
             timePickerDialog.show()
         }
 
+        val btnAddPicture = findViewById<Button>(R.id.BtnAddPicture)
+        pictureMeta = findViewById<TextView>(R.id.picture_meta)
+
+        btnAddPicture.setOnClickListener {
+            launchSystemFilePicker()
+        }
+
+
         // Set click listener for create new button
         createNewButton.setOnClickListener {
             val taskName = taskNameEditText.text.toString().trim()
@@ -132,6 +159,7 @@ class AddTaskActivity : AppCompatActivity() {
             val deadline = deadlineEditText.text.toString().trim()
             val startTime = startTimeEditText.text.toString().trim()
             val endTime = endTimeEditText.text.toString().trim()
+
 
             if (taskName.isNotEmpty() && taskDesc.isNotEmpty() && deadline.isNotEmpty() && startTime.isNotEmpty() && endTime.isNotEmpty()) {
                 // Insert data into Firebase database
@@ -200,4 +228,41 @@ class AddTaskActivity : AppCompatActivity() {
         }
     }
 
+
+
+    private fun launchSystemFilePicker() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+        intent.addCategory(Intent.CATEGORY_OPENABLE)
+        intent.type = "image/*"
+        startActivityForResult(intent, IMAGE_PICK_CODE)
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == IMAGE_PICK_CODE && resultCode == Activity.RESULT_OK && data != null) {
+            // Get the image URI
+            val imageUri = data.data
+            // Display image name on the interface
+            val imageName = getImageName(imageUri)
+            //pictureMeta.visibility = View
+            pictureMeta.text = imageName
+            // Upload the image to Firebase storage
+            FirebaseHelper.uploadImage(imageUri) { imageUrl ->
+                // Handle the uploaded image URL here
+                Toast.makeText(this, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    private fun getImageName(uri: Uri?): String {
+        uri?.let {
+            val cursor = contentResolver.query(uri, null, null, null, null)
+            cursor?.use { c ->
+                val nameIndex = c.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                c.moveToFirst()
+                return c.getString(nameIndex)
+            }
+        }
+        return ""
+    }
 }

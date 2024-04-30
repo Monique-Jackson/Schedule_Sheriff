@@ -1,11 +1,15 @@
 package com.example.schedule_sheriff
 
+import android.net.Uri
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
+import com.google.firebase.storage.FirebaseStorage
+import com.google.firebase.storage.StorageReference
+import java.util.UUID
 
 object FirebaseHelper {
     val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -90,9 +94,44 @@ object FirebaseHelper {
         }
     }
 
+    // Function to upload image to Firebase Storage
+    fun uploadImage(imageUri: Uri?, callback: (String?) -> Unit) {
+        if (imageUri == null) {
+            callback(null)
+            return
+        }
 
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val storageRef: StorageReference = FirebaseStorage.getInstance().reference
+            val imagesRef = storageRef.child("images")
+            val imageFileName = UUID.randomUUID().toString() // Generate a unique file name for the image
 
+            val imageRef = imagesRef.child("$userId/$imageFileName")
 
+            val uploadTask = imageRef.putFile(imageUri)
+            uploadTask.addOnCompleteListener { task ->
+                if (task.isSuccessful) {
+                    imageRef.downloadUrl.addOnSuccessListener { uri ->
+                        // Get the download URL of the uploaded image
+                        val imageUrl = uri.toString()
+                        callback(imageUrl)
+                    }.addOnFailureListener {
+                        // Handle failure to get download URL
+                        callback(null)
+                    }
+                } else {
+                    // Handle failure to upload image
+                    callback(null)
+                }
+            }
+        } else {
+            // Handle case where user is not logged in
+            callback(null)
+        }
+    }
 }
+
+
 
 
