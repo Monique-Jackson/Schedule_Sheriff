@@ -13,308 +13,340 @@
         android:scaleType="centerCrop"
         app:srcCompat="@drawable/profileoverviw" />
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <ImageView
-            android:id="@+id/imageView8"
-            android:layout_width="225dp"
-            android:layout_height="297dp"
-            android:scaleType="fitXY"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:srcCompat="@drawable/wantedposter" />
+        android:layout_height="wrap_content">
 
 
-        <ImageView
-            android:id="@+id/imageView9"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="112dp"
-            app:layout_constraintEnd_toEndOf="@+id/imageView8"
-            app:layout_constraintHorizontal_bias="0.505"
-            app:layout_constraintStart_toStartOf="@+id/imageView8"
-            app:layout_constraintTop_toTopOf="@+id/imageView8"
-            tools:srcCompat="@tools:sample/avatars" />
-
-        <TextView
-            android:id="@+id/textView33"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="64dp"
-            android:layout_marginTop="8dp"
-            android:fontFamily="@font/rye"
-            android:text="@string/sedrick"
-            android:textColor="#7B4D2A"
-            android:textSize="24sp"
-            app:layout_constraintStart_toStartOf="@+id/imageView8"
-            app:layout_constraintTop_toBottomOf="@+id/imageView9" />
-
-        <ScrollView
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
-            android:layout_height="483dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/imageView8">
+            android:layout_height="wrap_content">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <ImageView
+                android:id="@+id/profileAvatarImageView"
+                android:layout_width="225dp"
+                android:layout_height="297dp"
+                android:scaleType="fitXY"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:srcCompat="@drawable/wantedposter" />
+
+
+            <ImageView
+                android:id="@+id/imageView9"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
+                android:layout_marginTop="112dp"
+                app:layout_constraintEnd_toEndOf="@+id/profileAvatarImageView"
+                app:layout_constraintHorizontal_bias="0.505"
+                app:layout_constraintStart_toStartOf="@+id/profileAvatarImageView"
+                app:layout_constraintTop_toTopOf="@+id/profileAvatarImageView"
+                tools:srcCompat="@tools:sample/avatars" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+            <TextView
+                android:id="@+id/usernameTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="64dp"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/rye"
+                android:text="@string/sedrick"
+                android:textColor="#7B4D2A"
+                android:textSize="24sp"
+                app:layout_constraintStart_toStartOf="@+id/profileAvatarImageView"
+                app:layout_constraintTop_toBottomOf="@+id/imageView9" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                tools:layout_editor_absoluteY="297dp">
+
+                <TextView
+                    android:id="@+id/textView23"
+                    android:layout_width="77dp"
+                    android:layout_height="31dp"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/progress"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <SeekBar
+                    android:id="@+id/seekBar"
+                    style="@style/Widget.AppCompat.SeekBar.Discrete"
+                    android:layout_width="406dp"
+                    android:layout_height="49dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/select_btn"
+                    android:max="4"
+                    android:paddingStart="50dip"
+                    android:paddingEnd="50dip"
+                    android:progress="3"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView23" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
+                    android:layout_height="match_parent"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="@+id/seekBar"
+                    app:layout_constraintEnd_toEndOf="parent">
 
                     <TextView
-                        android:id="@+id/textView23"
-                        android:layout_width="77dp"
-                        android:layout_height="31dp"
-                        android:layout_marginStart="32dp"
-                        android:layout_marginTop="16dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:text="@string/progress"
-                        android:textColor="@color/dark_blue"
-                        android:textSize="14sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        android:id="@+id/textView6"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/lato"
+                        android:text="@string/outlaw"
+                        android:textAlignment="textEnd"
+                        android:textColor="@color/neutral_gray_60" />
 
-                    <SeekBar
-                        android:id="@+id/seekBar"
-                        style="@style/Widget.AppCompat.SeekBar.Discrete"
-                        android:layout_width="406dp"
-                        android:layout_height="49dp"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/select_btn"
-                        android:max="4"
-                        android:paddingStart="50dip"
-                        android:paddingEnd="50dip"
-                        android:progress="3"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/textView23" />
+                    <TextView
+                        android:id="@+id/textView16"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/lato"
+                        android:text="@string/citizen"
+                        android:textAlignment="textEnd"
+                        android:textColor="@color/neutral_gray_60" />
+
+                    <TextView
+                        android:id="@+id/textView17"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/lato"
+                        android:text="@string/bar_keep"
+                        android:textAlignment="center"
+                        android:textColor="@color/neutral_gray_60" />
+
+                    <TextView
+                        android:id="@+id/textView18"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/cowboy"
+                        android:textAlignment="center"
+                        android:textColor="@color/neutral_gray_60" />
+
+                    <TextView
+                        android:id="@+id/textView30"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/lato"
+                        android:text="Sheriff"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/neutral_gray_60" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/textView24"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="32dp"
+
+                    android:layout_marginTop="28dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/daily_time_goals"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/seekBar" />
+
+                <LinearLayout
+                    android:id="@+id/linearLayout2"
+                    android:layout_width="393dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView24">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:orientation="horizontal"
-                        app:layout_constraintBottom_toBottomOf="@+id/seekBar">
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/textView6"
+                            android:id="@+id/textView25"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginLeft="32dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/lato"
-                            android:text="@string/outlaw"
-                            android:textAlignment="textEnd"
-                            android:textColor="@color/neutral_gray_60" />
+                            android:fontFamily="@font/poppins_semibold"
+                            android:text="@string/min"
+                            android:textColor="@color/dark_blue"
+                            android:textSize="14sp" />
 
-                        <TextView
-                            android:id="@+id/textView16"
-                            android:layout_width="wrap_content"
+                        <EditText
+                            android:id="@+id/minGoalEditTextTime"
+                            android:layout_width="115dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginRight="16dp"
+                            android:layout_marginBottom="16dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/lato"
-                            android:text="@string/citizen"
-                            android:textAlignment="textEnd"
-                            android:textColor="@color/neutral_gray_60" />
+                            android:background="@drawable/textbox"
+                            android:ems="10"
+                            android:hint="@string/minimum_hours"
+                            android:inputType="number"
+                            android:paddingStart="10dp"
+                            android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
-                        <TextView
-                            android:id="@+id/textView17"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/lato"
-                            android:text="@string/bar_keep"
-                            android:textAlignment="center"
-                            android:textColor="@color/neutral_gray_60" />
-
-                        <TextView
-                            android:id="@+id/textView18"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/cowboy"
-                            android:textAlignment="center"
-                            android:textColor="@color/neutral_gray_60"/>
-
-                        <TextView
-                            android:id="@+id/textView30"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:fontFamily="@font/lato"
-                            android:text="Sheriff"
-                            android:textAlignment="textStart"
-                            android:textColor="@color/neutral_gray_60" />
                     </LinearLayout>
-
-                    <TextView
-                        android:id="@+id/textView24"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="32dp"
-
-                        android:layout_marginTop="28dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:text="@string/daily_time_goals"
-                        android:textColor="@color/dark_blue"
-                        android:textSize="14sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/seekBar" />
 
                     <LinearLayout
-                        android:id="@+id/linearLayout2"
-                        android:layout_width="393dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:orientation="vertical"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/textView24">
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                        <TextView
+                            android:id="@+id/textView26"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginLeft="32dp"
                             android:layout_weight="1"
-                            android:orientation="horizontal">
+                            android:fontFamily="@font/poppins_semibold"
+                            android:text="@string/max"
+                            android:textColor="@color/dark_blue"
+                            android:textSize="14sp" />
 
-                            <TextView
-                                android:id="@+id/textView25"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginLeft="32dp"
-                                android:layout_weight="1"
-                                android:fontFamily="@font/poppins_semibold"
-                                android:text="@string/min"
-                                android:textColor="@color/dark_blue"
-                                android:textSize="14sp" />
-
-                            <EditText
-                                android:id="@+id/editTextTime"
-                                android:layout_width="115dp"
-
-                                android:layout_height="wrap_content"
-                                android:layout_marginRight="16dp"
-                                android:layout_weight="1"
-                                android:ems="10"
-                                android:hint="@string/minimum_hours"
-                                android:inputType="time"
-                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
-
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                        <EditText
+                            android:id="@+id/maxGoalEditTextTime"
+                            android:layout_width="115dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="16dp"
+                            android:layout_marginBottom="16dp"
                             android:layout_weight="1"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/textView26"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginLeft="32dp"
-                                android:layout_weight="1"
-                                android:fontFamily="@font/poppins_semibold"
-                                android:text="@string/max"
-                                android:textColor="@color/dark_blue"
-                                android:textSize="14sp" />
-
-                            <EditText
-                                android:id="@+id/editTextTime2"
-                                android:layout_width="115dp"
-                                android:layout_height="wrap_content"
-                                android:layout_marginRight="16dp"
-                                android:layout_weight="1"
-                                android:ems="10"
-                                android:hint="@string/maximum_hours"
-                                android:inputType="time"
-                                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
-
-                        </LinearLayout>
+                            android:background="@drawable/textbox"
+                            android:ems="10"
+                            android:hint="@string/maximum_hours"
+                            android:inputType="number"
+                            android:paddingStart="10dp"
+                            android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/textView27"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="32dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_weight="1"
+                </LinearLayout>
 
-                        android:fontFamily="@font/poppins_semibold"
-                        android:text="@string/edit_profile_name"
-                        android:textColor="@color/dark_blue"
-                        android:textSize="14sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/linearLayout2" />
+                <TextView
+                    android:id="@+id/textView27"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_weight="1"
 
-                    <Spinner
-                        android:id="@+id/spinner"
-                        android:layout_width="305dp"
-                        android:layout_height="53dp"
-                        android:layout_marginStart="32dp"
-                        android:layout_marginTop="16dp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/textView27" />
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/edit_profile_name"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout2" />
 
-                    <TextView
-                        android:id="@+id/textView28"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="32dp"
-                        android:layout_marginTop="16dp"
-                        android:fontFamily="@font/poppins_semibold"
+                <EditText
+                    android:id="@+id/profileNameEditText"
+                    android:layout_width="330dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="32dp"
+                    android:background="@drawable/textbox"
+                    android:ems="10"
+                    android:hint="@string/username"
+                    android:inputType="text"
+                    android:paddingStart="5dp"
+                    android:text="Sedrick"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView27" />
 
-                        android:text="@string/available_themes"
-                        android:textColor="@color/dark_blue"
-                        android:textSize="14sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/spinner" />
+                <TextView
+                    android:id="@+id/textView37"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="36dp"
+                    android:layout_marginTop="28dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="Edit profile avatar"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/profileNameEditText" />
 
-                    <Spinner
-                        android:id="@+id/spinner2"
-                        android:layout_width="301dp"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="32dp"
-                        android:layout_marginTop="16dp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/textView28" />
+                <Spinner
+                    android:id="@+id/profileAvatarSpinner"
+                    android:layout_width="330dp"
+                    android:layout_height="53dp"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/textbox"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView37" />
 
-                    <TextView
-                        android:id="@+id/textView29"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="32dp"
-                        android:layout_marginTop="12dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:text="@string/trophies"
-                        android:textColor="@color/light_yellow_900"
-                        android:textSize="14sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/spinner2" />
+                <TextView
+                    android:id="@+id/textView28"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/available_themes"
+                    android:textColor="@color/dark_blue"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/profileAvatarSpinner" />
 
-                    <TextView
-                        android:id="@+id/textView31"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="36dp"
-                        android:layout_marginTop="16dp"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:text="@string/number_of_trophies"
-                        android:textColor="@color/black"
-                        android:textSize="14sp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@+id/textView29" />
+                <Spinner
+                    android:id="@+id/availableThemesSpinner"
+                    android:layout_width="330dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/textbox"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView28" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/textView29"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="32dp"
+                    android:layout_marginTop="12dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/trophies"
+                    android:textColor="@color/light_yellow_900"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/availableThemesSpinner" />
 
-            </LinearLayout>
-        </ScrollView>
+                <TextView
+                    android:id="@+id/numTrophiesTextView"
+                    android:layout_width="330dp"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="36dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/textbox"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:paddingStart="10dp"
+                    android:paddingTop="16dp"
+                    android:text="@string/number_of_trophies"
+                    android:textColor="@color/black"
+                    android:textSize="14sp"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/textView29" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+
 </FrameLayout>
