@@ -63,7 +63,7 @@
         Deadline
     </string>
     <string name="deadline_example">
-        October 15, 2023
+        Select Date
     </string>
 
     <string name="times_string">
@@ -73,11 +73,9 @@
         Start:
     </string>
     <string name="am_example">
-        02:30
+        Select Time
     </string>
-    <string name="am_string">
-        a.m.
-    </string>
+
 
 
     <string name="picture">

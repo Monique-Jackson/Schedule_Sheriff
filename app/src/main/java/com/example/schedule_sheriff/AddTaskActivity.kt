@@ -77,7 +77,7 @@ class AddTaskActivity : AppCompatActivity() {
 
 
         val startTimeEditText = findViewById<EditText>(R.id.et_am)
-        deadlineEditText.setOnClickListener {
+        startTimeEditText.setOnClickListener {
             val currentHour = LocalDateTime.now().hour
             val currentMinute = LocalDateTime.now().minute
 
@@ -86,7 +86,7 @@ class AddTaskActivity : AppCompatActivity() {
                 override fun onTimeSet(view: TimePicker?, hourOfDay: Int, minute: Int) {
                     // Update the EditText's text with the selected time
                     val selectedTime = "${String.format("%02d", hourOfDay)}:${String.format("%02d", minute)}"
-                    deadlineEditText.setText(selectedTime)
+                    startTimeEditText.setText(selectedTime)
                 }
             }
 
@@ -101,7 +101,7 @@ class AddTaskActivity : AppCompatActivity() {
         }
 
         val endTimeEditText = findViewById<EditText>(R.id.et_pm)
-        deadlineEditText.setOnClickListener {
+        endTimeEditText.setOnClickListener {
             val currentHour = LocalDateTime.now().hour
             val currentMinute = LocalDateTime.now().minute
 
@@ -110,7 +110,7 @@ class AddTaskActivity : AppCompatActivity() {
                 override fun onTimeSet(view: TimePicker?, hourOfDay: Int, minute: Int) {
                     // Update the EditText's text with the selected time
                     val selectedTime = "${String.format("%02d", hourOfDay)}:${String.format("%02d", minute)}"
-                    deadlineEditText.setText(selectedTime)
+                    endTimeEditText.setText(selectedTime)
                 }
             }
 
