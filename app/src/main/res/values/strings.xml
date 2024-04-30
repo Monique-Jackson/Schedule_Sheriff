@@ -37,7 +37,7 @@
         New Task
     </string>
     <string name="newTask_example">
-        Mobile App Interface Optimization
+        Enter Name/Title of Task
     </string>
 
 
@@ -45,7 +45,7 @@
         Task Description
     </string>
     <string name="taskDesc_example">
-        Optimize the user interface for our mobile app, ensuring a seamless and delightful user experience. Consider incorporating user feedback and modern design trends to enhance usability and aesthetics.
+        Enter Task Description
     </string>
 
 

@@ -86,14 +86,15 @@
 
         <Button
             android:id="@+id/button"
-            android:layout_width="wrap_content"
+            android:layout_width="157dp"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="115dp"
+            android:layout_marginLeft="135dp"
             android:layout_marginTop="20dp"
-            android:background="@drawable/ui_button_login"
+            android:backgroundTint="#5F2B00"
             android:text="@string/btnLogin"
             android:textAppearance="@style/btnStyle"
-            android:textSize="20sp"/>
+            android:textColor="@color/SandyWhite"
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/noAccount"
@@ -107,7 +108,7 @@
 
         <TextView
             android:id="@+id/signup_button"
-            android:layout_width="241dp"
+            android:layout_width="84dp"
             android:layout_height="36dp"
             android:layout_marginLeft="175dp"
             android:text="Sign Up"

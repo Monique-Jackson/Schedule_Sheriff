@@ -67,7 +67,7 @@
                     android:fontFamily="@font/poppins"
                     android:gravity="bottom"
                     android:lineSpacingExtra="-1sp"
-                    android:text="@string/newTask_example"
+                    android:hint="@string/newTask_example"
                     android:textAppearance="@style/editText_style" />
             </RelativeLayout>
 
@@ -111,8 +111,9 @@
                     android:id="@+id/tb_decs"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_marginLeft="5dp"
                     android:fontFamily="@font/poppins"
-                    android:gravity="bottom"
+                    android:gravity="top"
                     android:lineSpacingExtra="-1sp"
                     android:text="@string/taskDesc_example"
                     android:textAppearance="@style/editText_style" />
@@ -137,22 +138,31 @@
 
                 <TextView
                     android:id="@+id/tv_category"
-                    android:layout_width="229dp"
+                    android:layout_width="172dp"
                     android:layout_height="18dp"
                     android:layout_marginLeft="5dp"
                     android:layout_marginTop="5dp"
                     android:gravity="bottom"
                     android:text="@string/category_string"
-                    android:textAppearance="@style/newTask_style" />
+                    android:textAppearance="@style/newTask_style"
+                    />
 
-                <ImageButton
-                    android:id="@+id/btn_newCategory"
+                <Button
+                    android:id="@+id/BtnAddCategory"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/new_category_frame"
-                    android:text="@string/btnLogin"
-                    android:textAppearance="@style/btnStyle" />
+                    android:layout_height="53dp"
+                    android:backgroundTint="#FFFEF7"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="New Category"
+                    android:textSize="14sp"
+                    android:textColor="#6B664A"
+                    app:icon="@drawable/circle_plus_solid"
+                    app:iconTint="#2C502B"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.67"
+                    app:layout_constraintStart_toEndOf="@+id/textView15"
+                    app:layout_constraintTop_toTopOf="parent" />
             </LinearLayout>
 
             <RelativeLayout
@@ -211,11 +221,13 @@
                 android:layout_marginTop="5dp"
                 android:background="@drawable/task_name_frame">
 
-                <EditText
-                    android:id="@+id/et_deadline"
-                    android:layout_width="313dp"
+                <Button
+                    android:id="@+id/btn_deadline"
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginLeft="5dp"
+                    android:backgroundTint="#FFFEF7"
+                    android:textColor="#6B664A"
                     android:fontFamily="@font/poppins"
                     android:gravity="bottom"
                     android:lineSpacingExtra="-1sp"
