@@ -94,10 +94,26 @@
             android:text="@string/btnLogin"
             android:textAppearance="@style/btnStyle"
             android:textSize="20sp"/>
+
+        <TextView
+            android:id="@+id/noAccount"
+            android:layout_width="241dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="110dp"
+            android:layout_marginTop="10dp"
+            android:gravity="top"
+            android:text="Don't have an account?"
+            android:textAppearance="@style/password" />
+
+        <TextView
+            android:id="@+id/signup_button"
+            android:layout_width="241dp"
+            android:layout_height="36dp"
+            android:layout_marginLeft="175dp"
+            android:text="Sign Up"
+            android:textAppearance="@style/password" />
         <!--AS isn't listening to colour-->
 
-        <!--"No account" thingy needs to be added-->
-        <!-- Apparently there's a limited on how much can fit on a screen???-->
-        <!-- Unless scrollable...???-->
+
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
