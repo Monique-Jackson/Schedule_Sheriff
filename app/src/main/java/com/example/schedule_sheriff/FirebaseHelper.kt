@@ -1,8 +1,11 @@
 package com.example.schedule_sheriff
 
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 
 object FirebaseHelper {
     val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -21,6 +24,42 @@ object FirebaseHelper {
     fun getCurrentUser(): String? {
         return currentUser
     }
+
+    // Extension function to add a listener for a single value event
+    inline fun DatabaseReference.addSingleValueEventListener(crossinline onDataChange: (DataSnapshot) -> Unit, crossinline onCancelled: (DatabaseError) -> Unit) {
+        addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                onDataChange(snapshot)
+            }
+
+            override fun onCancelled(error: DatabaseError) {
+                onCancelled(error)
+            }
+        })
+    }
+
+    // Function to fetch categories from Firebase
+    fun getCategories(callback: (List<String>) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val categoriesRef = databaseReference.child(userId).child("categories")
+            categoriesRef.addSingleValueEventListener({ snapshot ->
+                val categories = mutableListOf<String>()
+                for (categorySnapshot in snapshot.children) {
+                    val categoryName = categorySnapshot.key // Use category name as the name
+                    categoryName?.let { categories.add(it) }
+                }
+                callback(categories)
+            }, {
+                // Handle database error
+                callback(emptyList())
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(emptyList())
+        }
+    }
+
 }
 
 

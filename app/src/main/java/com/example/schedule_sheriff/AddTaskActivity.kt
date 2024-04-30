@@ -1,15 +1,17 @@
 package com.example.schedule_sheriff
 
 import android.os.Bundle
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var taskNameEditText: EditText
     private lateinit var taskDescEditText: EditText
-    private lateinit var categoryEditText: EditText
+    private lateinit var categorySpinner: Spinner
     private lateinit var deadlineEditText: EditText
     private lateinit var startTimeEditText: EditText
     private lateinit var endTimeEditText: EditText
@@ -22,61 +24,78 @@ class AddTaskActivity : AppCompatActivity() {
         // Initialize views
         taskNameEditText = findViewById(R.id.et_taskName)
         taskDescEditText = findViewById(R.id.tb_decs)
-        categoryEditText = findViewById(R.id.et_category)
+        categorySpinner = findViewById(R.id.spinner_category)
         deadlineEditText = findViewById(R.id.et_deadline)
-        startTimeEditText = findViewById(R.id.et_am) // Assuming this is for start time
-        endTimeEditText = findViewById(R.id.et_pm) // Assuming this is for end time
+        startTimeEditText = findViewById(R.id.et_am) // this is for start time
+        endTimeEditText = findViewById(R.id.et_pm) //  this is for end time
         createNewButton = findViewById(R.id.btn_create_new)
+
+        // Fetch categories from Firebase and populate the spinner
+        FirebaseHelper.getCategories { categories ->
+            val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, categories)
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            categorySpinner.adapter = adapter
+        }
 
         // Set click listener for create new button
         createNewButton.setOnClickListener {
             val taskName = taskNameEditText.text.toString().trim()
             val taskDesc = taskDescEditText.text.toString().trim()
-            val category = categoryEditText.text.toString().trim()
+            val category = categorySpinner.selectedItem.toString()
             val deadline = deadlineEditText.text.toString().trim()
             val startTime = startTimeEditText.text.toString().trim()
             val endTime = endTimeEditText.text.toString().trim()
 
-            // Validate input (you can add validation logic here if needed)
-            if (taskName.isNotEmpty() && taskDesc.isNotEmpty() && category.isNotEmpty() && deadline.isNotEmpty() && startTime.isNotEmpty() && endTime.isNotEmpty()) {
-
+            if (taskName.isNotEmpty() && taskDesc.isNotEmpty() && deadline.isNotEmpty() && startTime.isNotEmpty() && endTime.isNotEmpty()) {
                 // Insert data into Firebase database
                 val userId = FirebaseHelper.getCurrentUser()
                 if (userId != null) {
-                    val taskRef =
-                        FirebaseHelper.databaseReference.child("users").child(userId).child("tasks")
-                            .child(taskName)
+                    val categoryRef = FirebaseHelper.databaseReference.child(userId).child("categories").child(category)
+                    val taskRef = categoryRef.child("tasks").child(taskName)
+                    val taskId = taskRef.key
                     val taskData = hashMapOf(
-                        "taskName" to taskName,
-                        "taskDesc" to taskDesc,
-                        "category" to category,
-                        "deadline" to deadline,
-                        "startTime" to startTime,
-                        "endTime" to endTime
+                        "task_name" to taskName,
+                        "task_description" to taskDesc,
+                        "task_deadline" to deadline,
+                        "task_start_time" to startTime,
+                        "task_end_time" to endTime
                     )
 
-                    taskRef.setValue(taskData)
-                        .addOnSuccessListener {
-                            Toast.makeText(
-                                this, "Task created successfully.",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                            finish() // Close activity after successful creation
-                        }
-                        .addOnFailureListener { e ->
-                            Toast.makeText(
-                                this, "Failed to create task: ${e.message}",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-
+                    taskId?.let { taskKey ->
+                        taskRef.setValue(taskData)
+                            .addOnSuccessListener {
+                                Toast.makeText(
+                                    this, "Task created successfully.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                                finish() // Close activity after successful creation
+                            }
+                            .addOnFailureListener { e ->
+                                Toast.makeText(
+                                    this, "Failed to create task: ${e.message}",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                    } ?: run {
+                        // Display error message if task key is null
+                        Toast.makeText(
+                            this, "Failed to create task: Task key is null.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
                 } else {
-                    // Display error message if any field is empty
+                    // Display error message if user is not logged in
                     Toast.makeText(
-                        this, "Please fill in all fields.",
+                        this, "Please log in to create tasks.",
                         Toast.LENGTH_SHORT
                     ).show()
                 }
+            } else {
+                // Display error message if any field is empty
+                Toast.makeText(
+                    this, "Please fill in all fields.",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
     }

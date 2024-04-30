@@ -225,18 +225,17 @@
                     android:layout_marginTop="5dp"
                     android:background="@drawable/task_name_frame" >
 
-                    <EditText
-                        android:id="@+id/et_category"
-                        android:layout_width="313dp"
+                    <Spinner
+                        android:id="@+id/spinner_category"
+                        android:layout_width="374dp"
                         android:layout_height="match_parent"
                         android:layout_marginLeft="5dp"
                         android:fontFamily="@font/poppins"
                         android:gravity="bottom"
                         android:lineSpacingExtra="-1sp"
-                        android:text="@string/category_example"
                         android:textAppearance="@style/editText_style" />
-                    <!--Needs to be a dropdown menu that displays the categories-->
                 </RelativeLayout>
+
 
                 <LinearLayout
                     android:layout_width="match_parent"
