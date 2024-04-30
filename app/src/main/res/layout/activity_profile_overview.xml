@@ -323,7 +323,7 @@
                     android:layout_marginTop="12dp"
                     android:fontFamily="@font/poppins_semibold"
                     android:text="@string/trophies"
-                    android:textColor="@color/light_yellow_900"
+                    android:textColor="@color/dark_blue"
                     android:textSize="14sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/availableThemesSpinner" />

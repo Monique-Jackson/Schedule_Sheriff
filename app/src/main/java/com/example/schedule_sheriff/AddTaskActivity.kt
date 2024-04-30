@@ -24,6 +24,7 @@ import androidx.core.content.ContextCompat
 import com.google.firebase.database.core.view.View
 import java.time.LocalDateTime
 import java.util.Calendar
+import android.Manifest
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var deadline : String
@@ -41,7 +42,6 @@ class AddTaskActivity : AppCompatActivity() {
     private val IMAGE_PICK_CODE = 1002
     // Request code for permission
     private val PERMISSION_REQUEST_CODE = 1001
-
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -228,13 +228,23 @@ class AddTaskActivity : AppCompatActivity() {
         }
     }
 
-
-
     private fun launchSystemFilePicker() {
+        // Check if permission is already granted
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+        // Permission is already granted, launch system file picker
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
         intent.addCategory(Intent.CATEGORY_OPENABLE)
         intent.type = "image/*"
         startActivityForResult(intent, IMAGE_PICK_CODE)
+        }
+        else {
+            // Permission is not granted, request the permission
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
+                PERMISSION_REQUEST_CODE
+            )
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -265,4 +275,28 @@ class AddTaskActivity : AppCompatActivity() {
         }
         return ""
     }
+
+    //Request user's permission for camera/photos
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            // Check if the permission is granted
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Permission is granted, launch the system file picker
+                launchSystemFilePicker()
+            } else {
+                // Permission is denied, show a message to the user
+                Toast.makeText(
+                    this,
+                    "Permission denied. You can grant the permission in the app settings.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
+
 }
