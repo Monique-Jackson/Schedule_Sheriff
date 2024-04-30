@@ -26,6 +26,7 @@
                     />
 
                 <CalendarView
+                    android:id="@+id/calendarView"
                     android:layout_width="390dp"
                     android:layout_marginTop="20dp"
                     android:layout_height="wrap_content"
@@ -80,38 +81,13 @@
                             android:text="Upcoming TASKS"
                             android:textSize="18sp" />
 
-                        <TextView
-                            style="@style/TxtLightBody"
-                            android:layout_width="390dp"
-                            android:layout_height="60dp"
-                            android:layout_marginTop="10dp"
-                            android:background="#D758350B"
-                            android:backgroundTint="@color/DarkBrown"
-                            android:padding="10dp"
-                            android:text="08:00 - 10:00 AM     Work on OPSC POE"
-                            android:textSize="18sp" />
-
-                        <TextView
-                            style="@style/TxtLightBody"
-                            android:layout_width="390dp"
-                            android:layout_height="60dp"
-                            android:layout_marginTop="10dp"
-                            android:background="#D758350B"
-                            android:backgroundTint="@color/DarkBrown"
-                            android:padding="10dp"
-                            android:text="10:00 - 12:00 AM     Go to PROG lecture"
-                            android:textSize="18sp" />
-
-                        <TextView
-                            style="@style/TxtLightBody"
-                            android:layout_width="390dp"
-                            android:layout_height="60dp"
-                            android:layout_marginTop="10dp"
-                            android:background="#D758350B"
-                            android:backgroundTint="@color/DarkBrown"
-                            android:padding="10dp"
-                            android:text="12:00 - 13:00 PM     Break"
-                            android:textSize="18sp" />
+                        <LinearLayout
+                            android:id="@+id/tasksContainer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+                            <!-- TextViews for tasks will be added here dynamically -->
+                        </LinearLayout>
                     </LinearLayout>
                 </ScrollView>
             </LinearLayout>

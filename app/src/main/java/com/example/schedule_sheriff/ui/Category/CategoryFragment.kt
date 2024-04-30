@@ -27,6 +27,7 @@ class CategoryFragment : Fragment() {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_category, container, false)
 
+
         // Initialize views
         BtnAddCategoryMain = view.findViewById(R.id.btn_add_category_main)
         BtnAddCategory = view.findViewById(R.id.btn_add_category)

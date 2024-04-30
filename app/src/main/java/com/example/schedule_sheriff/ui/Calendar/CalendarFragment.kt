@@ -1,31 +1,88 @@
 package com.example.schedule_sheriff.ui.Calendar
 
-import androidx.fragment.app.viewModels
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import com.example.schedule_sheriff.R
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Observer
+import com.example.schedule_sheriff.FirebaseHelper
+import com.example.schedule_sheriff.Task
+import com.example.schedule_sheriff.databinding.FragmentCalendarBinding
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class CalendarFragment : Fragment() {
 
-    companion object {
-        fun newInstance() = CalendarFragment()
-    }
-
+    private lateinit var binding: FragmentCalendarBinding
     private val viewModel: CalendarViewModel by viewModels()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        // TODO: Use the ViewModel
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        return inflater.inflate(R.layout.fragment_calendar, container, false)
+        // Inflate the layout for this fragment
+        binding = FragmentCalendarBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Set up ViewModel
+        viewModel.init(FirebaseHelper)
+
+        // Observe categories
+        viewModel.categories.observe(viewLifecycleOwner, Observer { categories -> })
+
+        // Fetch categories from Firebase
+        viewModel.fetchCategories()
+
+        // Observe tasks
+        viewModel.tasks.observe(viewLifecycleOwner, Observer { tasks ->
+            // Get selected date from CalendarView
+            binding.calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
+                // Clear existing tasks
+                binding.tasksContainer.removeAllViews()
+
+                val selectedDate = Calendar.getInstance().apply {
+                    set(year, month, dayOfMonth)
+                }.time
+
+                // Filter tasks based on deadline
+                val filteredTasks = tasks.filter { task ->
+                    val taskDeadline = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).parse(task.task_deadline)
+                    taskDeadline?.after(selectedDate) ?: false
+                }
+
+                // Add TextViews for each task
+                filteredTasks.forEach { task ->
+                    val taskTextView = createTaskTextView(task)
+                    binding.tasksContainer.addView(taskTextView)
+                }
+            }
+        })
+
+        // Fetch tasks from Firebase
+        viewModel.fetchTasks()
+    }
+
+    // Create TextView for a task
+    private fun createTaskTextView(task: Task): TextView {
+        val textView = TextView(requireContext())
+        textView.layoutParams = LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        textView.text = "${task.task_start_time} - ${task.task_end_time}: ${task.task_name}"
+        textView.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 18f)
+        textView.setTextColor(resources.getColor(android.R.color.white))
+
+        textView.setPadding(10, 10, 10, 10)
+        return textView
     }
 }

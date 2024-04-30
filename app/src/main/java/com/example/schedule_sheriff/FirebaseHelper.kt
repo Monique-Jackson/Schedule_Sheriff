@@ -60,6 +60,39 @@ object FirebaseHelper {
         }
     }
 
+    // Function to fetch all tasks from Firebase under all categories
+    fun getTasks(callback: (List<Task>) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(userSnapshot: DataSnapshot) {
+                    val tasks = mutableListOf<Task>()
+                    val categoriesSnapshot = userSnapshot.child("categories")
+                    for (categorySnapshot in categoriesSnapshot.children) {
+                        val tasksSnapshot = categorySnapshot.child("tasks")
+                        for (taskSnapshot in tasksSnapshot.children) {
+                            val task = taskSnapshot.getValue(Task::class.java)
+                            task?.let { tasks.add(it) }
+                        }
+                    }
+                    callback(tasks)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(emptyList())
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(emptyList())
+        }
+    }
+
+
+
+
 }
 
 

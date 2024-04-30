@@ -10,8 +10,7 @@
     <string name="Shedule_Sheriff">
         SCHEDULE SHERIFF
     </string>
-    <!--string name="password"> Password </string-->
-    <string name="password"> Password@01 </string>
+    <string name="password"> Password </string>
 
     <string name="NoAccount_Text">
         Don\'t have an account yet?
@@ -113,8 +112,7 @@
     </string>
     <string name="attachment_summary_off">Only download attachments when manually requested</string>
     <string name="howdy_there">Howdy, there!</string>
-    <!--string name="username">Username</string-->
-    <string name="username">Mike01</string>
+    <string name="username">Username</string>
 
     <string name="create_a_pa">Create a password (must be 8 characters)</string>
     <string name="confirm_pas">Confirm password</string>
