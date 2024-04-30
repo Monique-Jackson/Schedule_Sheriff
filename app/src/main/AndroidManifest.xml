@@ -15,17 +15,17 @@
         <activity
             android:name=".LoginActivity"
             android:exported="false"
-            android:label="@string/title_activity_login"
+            android:label="Login"
             android:theme="@style/Theme.Schedule_Sheriff" />
         <activity
             android:name=".MainActivity"
             android:exported="false"
-            android:label="@string/title_activity_main"
+            android:label="Home"
             android:theme="@style/Theme.Schedule_Sheriff" />
         <activity
             android:name=".AddTaskActivity"
             android:exported="false"
-            android:label="AddTaskActivity"
+            android:label="Create New Task"
             android:theme="@style/Theme.Schedule_Sheriff"/>
         <activity
             android:name=".SignUpActivity"

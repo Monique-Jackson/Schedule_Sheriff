@@ -13,61 +13,13 @@
         android:background="@drawable/new_task_bg" />
 
     <RelativeLayout
-        android:id="@+id/frame_42731"
-        android:layout_width="361dp"
-        android:layout_height="59dp"
-        android:layout_marginLeft="25dp"
-        android:layout_marginTop="40dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal">
-
-            <View
-                android:id="@+id/backArrow"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_alignParentLeft="true"
-                android:layout_alignParentTop="true"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/arrow_left" />
-
-            <TextView
-                android:id="@+id/createNew"
-                android:layout_width="199dp"
-                android:layout_height="23dp"
-                android:layout_marginLeft="10dp"
-                android:layout_marginTop="25dp"
-                android:fontFamily="@font/poppins"
-                android:gravity="bottom"
-                android:text="@string/cn_string"
-                android:textAppearance="@style/cn_style" />
-
-            <TextView
-                android:id="@+id/saveDraft"
-                android:layout_width="109dp"
-                android:layout_height="17dp"
-                android:layout_marginTop="20dp"
-                android:fontFamily="@font/poppins"
-                android:gravity="center_horizontal|bottom"
-                android:lineSpacingExtra="-1sp"
-                android:text="@string/sd_string"
-                android:textAppearance="@style/sd_style"
-                android:textColor="#EDF4ED"
-                android:textSize="12sp" />
-            <!--Might just hard code the size, color and string of this stuff-->
-        </LinearLayout>
-    </RelativeLayout>
-
-    <RelativeLayout
         android:id="@+id/dataFrame"
         android:layout_width="match_parent"
-        android:layout_height="825dp"
+        android:layout_height="908dp"
         android:layout_alignParentLeft="true"
         android:layout_alignParentTop="true"
         android:layout_marginTop="135dp"
-        android:background="@drawable/data_frame" >
+        android:background="@drawable/data_frame">
 
         <ScrollView
             android:layout_width="match_parent"
@@ -76,7 +28,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical" >
+                android:orientation="vertical">
 
                 <View
                     android:id="@+id/rectangle"
@@ -100,7 +52,7 @@
                         android:gravity="bottom"
                         android:text="@string/star_string"
                         android:textAppearance="@style/star_style"
-                        android:textSize="15sp"/>
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tv_taskName"
@@ -119,7 +71,7 @@
                     android:layout_height="40dp"
                     android:layout_marginLeft="15dp"
                     android:layout_marginTop="5dp"
-                    android:background="@drawable/task_name_frame" >
+                    android:background="@drawable/task_name_frame">
 
                     <EditText
                         android:id="@+id/et_taskName"
@@ -136,8 +88,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/star_taskDesc"
@@ -148,7 +100,7 @@
                         android:gravity="bottom"
                         android:text="@string/star_string"
                         android:textAppearance="@style/star_style"
-                        android:textSize="15sp"/>
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tv_taskDesc"
@@ -183,8 +135,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/star_category"
@@ -195,7 +147,7 @@
                         android:gravity="bottom"
                         android:text="@string/star_string"
                         android:textAppearance="@style/star_style"
-                        android:textSize="15sp"/>
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tv_category"
@@ -214,7 +166,7 @@
                         android:layout_weight="1"
                         android:background="@drawable/new_category_frame"
                         android:text="@string/btnLogin"
-                        android:textAppearance="@style/btnStyle"/>
+                        android:textAppearance="@style/btnStyle" />
                 </LinearLayout>
 
                 <RelativeLayout
@@ -223,7 +175,7 @@
                     android:layout_height="40dp"
                     android:layout_marginLeft="15dp"
                     android:layout_marginTop="5dp"
-                    android:background="@drawable/task_name_frame" >
+                    android:background="@drawable/task_name_frame">
 
                     <Spinner
                         android:id="@+id/spinner_category"
@@ -240,8 +192,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/star_deadline"
@@ -252,7 +204,7 @@
                         android:gravity="bottom"
                         android:text="@string/star_string"
                         android:textAppearance="@style/star_style"
-                        android:textSize="15sp"/>
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tv_deadline"
@@ -271,7 +223,7 @@
                     android:layout_height="40dp"
                     android:layout_marginLeft="15dp"
                     android:layout_marginTop="5dp"
-                    android:background="@drawable/task_name_frame" >
+                    android:background="@drawable/task_name_frame">
 
                     <EditText
                         android:id="@+id/et_deadline"
@@ -290,8 +242,8 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:orientation="horizontal"
-                    android:layout_marginTop="10dp">
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
 
                     <TextView
                         android:id="@+id/star_times"
@@ -302,7 +254,7 @@
                         android:gravity="bottom"
                         android:text="@string/star_string"
                         android:textAppearance="@style/star_style"
-                        android:textSize="15sp"/>
+                        android:textSize="15sp" />
 
                     <TextView
                         android:id="@+id/tv_times"
@@ -319,7 +271,7 @@
                     android:id="@+id/times_frame"
                     android:layout_width="match_parent"
                     android:layout_height="132dp"
-                    android:clipToOutline="true" >
+                    android:clipToOutline="true">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -449,11 +401,10 @@
                     android:layout_height="18dp"
                     android:layout_marginLeft="25dp"
                     android:layout_marginTop="5dp"
-                    android:text="@string/picture"
-                    android:textAppearance="@style/newTask_style"
-                    android:lineSpacingExtra="-3sp"
                     android:gravity="bottom"
-                    />
+                    android:lineSpacingExtra="-3sp"
+                    android:text="@string/picture"
+                    android:textAppearance="@style/newTask_style" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -475,8 +426,8 @@
                         android:layout_marginLeft="10dp"
                         android:layout_marginTop="5dp"
                         android:background="@drawable/add_frame"
-                        android:text="@string/picture"
-                        >
+                        android:text="@string/picture">
+
                         <TextView
                             android:id="@+id/plus"
                             android:layout_width="320dp"
@@ -484,8 +435,7 @@
                             android:layout_marginLeft="10dp"
                             android:text="@string/add"
                             android:textAppearance="@style/newTask_style"
-                            android:textSize="30sp"
-                            />
+                            android:textSize="30sp" />
                     </RelativeLayout>
                 </LinearLayout>
 
@@ -496,17 +446,16 @@
                     android:layout_height="52dp"
                     android:layout_marginLeft="35dp"
                     android:layout_marginTop="15dp"
-                    android:background="@drawable/add_button_frame"
-                    >
+                    android:background="@drawable/add_button_frame">
+
                     <Button
                         android:id="@+id/btn_create_new"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:text="@string/create_new_btn"
-                        android:textAppearance="@style/create_new_style"
-                        android:lineSpacingExtra="-1sp"
                         android:gravity="center_horizontal|bottom"
-                        />
+                        android:lineSpacingExtra="-1sp"
+                        android:text="@string/create_new_btn"
+                        android:textAppearance="@style/create_new_style" />
                 </RelativeLayout>
 
             </LinearLayout>
