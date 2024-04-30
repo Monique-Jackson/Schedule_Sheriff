@@ -36,4 +36,13 @@ object Worker {
         val dateFormat = SimpleDateFormat("dd MMM, yyyy", Locale.getDefault())
         return dateFormat.format(calendar.time)
     }
+
+    // Function to calculate the date after a specified number of days
+    fun getDateAfterDays(date: String, days: Int): String {
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd")
+        val calendar = Calendar.getInstance()
+        calendar.time = dateFormat.parse(date)
+        calendar.add(Calendar.DATE, days)
+        return dateFormat.format(calendar.time)
+    }
 }

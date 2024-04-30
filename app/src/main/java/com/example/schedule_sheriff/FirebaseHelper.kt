@@ -1,15 +1,11 @@
 package com.example.schedule_sheriff
 
-import android.net.Uri
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
-import com.google.firebase.storage.FirebaseStorage
-import com.google.firebase.storage.StorageReference
-import java.util.UUID
 
 object FirebaseHelper {
     val firebaseAuth: FirebaseAuth = FirebaseAuth.getInstance()
@@ -94,44 +90,63 @@ object FirebaseHelper {
         }
     }
 
-    // Function to upload image to Firebase Storage
-    fun uploadImage(imageUri: Uri?, callback: (String?) -> Unit) {
-        if (imageUri == null) {
-            callback(null)
-            return
-        }
-
+    // Function to fetch categories and their data from Firebase
+    fun getCategoriesWithData(callback: (List<CategoryData>) -> Unit) {
         val userId = getCurrentUser()
         if (userId != null) {
-            val storageRef: StorageReference = FirebaseStorage.getInstance().reference
-            val imagesRef = storageRef.child("images")
-            val imageFileName = UUID.randomUUID().toString() // Generate a unique file name for the image
-
-            val imageRef = imagesRef.child("$userId/$imageFileName")
-
-            val uploadTask = imageRef.putFile(imageUri)
-            uploadTask.addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    imageRef.downloadUrl.addOnSuccessListener { uri ->
-                        // Get the download URL of the uploaded image
-                        val imageUrl = uri.toString()
-                        callback(imageUrl)
-                    }.addOnFailureListener {
-                        // Handle failure to get download URL
-                        callback(null)
+            val categoriesRef = databaseReference.child(userId).child("categories")
+            categoriesRef.addSingleValueEventListener({ snapshot ->
+                val categoryDataList = mutableListOf<CategoryData>()
+                for (categorySnapshot in snapshot.children) {
+                    val categoryName = categorySnapshot.child("name").getValue(String::class.java)
+                    val categoryColor = categorySnapshot.child("color").getValue(String::class.java)
+                    val tasksSnapshot = categorySnapshot.child("tasks")
+                    val tasksList = mutableListOf<Task>()
+                    for (taskSnapshot in tasksSnapshot.children) {
+                        val task = taskSnapshot.getValue(Task::class.java)
+                        task?.let { tasksList.add(it) }
                     }
-                } else {
-                    // Handle failure to upload image
-                    callback(null)
+                    // Create CategoryData object with category name and tasks
+                    categoryName?.let {
+                        val categoryData = CategoryData(it, categoryColor ?: "", tasksList)
+                        categoryDataList.add(categoryData)
+                    }
                 }
-            }
+                callback(categoryDataList)
+            }, {
+                // Handle database error
+                callback(emptyList())
+            })
         } else {
             // Handle case where user is not logged in
-            callback(null)
+            callback(emptyList())
+        }
+    }
+
+    fun getTasksForCategory(category: String, callback: (List<Task>) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val categoryRef = databaseReference.child(userId).child("categories").child(category).child("tasks")
+            categoryRef.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(tasksSnapshot: DataSnapshot) {
+                    val tasks = mutableListOf<Task>()
+                    for (taskSnapshot in tasksSnapshot.children) {
+                        val task = taskSnapshot.getValue(Task::class.java)
+                        task?.let { tasks.add(it) }
+                    }
+                    callback(tasks)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(emptyList())
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(emptyList())
         }
     }
 }
-
-
 
 
