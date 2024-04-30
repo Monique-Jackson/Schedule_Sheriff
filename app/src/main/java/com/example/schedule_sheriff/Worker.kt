@@ -31,7 +31,7 @@ object Worker {
         }
     }
 
-    private fun getCurrentDate(): String {
+    fun getCurrentDate(): String {
         val calendar = Calendar.getInstance()
         val dateFormat = SimpleDateFormat("dd MMM, yyyy", Locale.getDefault())
         return dateFormat.format(calendar.time)

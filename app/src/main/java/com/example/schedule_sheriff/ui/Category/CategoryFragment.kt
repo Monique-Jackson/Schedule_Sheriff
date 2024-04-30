@@ -8,10 +8,12 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.GridLayout
 import android.widget.RadioGroup
+import android.widget.TextView
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
+import com.example.schedule_sheriff.Worker
 
 class CategoryFragment : Fragment() {
 
@@ -19,6 +21,8 @@ class CategoryFragment : Fragment() {
     private lateinit var BtnAddCategory: Button
     private lateinit var categoryNameEditText: EditText
     private lateinit var categoryColorRadioGroup: RadioGroup
+    private lateinit var helloText: TextView
+    private lateinit var dateText: TextView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -27,12 +31,20 @@ class CategoryFragment : Fragment() {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_category, container, false)
 
-
         // Initialize views
         BtnAddCategoryMain = view.findViewById(R.id.btn_add_category_main)
         BtnAddCategory = view.findViewById(R.id.btn_add_category)
         categoryNameEditText = view.findViewById(R.id.editTextText)
         categoryColorRadioGroup = view.findViewById(R.id.radioGroupColor)
+
+        helloText = view.findViewById(R.id.good_mornin)
+        dateText = view.findViewById(R.id.sept_2024)
+
+        Worker.updateHelloLabel { greeting: String ->
+            helloText.text = greeting
+        }
+
+        dateText.text =  Worker.getCurrentDate()
 
         // Set click listener for the main add category button
         BtnAddCategoryMain.setOnClickListener {

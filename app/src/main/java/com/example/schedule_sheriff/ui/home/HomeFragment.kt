@@ -11,6 +11,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.schedule_sheriff.AddTaskActivity
 import com.example.schedule_sheriff.R
+import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 
 class HomeFragment : Fragment() {
@@ -19,17 +20,29 @@ private var _binding: FragmentHomeBinding? = null
   // This property is only valid between onCreateView and
   // onDestroyView.
   private val binding get() = _binding!!
+  private lateinit var helloText: TextView
+  private lateinit var dateText: TextView
 
   override fun onCreateView(
     inflater: LayoutInflater,
     container: ViewGroup?,
     savedInstanceState: Bundle?
   ): View {
-    val homeViewModel =
-            ViewModelProvider(this).get(HomeViewModel::class.java)
+      val homeViewModel =
+          ViewModelProvider(this).get(HomeViewModel::class.java)
 
-    _binding = FragmentHomeBinding.inflate(inflater, container, false)
-    val root: View = binding.root
+      _binding = FragmentHomeBinding.inflate(inflater, container, false)
+      val root: View = binding.root
+
+
+      helloText = root.findViewById(R.id.textView2)
+      dateText = root.findViewById(R.id.textView3)
+
+      Worker.updateHelloLabel { greeting: String ->
+          helloText.text = greeting
+      }
+
+      dateText.text = Worker.getCurrentDate()
 
       val addTaskButton: Button = root.findViewById(R.id.BtnAddTask)
 
@@ -41,11 +54,11 @@ private var _binding: FragmentHomeBinding? = null
           // Start the AddTaskActivity
           startActivity(intent)
       }
-    val textView: TextView = binding.textView10
-    homeViewModel.text.observe(viewLifecycleOwner) {
-      textView.text = it
-    }
-    return root
+      val textView: TextView = binding.textView10
+      homeViewModel.text.observe(viewLifecycleOwner) {
+          textView.text = it
+      }
+      return root
   }
 
 override fun onDestroyView() {
