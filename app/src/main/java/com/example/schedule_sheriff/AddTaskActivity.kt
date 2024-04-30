@@ -1,15 +1,20 @@
 package com.example.schedule_sheriff
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.DatePicker
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Calendar
 
 class AddTaskActivity : AppCompatActivity() {
+    private lateinit var deadline : String
+
     private lateinit var taskNameEditText: EditText
     private lateinit var taskDescEditText: EditText
     private lateinit var categorySpinner: Spinner
@@ -17,10 +22,6 @@ class AddTaskActivity : AppCompatActivity() {
     private lateinit var startTimeEditText: EditText
     private lateinit var endTimeEditText: EditText
     private lateinit var createNewButton: Button
-
-
-
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,7 +38,7 @@ class AddTaskActivity : AppCompatActivity() {
         taskNameEditText = findViewById(R.id.et_taskName)
         taskDescEditText = findViewById(R.id.tb_decs)
         categorySpinner = findViewById(R.id.spinner_category)
-        deadlineEditText = findViewById(R.id.et_deadline)
+
         startTimeEditText = findViewById(R.id.et_am) // this is for start time
         endTimeEditText = findViewById(R.id.et_pm) //  this is for end time
         createNewButton = findViewById(R.id.btn_create_new)
@@ -47,6 +48,28 @@ class AddTaskActivity : AppCompatActivity() {
             val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, categories)
             adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
             categorySpinner.adapter = adapter
+        }
+
+
+        findViewById<Button>(R.id.btn_deadline).setOnClickListener {
+            // Create a calendar to get today's date
+            val datePickerCalendar = Calendar.getInstance()
+            val year = datePickerCalendar.get(Calendar.YEAR)
+            val month = datePickerCalendar.get(Calendar.MONTH)
+            val day = datePickerCalendar.get(Calendar.DAY_OF_MONTH)
+
+            // Show a date picker, starting from today's date
+            val listener = object : DatePickerDialog.OnDateSetListener {
+                override fun onDateSet(view: DatePicker?, year: Int, month: Int, dayOfMonth: Int) {
+                    // Update your order's deadline here
+                    deadline = "${day}-${month + 1}-${year}"
+                    // Update the text of the button with the selected date
+                    val selectedDate = "$dayOfMonth-${month + 1}-$year"
+                    findViewById<Button>(R.id.btn_deadline).text = selectedDate
+                }
+            }
+            val ordersDatePicker = DatePickerDialog(this@AddTaskActivity, listener, year, month, day)
+            ordersDatePicker.show()
         }
 
 

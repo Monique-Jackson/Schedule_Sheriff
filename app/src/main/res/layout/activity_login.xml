@@ -58,7 +58,8 @@
                 android:paddingLeft="10dp"
                 android:paddingTop="10dp"
                 android:hint="@string/username"
-                android:textAppearance="@style/username" />
+                android:textColor="#FFFEF7"
+                android:textAppearance="@style/password" />
         </RelativeLayout>
 
         <RelativeLayout
@@ -76,7 +77,8 @@
                 android:layout_gravity="center|top"
                 android:paddingLeft="10dp"
                 android:paddingTop="10dp"
-                android:hint="password"
+                android:hint="Password"
+                android:inputType="textPassword"
                 android:textAppearance="@style/password"
                 android:textColor="#FFFEF7"
                 android:textSize="20sp" />
