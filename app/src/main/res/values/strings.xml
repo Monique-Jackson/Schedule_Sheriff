@@ -37,7 +37,7 @@
         New Task
     </string>
     <string name="newTask_example">
-        Mobile App Interface Optimization
+        Enter Name/Title of Task
     </string>
 
 
@@ -45,7 +45,7 @@
         Task Description
     </string>
     <string name="taskDesc_example">
-        Optimize the user interface for our mobile app, ensuring a seamless and delightful user experience. Consider incorporating user feedback and modern design trends to enhance usability and aesthetics.
+        Enter Task Description
     </string>
 
 
@@ -63,7 +63,7 @@
         Deadline
     </string>
     <string name="deadline_example">
-        October 15, 2023
+        Select Date
     </string>
 
     <string name="times_string">
@@ -73,11 +73,9 @@
         Start:
     </string>
     <string name="am_example">
-        02:30
+        Select Time
     </string>
-    <string name="am_string">
-        a.m.
-    </string>
+
 
 
     <string name="picture">
@@ -131,4 +129,20 @@
     </string-array>
     <string name="title_activity_sign_up">SignUpActivity</string>
     <string name="title_activity_main">MainActivity</string>
+    <string name="sedrick">Sedrick</string>
+    <string name="progress">Progress</string>
+    <string name="daily_time_goals">Daily Time Goals</string>
+    <string name="min">Min:</string>
+    <string name="minimum_hours">e.g. 2</string>
+    <string name="max">Max:</string>
+    <string name="maximum_hours">e.g. 16</string>
+    <string name="edit_profile_name">Edit profile name</string>
+    <string name="available_themes">Available Themes</string>
+    <string name="trophies">Trophies</string>
+    <string name="number_of_trophies">Number of trophies collected:</string>
+    <string name="outlaw">Outlaw</string>
+    <string name="citizen">Citizen</string>
+    <string name="bar_keep">Bar Keep</string>
+    <string name="cowboy">Cowboy</string>
+    <string name="save">Save</string>
 </resources>
