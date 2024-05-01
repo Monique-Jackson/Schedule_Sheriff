@@ -71,12 +71,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="30dp"
                     android:layout_marginRight="20dp"
+                    android:textColor="@color/black"
                     android:checked="true"
-                    android:text="Regular Timer"
-                    android:textColorLink="@color/black" />
+                    android:text="Regular Timer" />
 
                 <RadioButton
                     android:id="@+id/radioButton3"
+                    android:textColor="@color/black"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pomodoro" />

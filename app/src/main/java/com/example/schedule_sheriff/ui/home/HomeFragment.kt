@@ -20,6 +20,7 @@ import com.example.schedule_sheriff.AddTaskActivity
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.Task
+import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import java.text.SimpleDateFormat
@@ -121,6 +122,7 @@ class HomeFragment : Fragment() {
 
                     fetchCompletedTasks()
                 }
+
             }
         }
 
@@ -212,12 +214,18 @@ class HomeFragment : Fragment() {
         blockLayout.setBackgroundResource(R.drawable.big_block)
         parentLayout.addView(blockLayout)
 
+        // Create a horizontal layout to hold the title and button
+        val titleLayout = LinearLayout(parentLayout.context)
+        titleLayout.orientation = LinearLayout.HORIZONTAL
+        blockLayout.addView(titleLayout)
+
         val titleTextView = TextView(parentLayout.context)
         titleTextView.id = View.generateViewId()
         val titleLayoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
+            0,
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
+        titleLayoutParams.weight = 1f
         titleLayoutParams.setMargins(convertDpToPx(20), convertDpToPx(12), 0, 0)
         titleTextView.layoutParams = titleLayoutParams
         titleTextView.text = title
@@ -227,7 +235,22 @@ class HomeFragment : Fragment() {
             parentLayout.context.resources.getDimensionPixelSize(R.dimen.text_size).toFloat()
         )
         titleTextView.typeface = ResourcesCompat.getFont(parentLayout.context, R.font.poppins)
-        blockLayout.addView(titleTextView)
+        titleLayout.addView(titleTextView)
+
+        // Create a timer button
+        val timerButton = Button(parentLayout.context)
+        val buttonLayoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        buttonLayoutParams.setMargins(convertDpToPx(10), convertDpToPx(12), 0, 0)
+        timerButton.layoutParams = buttonLayoutParams
+        timerButton.setOnClickListener {
+            val intent = Intent(parentLayout.context, TimerActivity::class.java)
+            intent.putExtra("title", title)
+            parentLayout.context.startActivity(intent)
+        }
+        titleLayout.addView(timerButton)
 
         val descriptionTextView = TextView(parentLayout.context)
         descriptionTextView.id = View.generateViewId()
@@ -258,6 +281,8 @@ class HomeFragment : Fragment() {
         dateTextView.setBackgroundColor(Color.parseColor("#D6E9D5"))
         blockLayout.addView(dateTextView)
     }
+
+
 
     private fun convertDpToPx(dp: Int): Int {
         return TypedValue.applyDimension(
