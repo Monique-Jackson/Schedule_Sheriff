@@ -12,14 +12,29 @@
         tools:layout="@layout/fragment_home" />
 
     <fragment
-        android:id="@+id/navigation_dashboard"
-        android:name="com.example.schedule_sheriff.ui.dashboard.DashboardFragment"
-        android:label="@string/title_dashboard"
-        tools:layout="@layout/fragment_dashboard" />
-
+        android:id="@+id/navigation_calendar"
+        android:name="com.example.schedule_sheriff.ui.Calendar.CalendarFragment"
+        android:label="Calendar"
+        tools:layout="@layout/fragment_calendar" />
     <fragment
-        android:id="@+id/navigation_notifications"
-        android:name="com.example.schedule_sheriff.ui.notifications.NotificationsFragment"
-        android:label="@string/title_notifications"
+        android:id="@+id/navigation_categories"
+        android:name="com.example.schedule_sheriff.ui.Category.CategoryFragment"
+        android:label="Category"
+        tools:layout="@layout/fragment_category" />
+    <fragment
+        android:id="@+id/navigation_settings"
+        android:name="com.example.schedule_sheriff.ui.Settings.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings" />
+    <fragment
+        android:id="@+id/navigation_TrophyPath"
+        android:name="com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment"
+        android:label="Trophy Path"
+        tools:layout="@layout/fragment_trophy_path" />
+    <fragment
+        android:id="@+id/fragment_notifications"
+        android:name="com.example.schedule_sheriff.ui.Notifications.NotificationsActivity"
+        android:label="Notifications"
         tools:layout="@layout/fragment_notifications" />
+
 </navigation>
