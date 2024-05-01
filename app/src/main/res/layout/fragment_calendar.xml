@@ -6,17 +6,16 @@
     android:layout_height="match_parent"
     tools:context=".ui.Calendar.CalendarFragment">
     <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
         <LinearLayout
             android:layout_width="1020dp"
             android:layout_height="wrap_content"
             android:background="@drawable/background_schedulesheriff">
 
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="10dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:orientation="vertical">
                 <TextView
                     android:layout_width="match_parent"
@@ -27,8 +26,10 @@
 
                 <CalendarView
                     android:id="@+id/calendarView"
-                    android:layout_width="390dp"
+                    android:layout_width="match_parent"
                     android:layout_marginTop="20dp"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginRight="10dp"
                     android:layout_height="wrap_content"
                     android:background="@drawable/roundedstyle"
                     android:backgroundTint="#B5FFA62B"
@@ -40,6 +41,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/roundedstyle"
                     android:backgroundTint="@color/OrangeSecondary"
+                    android:layout_marginLeft="25dp"
                     android:layout_marginTop="10dp"
                     android:padding="10dp">
                     <TextView
@@ -60,13 +62,16 @@
 
 
                 <ScrollView
-                    android:layout_width="390dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="421dp"
                     android:layout_marginTop="10dp"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginRight="10dp"
                     android:background="@drawable/roundedstyle"
                     android:backgroundTint="#CE58350B">
 
                     <LinearLayout
+
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical">

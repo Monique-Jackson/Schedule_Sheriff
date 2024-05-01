@@ -12,10 +12,8 @@ class CalendarViewModel : ViewModel() {
     private val _tasks = MutableLiveData<List<Task>>()
     val tasks: LiveData<List<Task>> = _tasks
 
-    // LiveData for categories
-    val categories: MutableLiveData<List<String>> by lazy {
-        MutableLiveData<List<String>>()
-    }
+    private val _categories = MutableLiveData<List<String>>()
+    val categories: LiveData<List<String>> = _categories
 
     // Initialize ViewModel with FirebaseHelper
     fun init(firebaseHelper: FirebaseHelper) {
@@ -23,13 +21,15 @@ class CalendarViewModel : ViewModel() {
     }
 
     // Fetch categories from Firebase
-    fun fetchCategories() {
+    fun fetchCategoriesAndTasks() {
         firebaseHelper.getCategories { categoriesList ->
-            categories.postValue(categoriesList)
+            _categories.postValue(categoriesList)
+            // Fetch tasks after categories are fetched
+            fetchTasks()
         }
     }
 
-    fun fetchTasks() {
+    private fun fetchTasks() {
         firebaseHelper.getTasks { tasks ->
             _tasks.postValue(tasks)
         }

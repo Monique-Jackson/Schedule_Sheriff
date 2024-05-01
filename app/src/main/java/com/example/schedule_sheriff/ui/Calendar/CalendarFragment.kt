@@ -1,6 +1,7 @@
 package com.example.schedule_sheriff.ui.Calendar
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -36,40 +37,54 @@ class CalendarFragment : Fragment() {
         // Set up ViewModel
         viewModel.init(FirebaseHelper)
 
-        // Observe categories
-        viewModel.categories.observe(viewLifecycleOwner, Observer { categories -> })
-
-        // Fetch categories from Firebase
-        viewModel.fetchCategories()
-
         // Observe tasks
         viewModel.tasks.observe(viewLifecycleOwner, Observer { tasks ->
-            // Get selected date from CalendarView
+            // Set up CalendarView listener
             binding.calendarView.setOnDateChangeListener { _, year, month, dayOfMonth ->
-                // Clear existing tasks
-                binding.tasksContainer.removeAllViews()
-
-                val selectedDate = Calendar.getInstance().apply {
-                    set(year, month, dayOfMonth)
-                }.time
-
-                // Filter tasks based on deadline
-                val filteredTasks = tasks.filter { task ->
-                    val taskDeadline = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).parse(task.task_deadline)
-                    taskDeadline?.after(selectedDate) ?: false
-                }
-
-                // Add TextViews for each task
-                filteredTasks.forEach { task ->
-                    val taskTextView = createTaskTextView(task)
-                    binding.tasksContainer.addView(taskTextView)
-                }
+                displayTasksForSelectedDate(tasks, year, month, dayOfMonth)
             }
         })
 
-        // Fetch tasks from Firebase
-        viewModel.fetchTasks()
+        // Fetch categories and tasks from Firebase
+        viewModel.fetchCategoriesAndTasks()
     }
+
+
+
+    private fun displayTasksForSelectedDate(tasks: List<Task>, year: Int, month: Int, dayOfMonth: Int) {
+        // Log the selected date components
+        Log.d("CalendarFragment", "Selected date: Year: $year, Month: $month, Day: $dayOfMonth")
+
+        // Clear existing tasks
+        binding.tasksContainer.removeAllViews()
+
+        // Set the selected date
+        val selectedDate = Calendar.getInstance().apply {
+            set(year, month, dayOfMonth)
+        }.time
+
+        // Format selected date to "dd-MM-yyyy"
+        val dateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        val selectedDateString = dateFormat.format(selectedDate)
+
+        // Filter tasks based on deadline
+        val filteredTasks = tasks.filter { task ->
+            // Parse task deadline to Date object
+            val deadlineDateFormat = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+            val taskDeadline = deadlineDateFormat.parse(task.task_deadline)
+
+            // Compare task deadline date with selected date
+            taskDeadline != null && deadlineDateFormat.format(taskDeadline) == selectedDateString
+        }
+
+
+        // Create TextViews for filtered tasks and add them to tasksContainer
+        filteredTasks.forEach { task ->
+            val taskTextView = createTaskTextView(task)
+            binding.tasksContainer.addView(taskTextView)
+        }
+    }
+
 
     // Create TextView for a task
     private fun createTaskTextView(task: Task): TextView {
