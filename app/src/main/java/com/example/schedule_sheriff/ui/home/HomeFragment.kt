@@ -6,10 +6,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import com.example.schedule_sheriff.AddTaskActivity
+import com.example.schedule_sheriff.NotificationsActivity
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
@@ -33,6 +35,21 @@ private var _binding: FragmentHomeBinding? = null
 
       _binding = FragmentHomeBinding.inflate(inflater, container, false)
       val root: View = binding.root
+
+      // Find the ImageButton by its ID
+      val notificationButton: ImageButton = root.findViewById(R.id.imageView2)
+
+      // Set an OnClickListener on the ImageButton
+      notificationButton.setOnClickListener {
+          // Create an instance of the NotificationsFragment
+          val fragment = NotificationsActivity()
+
+          // Replace the current fragment with the NotificationsFragment
+          requireActivity().supportFragmentManager.beginTransaction()
+              .replace(R.id.fragment_home, fragment)
+              .addToBackStack(null)
+              .commit()
+      }
 
 
       helloText = root.findViewById(R.id.textView2)
