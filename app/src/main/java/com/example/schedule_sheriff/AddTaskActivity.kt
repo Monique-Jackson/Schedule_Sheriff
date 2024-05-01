@@ -8,6 +8,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.util.Log
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -21,10 +22,12 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.google.android.gms.tasks.Task
 import com.google.firebase.database.core.view.View
 import java.time.LocalDateTime
 import java.util.Calendar
-import android.Manifest
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var deadline : String
@@ -33,16 +36,13 @@ class AddTaskActivity : AppCompatActivity() {
     private lateinit var taskNameEditText: EditText
     private lateinit var taskDescEditText: EditText
     private lateinit var categorySpinner: Spinner
-    private lateinit var deadlineEditText: EditText
-    private lateinit var startTimeEditText: EditText
-    private lateinit var endTimeEditText: EditText
+    private lateinit var deadlineEditText: Button
+    private lateinit var startTimeEditText: Button
+    private lateinit var endTimeEditText: Button
     private lateinit var createNewButton: Button
 
     // Request code for image pick
     private val IMAGE_PICK_CODE = 1002
-    // Request code for permission
-    private val PERMISSION_REQUEST_CODE = 1001
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,7 +60,7 @@ class AddTaskActivity : AppCompatActivity() {
         taskNameEditText = findViewById(R.id.et_taskName)
         taskDescEditText = findViewById(R.id.tb_decs)
         categorySpinner = findViewById(R.id.spinner_category)
-
+        deadlineEditText = findViewById(R.id.btn_deadline)
         startTimeEditText = findViewById(R.id.et_am) // this is for start time
         endTimeEditText = findViewById(R.id.et_pm) //  this is for end time
         createNewButton = findViewById(R.id.btn_create_new)
@@ -73,6 +73,7 @@ class AddTaskActivity : AppCompatActivity() {
         }
 
 
+        //Getting the date through DatePicker
         findViewById<Button>(R.id.btn_deadline).setOnClickListener {
             // Create a calendar to get today's date
             val datePickerCalendar = Calendar.getInstance()
@@ -90,132 +91,158 @@ class AddTaskActivity : AppCompatActivity() {
                     findViewById<Button>(R.id.btn_deadline).text = selectedDate
                 }
             }
-            val ordersDatePicker = DatePickerDialog(this@AddTaskActivity, listener, year, month, day)
+            val ordersDatePicker =
+                DatePickerDialog(this@AddTaskActivity, listener, year, month, day)
             ordersDatePicker.show()
         }
 
-
-        val startTimeEditText = findViewById<EditText>(R.id.et_am)
-        startTimeEditText.setOnClickListener {
-            val currentHour = LocalDateTime.now().hour
-            val currentMinute = LocalDateTime.now().minute
-
-            // Show a time picker, starting from the current time
-            val listener = object : TimePickerDialog.OnTimeSetListener {
-                override fun onTimeSet(view: TimePicker?, hourOfDay: Int, minute: Int) {
-                    // Update the EditText's text with the selected time
-                    val selectedTime = "${String.format("%02d", hourOfDay)}:${String.format("%02d", minute)}"
-                    startTimeEditText.setText(selectedTime)
-                }
-            }
-
-            val timePickerDialog = TimePickerDialog(
-                this@AddTaskActivity,
-                listener,
-                currentHour,
-                currentMinute,
-                false
-            )
-            timePickerDialog.show()
+        //Getting Start Time
+        val startTimeButton = findViewById<Button>(R.id.et_am) // Update ID as needed
+        startTimeButton.setOnClickListener {
+            setupTimePicker(startTimeButton)
+        }
+        //Getting End Time
+        val endTimeButton = findViewById<Button>(R.id.et_pm) // Update ID as needed
+        endTimeButton.setOnClickListener {
+            setupTimePicker(endTimeButton)
         }
 
-        val endTimeEditText = findViewById<EditText>(R.id.et_pm)
-        endTimeEditText.setOnClickListener {
-            val currentHour = LocalDateTime.now().hour
-            val currentMinute = LocalDateTime.now().minute
+        //Getting Spinner Info
+        /*val spinner: Spinner = findViewById(R.id.spinner_category)
+        // Create an ArrayAdapter using the string array and a default spinner layout.
+        ArrayAdapter.createFromResource(
+            this,
+            R.array.categories_array,
+            android.R.layout.simple_spinner_item
+        ).also { adapter ->
+            // Specify the layout to use when the list of choices appears.
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            // Apply the adapter to the spinner.
+            spinner.adapter = adapter
+        }*/
 
-            // Show a time picker, starting from the current time
-            val listener = object : TimePickerDialog.OnTimeSetListener {
-                override fun onTimeSet(view: TimePicker?, hourOfDay: Int, minute: Int) {
-                    // Update the EditText's text with the selected time
-                    val selectedTime = "${String.format("%02d", hourOfDay)}:${String.format("%02d", minute)}"
-                    endTimeEditText.setText(selectedTime)
-                }
-            }
-
-            val timePickerDialog = TimePickerDialog(
-                this@AddTaskActivity,
-                listener,
-                currentHour,
-                currentMinute,
-                false
-            )
-            timePickerDialog.show()
-        }
-
+        //Getting Image from user
         val btnAddPicture = findViewById<Button>(R.id.BtnAddPicture)
-        pictureMeta = findViewById<TextView>(R.id.picture_meta)
+        pictureMeta = findViewById(R.id.picture_meta)
 
         btnAddPicture.setOnClickListener {
             launchSystemFilePicker()
         }
 
 
-        // Set click listener for create new button
         createNewButton.setOnClickListener {
+            // Get user inputs
             val taskName = taskNameEditText.text.toString().trim()
             val taskDesc = taskDescEditText.text.toString().trim()
-            val category = categorySpinner.selectedItem.toString()
+            val category = categorySpinner.selectedItem?.toString() ?: ""
             val deadline = deadlineEditText.text.toString().trim()
             val startTime = startTimeEditText.text.toString().trim()
             val endTime = endTimeEditText.text.toString().trim()
 
+            // Validate and display error message if needed
+            val errorMessage = validateUserInput(taskName, taskDesc, deadline, startTime, endTime)
+            if (errorMessage.isNotEmpty()) {
+                Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
+                return@setOnClickListener // Exit click listener if validation fails
+            }
 
-            if (taskName.isNotEmpty() && taskDesc.isNotEmpty() && deadline.isNotEmpty() && startTime.isNotEmpty() && endTime.isNotEmpty()) {
-                // Insert data into Firebase database
-                val userId = FirebaseHelper.getCurrentUser()
-                if (userId != null) {
-                    val categoryRef = FirebaseHelper.databaseReference.child(userId).child("categories").child(category)
-                    val taskRef = categoryRef.child("tasks").child(taskName)
-                    val taskId = taskRef.key
-                    val taskData = hashMapOf(
-                        "task_name" to taskName,
-                        "task_description" to taskDesc,
-                        "task_deadline" to deadline,
-                        "task_start_time" to startTime,
-                        "task_end_time" to endTime
-                    )
+            // Get current user and database reference (assuming FirebaseHelper methods exist)
+            val userId = FirebaseHelper.getCurrentUser()
+            val databaseReference = FirebaseHelper.databaseReference
 
-                    taskId?.let { taskKey ->
-                        taskRef.setValue(taskData)
-                            .addOnSuccessListener {
-                                Toast.makeText(
-                                    this, "Task created successfully.",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                                finish() // Close activity after successful creation
-                            }
-                            .addOnFailureListener { e ->
-                                Toast.makeText(
-                                    this, "Failed to create task: ${e.message}",
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                    } ?: run {
-                        // Display error message if task key is null
-                        Toast.makeText(
-                            this, "Failed to create task: Task key is null.",
-                            Toast.LENGTH_SHORT
-                        ).show()
+            if (userId != null && databaseReference != null) {
+                // Create task data
+                val taskData = hashMapOf(
+                    "task_name" to taskName,
+                    "task_description" to taskDesc,
+                    "task_deadline" to deadline,
+                    "task_start_time" to startTime,
+                    "task_end_time" to endTime
+                )
+
+                // Create task reference with category path
+                val categoryRef = databaseReference.child(userId).child("categories").child(category)
+                val taskRef = categoryRef.child("tasks").child(taskName)
+
+                // Save task to Firebase
+                taskRef.setValue(taskData)
+                    .addOnSuccessListener {
+                        Toast.makeText(this, "Task created successfully.", Toast.LENGTH_SHORT).show()
+                        navigateToLoginActivity()
+                        finish() // Close activity after successful creation (optional)
                     }
-                } else {
-                    // Display error message if user is not logged in
-                    Toast.makeText(
-                        this, "Please log in to create tasks.",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+                    .addOnFailureListener { e ->
+                        Toast.makeText(this, "Failed to create task: ${e.message}", Toast.LENGTH_SHORT).show()
+                    }
             } else {
-                // Display error message if any field is empty
-                Toast.makeText(
-                    this, "Please fill in all fields.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                // Handle user not logged in or database reference issue
+                val message = if (userId == null) {
+                    "Please log in to create tasks."
+                } else {
+                    "Failed to create task: Database reference is null."
+                }
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    //TimePicker Method
+    private fun setupTimePicker(button: Button) {
+        val currentHour = LocalDateTime.now().hour
+        val currentMinute = LocalDateTime.now().minute
+
+        // Show a time picker, starting from the current time
+        val listener = object : TimePickerDialog.OnTimeSetListener {
+            override fun onTimeSet(view: TimePicker?, hourOfDay: Int, minute: Int) {
+                val selectedTime =
+                    "${String.format("%02d", hourOfDay)}:${String.format("%02d", minute)}"
+                button.text = selectedTime
             }
         }
 
-
+        val timePickerDialog = TimePickerDialog(
+            this@AddTaskActivity,
+            listener,
+            currentHour,
+            currentMinute,
+            false
+        )
+        timePickerDialog.show()
     }
+
+    private fun navigateToLoginActivity() {
+        val intent = Intent(this, MainActivity::class.java)
+        startActivity(intent)
+    }
+
+    // Function to validate user input (optional, customize validation logic)
+    private fun validateUserInput(
+        taskName: String,
+        taskDesc: String,
+        deadline: String,
+        startTime: String,
+        endTime: String
+    ): String {
+        val messages = mutableListOf<String>()
+        if (taskName.isEmpty()) {
+            messages.add("Please enter a task name.")
+        }
+        if (taskDesc.isEmpty()) {
+            messages.add("Please enter a task description.")
+        }
+        if (deadline.isEmpty()) {
+            messages.add("Please set a deadline for the task.")
+        }
+        if (startTime.isEmpty()) {
+            messages.add("Please enter the start time for the task.")
+        }
+        if (endTime.isEmpty()) {
+            messages.add("Please enter the end time for the task.")
+        }
+        return messages.joinToString("\n") // Combine error messages
+    }
+
+
     // this event will enable the back
     // function to the button on press
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -228,25 +255,15 @@ class AddTaskActivity : AppCompatActivity() {
         }
     }
 
+    //Getting Category Data
     private fun launchSystemFilePicker() {
-        // Check if permission is already granted
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-        // Permission is already granted, launch system file picker
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
         intent.addCategory(Intent.CATEGORY_OPENABLE)
         intent.type = "image/*"
         startActivityForResult(intent, IMAGE_PICK_CODE)
-        }
-        else {
-            // Permission is not granted, request the permission
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                PERMISSION_REQUEST_CODE
-            )
-        }
     }
 
+    //Sending Image to Firebase
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == IMAGE_PICK_CODE && resultCode == Activity.RESULT_OK && data != null) {
@@ -264,6 +281,7 @@ class AddTaskActivity : AppCompatActivity() {
         }
     }
 
+    //Getting Image
     private fun getImageName(uri: Uri?): String {
         uri?.let {
             val cursor = contentResolver.query(uri, null, null, null, null)
@@ -275,28 +293,4 @@ class AddTaskActivity : AppCompatActivity() {
         }
         return ""
     }
-
-    //Request user's permission for camera/photos
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == PERMISSION_REQUEST_CODE) {
-            // Check if the permission is granted
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Permission is granted, launch the system file picker
-                launchSystemFilePicker()
-            } else {
-                // Permission is denied, show a message to the user
-                Toast.makeText(
-                    this,
-                    "Permission denied. You can grant the permission in the app settings.",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-        }
-    }
-
 }

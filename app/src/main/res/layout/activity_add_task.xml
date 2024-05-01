@@ -295,7 +295,7 @@
                         android:layout_marginTop="17dp"
                         android:background="@drawable/times_frame" >
 
-                        <EditText
+                        <Button
                             android:id="@+id/et_am"
                             android:layout_width="102dp"
                             android:layout_height="35dp"
@@ -337,7 +337,7 @@
                         android:layout_marginTop="80dp"
                         android:background="@drawable/times_frame" >
 
-                        <EditText
+                        <Button
                             android:id="@+id/et_pm"
                             android:layout_width="102dp"
                             android:layout_height="35dp"
