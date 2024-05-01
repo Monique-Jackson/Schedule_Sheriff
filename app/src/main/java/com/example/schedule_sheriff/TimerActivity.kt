@@ -17,7 +17,7 @@ class TimerActivity : AppCompatActivity() {
     lateinit var timerHelper:TimerHelper
     lateinit var binding: ActivityTimerBinding
     private var taskTime: Double = 0.0
-    private  var currentTask:Task? = null
+    private var currentTask:Task? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -53,6 +53,14 @@ class TimerActivity : AppCompatActivity() {
 
         timer.scheduleAtFixedRate(TimeTask(), 0, 500)
         //--------------------------------------------------------------------
+        // Ensuring the data is accurate on timer and setting the description , task name and category
+        val taskName: String? = intent.getStringExtra("title")
+        if (!taskName.isNullOrEmpty()) {
+            fetchTaskDetails(taskName)
+
+
+        }
+
 
     }
     //For the back button
@@ -106,17 +114,29 @@ fun saveTotalHours(totalHours: Double) {
 }
 
     // fetches all task Info
-    private fun fetchTaskDetails(taskName: String) {
-        FirebaseHelper.getTaskByName(taskName) { task ->
-            if (task != null) {
-                currentTask = task
-
-            } else {
-                // Task not found or failed to fetch details
-                // Handle the error condition
+    private fun fetchTaskDetails(taskName: String?) {
+        taskName?.let {
+            FirebaseHelper.getTaskByName(it) { task ->
+                task?.let {
+                    currentTask = task
+                    updateUIWithTaskDetails(task)
+                } ?: run {
+                    // Handle task not found or failed to fetch details
+                }
             }
         }
     }
+    //Updates task details
+
+    private fun updateUIWithTaskDetails(task: Task) {
+        binding.apply {
+            TxtCategoryTitle.text = task.task_Category.toString()
+            TxtTaskTitle.text = task.task_name
+            TxtDescription.text = task.task_description
+            TxtDeadline.text = task.task_deadline
+        }
+    }
+    //Reset and save the timer data
     private fun resetAction()
     {
 
