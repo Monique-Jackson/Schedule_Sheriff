@@ -17,6 +17,7 @@ class TimerActivity : AppCompatActivity() {
     lateinit var timerHelper:TimerHelper
     lateinit var binding: ActivityTimerBinding
     private var taskTime: Double = 0.0
+    private  var currentTask:Task? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -104,6 +105,18 @@ fun saveTotalHours(totalHours: Double) {
     }
 }
 
+    // fetches all task Info
+    private fun fetchTaskDetails(taskName: String) {
+        FirebaseHelper.getTaskByName(taskName) { task ->
+            if (task != null) {
+                currentTask = task
+
+            } else {
+                // Task not found or failed to fetch details
+                // Handle the error condition
+            }
+        }
+    }
     private fun resetAction()
     {
 

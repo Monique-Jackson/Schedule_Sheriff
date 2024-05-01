@@ -28,6 +28,41 @@ object FirebaseHelper {
     fun getCurrentUser(): String? {
         return currentUser
     }
+    // Function to get task details by task name
+    fun getTaskByName(taskName: String, callback: (Task?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(userSnapshot: DataSnapshot) {
+                    var foundTask: Task? = null
+                    val categoriesSnapshot = userSnapshot.child("categories")
+                    for (categorySnapshot in categoriesSnapshot.children) {
+                        val tasksSnapshot = categorySnapshot.child("tasks")
+                        for (taskSnapshot in tasksSnapshot.children) {
+                            val task = taskSnapshot.getValue(Task::class.java)
+                            if (task != null && task.task_name == taskName) {
+                                foundTask = task
+                                break
+                            }
+                        }
+                        if (foundTask != null) {
+                            break
+                        }
+                    }
+                    callback(foundTask)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(null)
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(null)
+        }
+    }
 
     // Extension function to add a listener for a single value event
     inline fun DatabaseReference.addSingleValueEventListener(
