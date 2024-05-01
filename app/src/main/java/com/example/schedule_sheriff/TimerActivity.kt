@@ -2,14 +2,8 @@ package com.example.schedule_sheriff
 
 import android.os.Bundle
 import android.view.MenuItem
-import android.widget.ImageView
-import android.widget.RadioButton
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.bumptech.glide.Glide
 import com.example.schedule_sheriff.databinding.ActivityTimerBinding
-import com.google.firebase.Firebase
-import com.google.firebase.storage.storage
 import java.util.Date
 import java.util.Timer
 import java.util.TimerTask
@@ -17,17 +11,12 @@ import java.util.TimerTask
 
 class TimerActivity : AppCompatActivity() {
 
-    private val storageRef = Firebase.storage.reference
+
 
     private val timer = Timer()
-    lateinit var timerHelper: TimerHelper
+    lateinit var timerHelper:TimerHelper
     lateinit var binding: ActivityTimerBinding
     private var taskTime: Double = 0.0
-    private var currentTask: Task? = null
-    private lateinit var TxtCategoryTitle: TextView
-    private lateinit var TxtTaskTitle: TextView
-    private lateinit var TxtDescription: TextView
-    private lateinit var TxtDeadline: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,71 +27,33 @@ class TimerActivity : AppCompatActivity() {
         // calling the action bar
         var actionBar = getSupportActionBar()
 
+
         // showing the back button in action bar
-        actionBar?.setDisplayHomeAsUpEnabled(true)
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(true)
+        }
 
-        binding.BtnPlay.setOnClickListener { startStopAction() }
-        binding.BtnReset.setOnClickListener { resetAction() }
+        binding.BtnPlay.setOnClickListener{ startStopAction() }
+        binding.BtnReset.setOnClickListener{ resetAction() }
 
-        if (timerHelper.timerCounting()) {
+        if(timerHelper.timerCounting())
+        {
             startTimer()
-        } else {
+        }
+        else
+        {
             stopTimer()
-            if (timerHelper.startTime() != null && timerHelper.stopTime() != null) {
+            if(timerHelper.startTime() != null && timerHelper.stopTime() != null)
+            {
                 val time = Date().time - calcRestartTime().time
                 binding.TxtTimer.text = FormatTime(time)
             }
         }
 
         timer.scheduleAtFixedRate(TimeTask(), 0, 500)
-
-
-        TxtCategoryTitle = findViewById(R.id.TxtCategoryTitle)
-        TxtTaskTitle = findViewById(R.id.TxtTaskTitle)
-        TxtDescription = findViewById(R.id.TxtDescription)
-        TxtDeadline = findViewById(R.id.TxtDeadline)
-
-        val regularTimerRadioButton = findViewById<RadioButton>(R.id.radioButton2)
-        val pomodoroRadioButton = findViewById<RadioButton>(R.id.radioButton3)
-
-        regularTimerRadioButton.isChecked = true
-
-        regularTimerRadioButton.setOnClickListener {
-            if (!regularTimerRadioButton.isChecked) {
-                regularTimerRadioButton.isChecked = true
-                pomodoroRadioButton.isChecked = false
-            }
-        }
-
-        pomodoroRadioButton.setOnClickListener {
-            if (!pomodoroRadioButton.isChecked) {
-                pomodoroRadioButton.isChecked = true
-                regularTimerRadioButton.isChecked = false
-            }
-        }
-
-
         //--------------------------------------------------------------------
-        // Ensuring the data is accurate on timer and setting the description , task name and category
-        val taskName: String? = intent.getStringExtra("title")
-        if (!taskName.isNullOrEmpty()) {
-            taskName?.let {
-                FirebaseHelper.getTaskByName(it) { task ->
-                    task?.let {
-                        currentTask = task
-                        TxtCategoryTitle.text = task.task_category
-                        TxtTaskTitle.text = task.task_name
-                        TxtDescription.text = task.task_description
-                        TxtDeadline.text = task.task_deadline
-                        loadImage(task.task_image_url)
-                    } ?: run {
-                        // Handle task not found or failed to fetch details
-                    }
-                }
-            }
-        }
-    }
 
+    }
     //For the back button
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
@@ -142,58 +93,25 @@ class TimerActivity : AppCompatActivity() {
         }
 
     }
-    //Saves new total hours
-    fun saveTotalHours(totalHours: Double) {
-        FirebaseHelper.saveTotalHours(totalHours) { success ->
-            if (success) {
-                // Total hours saved successfully
-            } else {
-                // Failed to save total hours
-            }
+//Saves new total hours
+fun saveTotalHours(totalHours: Double) {
+    FirebaseHelper.saveTotalHours(totalHours) { success ->
+        if (success) {
+            // Total hours saved successfully
+        } else {
+            // Failed to save total hours
         }
     }
+}
 
+    private fun resetAction()
+    {
 
-    private fun loadImage(imageUri: String?) {
-
-        if (!imageUri.isNullOrEmpty()) {
-
-            val imageView: ImageView = findViewById(R.id.ImgTaskPic)
-            Glide.with(this@TimerActivity)
-                .load(imageUri)
-                .into(imageView)
-
-        }
-
-    }
-
-    //Reset and save the timer data
-    private fun resetAction() {
-        // Parse the text from TxtTimer into milliseconds
-        val timerText = binding.TxtTimer.text.toString()
-        val timeInMillis = parseTimeToMilliseconds(timerText)
-
-        // Convert milliseconds to hours
-        val totalHours = timeInMillis.toDouble() / (1000 * 60 * 60)
-
-        // Save total hours to Firebase
-        saveTotalHours(totalHours)
-
-        // Reset timer and UI
         timerHelper.setStopTime(null)
         timerHelper.setStartTime(null)
         stopTimer()
         binding.TxtTimer.text = FormatTime(0)
     }
-
-    private fun parseTimeToMilliseconds(timeString: String): Long {
-        val timeParts = timeString.split(":")
-        val hours = timeParts[0].toLong()
-        val minutes = timeParts[1].toLong()
-        val seconds = timeParts[2].toLong()
-        return ((hours * 60 * 60) + (minutes * 60) + seconds) * 1000
-    }
-
 
     private fun stopTimer()
     {

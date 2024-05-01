@@ -44,6 +44,54 @@ object FirebaseHelper {
             }
         })
     }
+    val userId = FirebaseHelper.getCurrentUser()
+
+ // Methods for total Hours saved and get
+
+ // Function to save totalHrs under a user
+ fun saveTotalHours(totalHours: Double, callback: (Boolean) -> Unit) {
+     val userId = getCurrentUser()
+     if (userId != null) {
+         val userRef = databaseReference.child(userId)
+         userRef.child("totalHours").setValue(totalHours)
+             .addOnCompleteListener { task ->
+                 if (task.isSuccessful) {
+                     callback(true)
+                 } else {
+                     // Handle failure to save totalHrs
+                     callback(false)
+                 }
+             }
+     } else {
+         // Handle case where user is not logged in
+         callback(false)
+     }
+ }
+
+    // Function to get totalHrs for a user
+    fun getTotalHours(callback: (Double?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("totalHours").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    val totalHours = snapshot.getValue(Double::class.java)
+                    callback(totalHours)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(null)
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(null)
+        }
+    }
+
+    //End
+
 
     // Function to fetch categories from Firebase
     fun getCategories(callback: (List<String>) -> Unit) {
