@@ -1,65 +1,58 @@
 package com.example.schedule_sheriff
 
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.view.MenuItem
-import android.widget.Button
-import android.widget.TextView
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import com.example.schedule_sheriff.databinding.ActivityTimerBinding
+import java.util.Date
 import java.util.Timer
 import java.util.TimerTask
+
 
 class TimerActivity : AppCompatActivity() {
 
 
-    private lateinit var txtTimer: TextView
-    private lateinit var timer: Timer
-    private var elapsedTime = 0L
-    private var isTimerRunning = false
+
+    private val timer = Timer()
+    lateinit var timerHelper:TimerHelper
+    lateinit var binding: ActivityTimerBinding
+    private var taskTime: Double = 0.0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_timer)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
-        //Timer Code
-        //-------------------------------------------------------------------
-        val timer = Timer()
-        val msDelay = 1000L //1 second
-        val txtTimer = findViewById<TextView>(R.id.TxtTimer)
-
-        //Play Button
-        val btnPlay = findViewById<Button>(R.id.BtnPlay)
-        btnPlay.setOnClickListener{
-            if (isTimerRunning) {
-                pauseTimer()
-            } else {
-                startTimer()
-            }
-        }
-        //Pause Button
-
-
-
-
-        //--------------------------------------------------------------------
-
+        binding = ActivityTimerBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        timerHelper = TimerHelper(applicationContext)
 
         // calling the action bar
         var actionBar = getSupportActionBar()
+
 
         // showing the back button in action bar
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true)
         }
+
+        binding.BtnPlay.setOnClickListener{ startStopAction() }
+        binding.BtnReset.setOnClickListener{ resetAction() }
+
+        if(timerHelper.timerCounting())
+        {
+            startTimer()
+        }
+        else
+        {
+            stopTimer()
+            if(timerHelper.startTime() != null && timerHelper.stopTime() != null)
+            {
+                val time = Date().time - calcRestartTime().time
+                binding.TxtTimer.text = FormatTime(time)
+            }
+        }
+
+        timer.scheduleAtFixedRate(TimeTask(), 0, 500)
+        //--------------------------------------------------------------------
+
     }
     //For the back button
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -71,29 +64,104 @@ class TimerActivity : AppCompatActivity() {
             else -> super.onOptionsItemSelected(item)
         }
     }
-    //When Timer is started
-    private fun startTimer(){
-        timer.scheduleAtFixedRate(object : TimerTask() {
-            override fun run() {
-                elapsedTime += 1000 // Increment elapsed time by 1 second
-                val seconds = elapsedTime / 1000
-                val minutes = seconds / 60
-                val hours = minutes / 60
-                val timeString = String.format("%02d:%02d:%02d", hours, minutes % 60, seconds % 60)
-                Handler(Looper.getMainLooper()).post {
-                    txtTimer.text = timeString
+    private inner class TimeTask : TimerTask() {
+        override fun run() {
+            if (timerHelper.timerCounting()) {
+                val startTime = timerHelper.startTime()
+                if (startTime != null) {
+                    val currentTime = Date().time
+                    val elapsedTime = currentTime - startTime.time
+                    taskTime = elapsedTime.toDouble() / (1000 * 60 * 60) // Convert milliseconds to hours
+                    CalculateTotalHrs(taskTime)
+                    runOnUiThread {
+                        binding.TxtTimer.text = FormatTime(elapsedTime)
+                    }
                 }
             }
-        }, 0, 1000) // Schedule the task to run immediately and repeat every 1 second
-
-        isTimerRunning = true
+        }
     }
-    // When Timer is paused
-    private fun pauseTimer(){
+    //Calculates total hours
+    private fun CalculateTotalHrs(hrs:Double){
+        //getTotalHrs
+        FirebaseHelper.getTotalHours { totalHours ->
+
+            if (totalHours !=null){
+                val newTotalHrs = hrs + totalHours
+                saveTotalHours(newTotalHrs)
+
+            }
+        }
 
     }
-    // Resets Timer
-    private fun ResetTimer(){
-
+//Saves new total hours
+fun saveTotalHours(totalHours: Double) {
+    FirebaseHelper.saveTotalHours(totalHours) { success ->
+        if (success) {
+            // Total hours saved successfully
+        } else {
+            // Failed to save total hours
+        }
     }
+}
+
+    private fun resetAction()
+    {
+
+        timerHelper.setStopTime(null)
+        timerHelper.setStartTime(null)
+        stopTimer()
+        binding.TxtTimer.text = FormatTime(0)
+    }
+
+    private fun stopTimer()
+    {
+        timerHelper.setTimerCounting(false)
+        binding.BtnPlay.text = "Start Timer"
+    }
+
+    private fun startTimer()
+    {
+        timerHelper.setTimerCounting(true)
+        binding.BtnPlay.text = "Stop Timer"
+    }
+
+    private fun startStopAction()
+    {
+        if(timerHelper.timerCounting())
+        {
+            timerHelper.setStopTime(Date())
+            stopTimer()
+        }
+        else
+        {
+            if(timerHelper.stopTime() != null)
+            {
+                timerHelper.setStartTime(calcRestartTime())
+                timerHelper.setStopTime(null)
+            }
+            else
+            {
+                timerHelper.setStartTime(Date())
+            }
+            startTimer()
+        }
+    }
+
+    private fun calcRestartTime(): Date
+    {
+        val diff = timerHelper.startTime()!!.time - timerHelper.stopTime()!!.time
+        return Date(System.currentTimeMillis() + diff)
+    }
+    private fun FormatTime(ms: Long): String {
+        val seconds = (ms / 1000) % 60
+        val minutes = (ms / (1000 * 60) % 60)
+        val hours = (ms / (1000 * 60 * 60) % 24)
+        return makeTimeString(hours, minutes, seconds)
+    }
+    private fun makeTimeString(hours: Long, minutes: Long, seconds: Long): String
+    {
+        return String.format("%02d:%02d:%02d", hours, minutes, seconds)
+    }
+    //----------------------------------------------------------------------
+
 }
