@@ -10,6 +10,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -18,6 +19,7 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.AddTaskActivity
 import com.example.schedule_sheriff.FirebaseHelper
+import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.Task
 import com.example.schedule_sheriff.TimerActivity
@@ -45,6 +47,21 @@ class HomeFragment : Fragment() {
     ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         val root: View = binding.root
+
+        // Find the ImageButton by its ID
+        val notificationButton: ImageButton = root.findViewById(R.id.imageView2)
+
+        // Set an OnClickListener on the ImageButton
+        notificationButton.setOnClickListener {
+            // Create an instance of the NotificationsFragment
+            val fragment = NotificationsActivity()
+
+            // Replace the current fragment with the NotificationsFragment
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.fragment_home, fragment)
+                .addToBackStack(null)
+                .commit()
+        }
 
         helloText = root.findViewById(R.id.textView2)
         dateText = root.findViewById(R.id.textView3)

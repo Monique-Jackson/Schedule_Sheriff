@@ -191,7 +191,7 @@
                     android:paddingLeft="5dp"
                     android:paddingTop="10dp"
                     android:paddingRight="5dp"
-                    android:text="Assigned tasks"
+                    android:text="Total number of tasks"
                     android:textAlignment="center"
                     android:textColor="#6B664A"
                     android:textSize="11sp"

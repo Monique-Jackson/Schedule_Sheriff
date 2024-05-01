@@ -6,7 +6,8 @@
     android:layout_height="match_parent"
     android:background="@drawable/settings_background"
     android:orientation="vertical"
-    tools:context=".ui.notifications.NotificationsFragment">
+    android:id="@+id/fragment_notifications"
+    tools:context=".ui.Notifications.NotificationsActivity">
 
 
     <ScrollView
@@ -24,7 +25,6 @@
                 android:layout_height="wrap_content"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 tools:listitem="@layout/notification_item" />
-
 
         </LinearLayout>
     </ScrollView>

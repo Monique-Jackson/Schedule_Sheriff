@@ -31,4 +31,10 @@
         android:name="com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment"
         android:label="Trophy Path"
         tools:layout="@layout/fragment_trophy_path" />
+    <fragment
+        android:id="@+id/fragment_notifications"
+        android:name="com.example.schedule_sheriff.ui.Notifications.NotificationsActivity"
+        android:label="Notifications"
+        tools:layout="@layout/fragment_notifications" />
+
 </navigation>

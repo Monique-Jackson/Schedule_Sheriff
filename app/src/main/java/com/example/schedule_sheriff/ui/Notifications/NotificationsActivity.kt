@@ -1,4 +1,4 @@
-package com.example.schedule_sheriff
+package com.example.schedule_sheriff.ui.Notifications
 
 
 import android.os.Bundle
@@ -7,11 +7,10 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.CheckBox
-import android.widget.Toolbar
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.schedule_sheriff.R
 
 
 class NotificationsActivity : Fragment() {
