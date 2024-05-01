@@ -10,6 +10,7 @@
     <dimen name="layout_padding">10dp</dimen>
     <dimen name="textview_height">30dp</dimen>
     <dimen name="text_size">18sp</dimen>
+    <dimen name="text_size_2">15sp</dimen>
     <dimen name="spinner_width">120dp</dimen>
     <dimen name="spinner_height">30dp</dimen>
     <dimen name="spinner_margin_top">8dp</dimen>

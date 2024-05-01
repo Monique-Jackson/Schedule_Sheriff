@@ -1,84 +1,273 @@
 package com.example.schedule_sheriff.ui.home
 
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.content.res.Resources
+import android.graphics.Color
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import com.example.schedule_sheriff.AddTaskActivity
-import com.example.schedule_sheriff.NotificationsActivity
+import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
+import com.example.schedule_sheriff.Task
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
+import java.text.SimpleDateFormat
+import java.util.Calendar
 
 class HomeFragment : Fragment() {
 
-private var _binding: FragmentHomeBinding? = null
-  // This property is only valid between onCreateView and
-  // onDestroyView.
-  private val binding get() = _binding!!
-  private lateinit var helloText: TextView
-  private lateinit var dateText: TextView
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var helloText: TextView
+    private lateinit var dateText: TextView
+    private lateinit var showAllTasksRadioButton: RadioButton
+    private lateinit var showTasksInProgressRadioButton: RadioButton
+    private lateinit var showCompletedTasksRadioButton: RadioButton
+    private lateinit var numberOfCategoriesTextView: TextView
+    private lateinit var numberOfTasksTextView: TextView
+    private lateinit var completedTasksTextView: TextView
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        val root: View = binding.root
 
-  override fun onCreateView(
-    inflater: LayoutInflater,
-    container: ViewGroup?,
-    savedInstanceState: Bundle?
-  ): View {
-      val homeViewModel =
-          ViewModelProvider(this).get(HomeViewModel::class.java)
+        helloText = root.findViewById(R.id.textView2)
+        dateText = root.findViewById(R.id.textView3)
+        numberOfCategoriesTextView = root.findViewById(R.id.number_of_categories)
+        numberOfTasksTextView = root.findViewById(R.id.number_of_tasks)
+        completedTasksTextView = root.findViewById(R.id.completed_tasks)
 
-      _binding = FragmentHomeBinding.inflate(inflater, container, false)
-      val root: View = binding.root
+        // Fetch data from Firebase and update the TextViews
+        fetchCategoryCount()
+        fetchTaskCount()
+        fetchCompletedTaskCount()
 
-      // Find the ImageButton by its ID
-      val notificationButton: ImageButton = root.findViewById(R.id.imageView2)
+        Worker.updateHelloLabel { greeting: String ->
+            helloText.text = greeting
+        }
 
-      // Set an OnClickListener on the ImageButton
-      notificationButton.setOnClickListener {
-          // Create an instance of the NotificationsFragment
-          val fragment = NotificationsActivity()
+        dateText.text = Worker.getCurrentDate()
 
-          // Replace the current fragment with the NotificationsFragment
-          requireActivity().supportFragmentManager.beginTransaction()
-              .replace(R.id.fragment_home, fragment)
-              .addToBackStack(null)
-              .commit()
-      }
+        val addTaskButton: Button = root.findViewById(R.id.BtnAddTask)
+
+        addTaskButton.setOnClickListener {
+            val intent = Intent(requireActivity(), AddTaskActivity::class.java)
+            startActivity(intent)
+        }
+
+        val parentLayout = root.findViewById<LinearLayout>(R.id.task_linear_layout)
+        showAllTasksRadioButton = root.findViewById(R.id.show_all_tasks)
+        showTasksInProgressRadioButton = root.findViewById(R.id.show_tasks_in_progress)
+        showCompletedTasksRadioButton = root.findViewById(R.id.show_completed_tasks)
+
+        val radioGroup = root.findViewById<RadioGroup>(R.id.taskFilterRadioGroup)
+
+        radioGroup.setOnCheckedChangeListener { _, checkedId ->
+            val allTasksRadioButton = root.findViewById<RadioButton>(R.id.show_all_tasks)
+            val tasksInProgressRadioButton = root.findViewById<RadioButton>(R.id.show_tasks_in_progress)
+            val completedTasksRadioButton = root.findViewById<RadioButton>(R.id.show_completed_tasks)
+
+            when (checkedId) {
+                R.id.show_all_tasks -> {
+                    allTasksRadioButton.setBackgroundResource(R.drawable.roundedstyle)
+                    allTasksRadioButton.setTextColor(resources.getColor(R.color.white))
+                    allTasksRadioButton.backgroundTintList = ColorStateList.valueOf(resources.getColor(R.color.TxtPrimaryDark))
+
+                    tasksInProgressRadioButton.background = null
+                    tasksInProgressRadioButton.setTextColor(resources.getColor(R.color.black))
+
+                    completedTasksRadioButton.background = null
+                    completedTasksRadioButton.setTextColor(resources.getColor(R.color.black))
+
+                    fetchAllTasks()
+                }
+                R.id.show_tasks_in_progress -> {
+                    tasksInProgressRadioButton.setBackgroundResource(R.drawable.roundedstyle)
+                    tasksInProgressRadioButton.setTextColor(resources.getColor(R.color.white))
+                    tasksInProgressRadioButton.backgroundTintList = ColorStateList.valueOf(resources.getColor(R.color.TxtPrimaryDark))
+
+                    allTasksRadioButton.background = null
+                    allTasksRadioButton.setTextColor(resources.getColor(R.color.black))
+
+                    completedTasksRadioButton.background = null
+                    completedTasksRadioButton.setTextColor(resources.getColor(R.color.black))
+
+                    fetchTasksInProgress()
+                }
+                R.id.show_completed_tasks -> {
+                    completedTasksRadioButton.setBackgroundResource(R.drawable.roundedstyle)
+                    completedTasksRadioButton.setTextColor(resources.getColor(R.color.white))
+                    completedTasksRadioButton.backgroundTintList = ColorStateList.valueOf(resources.getColor(R.color.TxtPrimaryDark))
+
+                    allTasksRadioButton.background = null
+                    allTasksRadioButton.setTextColor(resources.getColor(R.color.black))
+
+                    tasksInProgressRadioButton.background = null
+                    tasksInProgressRadioButton.setTextColor(resources.getColor(R.color.black))
+
+                    fetchCompletedTasks()
+                }
+            }
+        }
 
 
-      helloText = root.findViewById(R.id.textView2)
-      dateText = root.findViewById(R.id.textView3)
+        // Fetch all tasks by default
+        fetchAllTasks()
 
-      Worker.updateHelloLabel { greeting: String ->
-          helloText.text = greeting
-      }
+        return root
+    }
 
-      dateText.text = Worker.getCurrentDate()
+    private fun fetchAllTasks() {
+        FirebaseHelper.getTasks { tasks ->
+            displayTasks(tasks)
+        }
+    }
 
-      val addTaskButton: Button = root.findViewById(R.id.BtnAddTask)
+    // Function to fetch the number of categories from Firebase
+    private fun fetchCategoryCount() {
+        FirebaseHelper.getCategories { categories ->
+            numberOfCategoriesTextView.text = categories.size.toString()
+        }
+    }
 
-// Set an OnClickListener on the button
-      addTaskButton.setOnClickListener {
-          // Create an Intent to navigate to AddTaskActivity
-          val intent = Intent(requireActivity(), AddTaskActivity::class.java)
+    // Function to fetch the total number of tasks from Firebase
+    private fun fetchTaskCount() {
+        FirebaseHelper.getTasks { tasks ->
+            numberOfTasksTextView.text = tasks.size.toString()
+        }
+    }
 
-          // Start the AddTaskActivity
-          startActivity(intent)
-      }
-      val textView: TextView = binding.textView10
-      homeViewModel.text.observe(viewLifecycleOwner) {
-          textView.text = it
-      }
-      return root
-  }
+    // Function to fetch the number of completed tasks from Firebase
+    private fun fetchCompletedTaskCount() {
+        FirebaseHelper.getTasks { tasks ->
+            val currentDate = Calendar.getInstance().timeInMillis
+            val completedTasksCount = tasks.count { task ->
+                val deadlineDate = SimpleDateFormat("yyyy-MM-dd").parse(task.task_deadline)
+                val deadlineMillis = Calendar.getInstance().apply { time = deadlineDate }.timeInMillis
+                deadlineMillis < currentDate
+            }
+            completedTasksTextView.text = completedTasksCount.toString()
+        }
+    }
 
-override fun onDestroyView() {
+
+    private fun fetchTasksInProgress() {
+        FirebaseHelper.getTasks { tasks ->
+            val currentMonth = Calendar.getInstance().get(Calendar.MONTH) + 1
+            val currentYear = Calendar.getInstance().get(Calendar.YEAR)
+            val tasksInProgress = tasks.filter { task ->
+                val deadlineDate = SimpleDateFormat("yyyy-MM-dd").parse(task.task_deadline)
+                val taskMonth = Calendar.getInstance().apply { time = deadlineDate }.get(Calendar.MONTH) + 1
+                val taskYear = Calendar.getInstance().apply { time = deadlineDate }.get(Calendar.YEAR)
+                taskMonth == currentMonth && taskYear == currentYear
+            }
+            displayTasks(tasksInProgress)
+        }
+    }
+
+    private fun fetchCompletedTasks() {
+        FirebaseHelper.getTasks { tasks ->
+            val currentDate = Calendar.getInstance().timeInMillis
+            val completedTasks = tasks.filter { task ->
+                val deadlineDate = SimpleDateFormat("yyyy-MM-dd").parse(task.task_deadline)
+                val deadlineMillis = Calendar.getInstance().apply { time = deadlineDate }.timeInMillis
+                deadlineMillis < currentDate
+            }
+            displayTasks(completedTasks)
+        }
+    }
+
+
+    private fun displayTasks(tasks: List<Task>) {
+        val parentLayout = binding.taskLinearLayout
+        parentLayout.removeAllViews() // Clear existing views
+        tasks.forEach { task ->
+            createDynamicBlock(parentLayout, task.task_name, task.task_description, task.task_deadline)
+        }
+    }
+
+    private fun createDynamicBlock(parentLayout: ViewGroup, title: String, description: String, date: String) {
+        val blockLayout = LinearLayout(parentLayout.context)
+        blockLayout.orientation = LinearLayout.VERTICAL
+        val layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        layoutParams.setMargins(convertDpToPx(25), convertDpToPx(12), convertDpToPx(25), 0)
+        blockLayout.layoutParams = layoutParams
+        blockLayout.setBackgroundResource(R.drawable.big_block)
+        parentLayout.addView(blockLayout)
+
+        val titleTextView = TextView(parentLayout.context)
+        titleTextView.id = View.generateViewId()
+        val titleLayoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        titleLayoutParams.setMargins(convertDpToPx(20), convertDpToPx(12), 0, 0)
+        titleTextView.layoutParams = titleLayoutParams
+        titleTextView.text = title
+        titleTextView.setTextColor(Color.BLACK)
+        titleTextView.setTextSize(
+            TypedValue.COMPLEX_UNIT_PX,
+            parentLayout.context.resources.getDimensionPixelSize(R.dimen.text_size).toFloat()
+        )
+        titleTextView.typeface = ResourcesCompat.getFont(parentLayout.context, R.font.poppins)
+        blockLayout.addView(titleTextView)
+
+        val descriptionTextView = TextView(parentLayout.context)
+        descriptionTextView.id = View.generateViewId()
+        val descriptionLayoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        descriptionLayoutParams.setMargins(convertDpToPx(20), convertDpToPx(12), 0, 0)
+        descriptionTextView.layoutParams = descriptionLayoutParams
+        descriptionTextView.text = description
+        descriptionTextView.setTextSize(
+            TypedValue.COMPLEX_UNIT_PX,
+            parentLayout.context.resources.getDimensionPixelSize(R.dimen.text_size_2).toFloat()
+        )
+        descriptionTextView.setTextColor(Color.parseColor("#000000"))
+        blockLayout.addView(descriptionTextView)
+
+        val dateTextView = TextView(parentLayout.context)
+        dateTextView.id = View.generateViewId()
+        val dateLayoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        )
+        dateLayoutParams.setMargins(convertDpToPx(20), convertDpToPx(12), 0, 0)
+        dateTextView.layoutParams = dateLayoutParams
+        dateTextView.text = date
+        dateTextView.setTextColor(Color.parseColor("#8B4513"))
+        dateTextView.setBackgroundColor(Color.parseColor("#D6E9D5"))
+        blockLayout.addView(dateTextView)
+    }
+
+    private fun convertDpToPx(dp: Int): Int {
+        return TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            dp.toFloat(),
+            Resources.getSystem().displayMetrics
+        ).toInt()
+    }
+
+    override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
