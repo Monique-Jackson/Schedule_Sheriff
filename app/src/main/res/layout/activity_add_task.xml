@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".AddTaskActivity">
+    >
 
     <ScrollView
         android:layout_width="match_parent"
@@ -67,7 +67,7 @@
                     android:fontFamily="@font/poppins"
                     android:gravity="bottom"
                     android:lineSpacingExtra="-1sp"
-                    android:text="@string/newTask_example"
+                    android:hint="@string/newTask_example"
                     android:textAppearance="@style/editText_style" />
             </RelativeLayout>
 
@@ -111,10 +111,11 @@
                     android:id="@+id/tb_decs"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_marginLeft="5dp"
                     android:fontFamily="@font/poppins"
-                    android:gravity="bottom"
+                    android:gravity="top"
                     android:lineSpacingExtra="-1sp"
-                    android:text="@string/taskDesc_example"
+                    android:hint="@string/taskDesc_example"
                     android:textAppearance="@style/editText_style" />
             </RelativeLayout>
 
@@ -137,22 +138,31 @@
 
                 <TextView
                     android:id="@+id/tv_category"
-                    android:layout_width="229dp"
+                    android:layout_width="172dp"
                     android:layout_height="18dp"
                     android:layout_marginLeft="5dp"
                     android:layout_marginTop="5dp"
                     android:gravity="bottom"
                     android:text="@string/category_string"
-                    android:textAppearance="@style/newTask_style" />
+                    android:textAppearance="@style/newTask_style"
+                    />
 
-                <ImageButton
-                    android:id="@+id/btn_newCategory"
+                <Button
+                    android:id="@+id/BtnAddCategory"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/new_category_frame"
-                    android:text="@string/btnLogin"
-                    android:textAppearance="@style/btnStyle" />
+                    android:layout_height="53dp"
+                    android:backgroundTint="#FFFEF7"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="New Category"
+                    android:textSize="14sp"
+                    android:textColor="#6B664A"
+                    app:icon="@drawable/circle_plus_solid"
+                    app:iconTint="#2C502B"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.67"
+                    app:layout_constraintStart_toEndOf="@+id/textView15"
+                    app:layout_constraintTop_toTopOf="parent" />
             </LinearLayout>
 
             <RelativeLayout
@@ -211,16 +221,19 @@
                 android:layout_marginTop="5dp"
                 android:background="@drawable/task_name_frame">
 
-                <EditText
-                    android:id="@+id/et_deadline"
-                    android:layout_width="313dp"
+                <Button
+                    android:id="@+id/btn_deadline"
+                    android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_marginLeft="5dp"
+                    android:backgroundTint="#FFFEF7"
+                    android:clickable="true"
                     android:fontFamily="@font/poppins"
                     android:gravity="bottom"
                     android:lineSpacingExtra="-1sp"
                     android:text="@string/deadline_example"
-                    android:textAppearance="@style/editText_style" />
+                    android:textAppearance="@style/editText_style"
+                    android:textColor="#6B664A" />
 
                 <!--Needs to be a dropdown menu with a calendar -->
             </RelativeLayout>
@@ -269,55 +282,36 @@
                         android:layout_width="46dp"
                         android:layout_height="18dp"
                         android:layout_marginLeft="30dp"
-                        android:layout_marginTop="31dp"
+                        android:layout_marginTop="20dp"
                         android:gravity="bottom"
                         android:text="@string/start"
                         android:textAppearance="@style/newTask_style" />
 
                     <RelativeLayout
                         android:id="@+id/start_frame"
-                        android:layout_width="192dp"
-                        android:layout_height="46dp"
+                        android:layout_width="113dp"
+                        android:layout_height="40dp"
                         android:layout_marginLeft="30dp"
                         android:layout_marginTop="17dp"
-                        android:background="@drawable/times_frame">
+                        android:background="@drawable/times_frame" >
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="horizontal">
+                        <Button
+                            android:id="@+id/et_am"
+                            android:layout_width="102dp"
+                            android:layout_height="35dp"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginTop="5dp"
+                            android:backgroundTint="#FFFEF7"
+                            android:clickable="true"
+                            android:gravity="center_horizontal"
+                            android:lineSpacingExtra="-1sp"
+                            android:text="@string/am_example"
+                            android:textAppearance="@style/newTask_style"
+                            android:textColor="#6B664A" />
 
-                            <EditText
-                                android:id="@+id/et_am"
-                                android:layout_width="75dp"
-                                android:layout_height="match_parent"
-                                android:layout_marginLeft="10dp"
-                                android:gravity="center_horizontal|bottom"
-                                android:lineSpacingExtra="-1sp"
-                                android:text="@string/am_example"
-                                android:textAppearance="@style/newTask_style" />
-
-                            <RelativeLayout
-                                android:id="@+id/am_frame"
-                                android:layout_width="77dp"
-                                android:layout_height="25dp"
-                                android:layout_marginLeft="20dp"
-                                android:background="@drawable/am_frame"
-                                android:clipToOutline="true">
-
-                                <TextView
-                                    android:id="@+id/a.m."
-                                    android:layout_width="46dp"
-                                    android:layout_height="18dp"
-                                    android:layout_marginLeft="10dp"
-                                    android:lineSpacingExtra="-3sp"
-                                    android:text="@string/am_string"
-                                    android:textAppearance="@style/newTask_style" />
-                                <!--This needs to be a drop down-->
-                            </RelativeLayout>
-                        </LinearLayout>
                     </RelativeLayout>
                 </LinearLayout>
+
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -329,53 +323,34 @@
                         android:layout_width="46dp"
                         android:layout_height="18dp"
                         android:layout_marginLeft="30dp"
-                        android:layout_marginTop="31dp"
+                        android:layout_marginTop="80dp"
                         android:gravity="bottom"
-                        android:text="@string/start"
+                        android:text="End"
                         android:textAppearance="@style/newTask_style" />
+
 
                     <RelativeLayout
                         android:id="@+id/end_frame"
-                        android:layout_width="192dp"
-                        android:layout_height="46dp"
+                        android:layout_width="113dp"
+                        android:layout_height="40dp"
                         android:layout_marginLeft="30dp"
-                        android:layout_marginTop="17dp"
-                        android:background="@drawable/times_frame">
+                        android:layout_marginTop="80dp"
+                        android:background="@drawable/times_frame" >
 
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:orientation="horizontal">
+                        <Button
+                            android:id="@+id/et_pm"
+                            android:layout_width="102dp"
+                            android:layout_height="35dp"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginTop="5dp"
+                            android:backgroundTint="#FFFEF7"
+                            android:clickable="true"
+                            android:gravity="center_horizontal"
+                            android:lineSpacingExtra="-1sp"
+                            android:text="@string/am_example"
+                            android:textAppearance="@style/newTask_style"
+                            android:textColor="#6B664A" />
 
-                            <EditText
-                                android:id="@+id/et_pm"
-                                android:layout_width="75dp"
-                                android:layout_height="match_parent"
-                                android:layout_marginLeft="10dp"
-                                android:gravity="center_horizontal|bottom"
-                                android:lineSpacingExtra="-1sp"
-                                android:text="@string/am_example"
-                                android:textAppearance="@style/newTask_style" />
-
-                            <RelativeLayout
-                                android:id="@+id/pm_frame"
-                                android:layout_width="77dp"
-                                android:layout_height="25dp"
-                                android:layout_marginLeft="20dp"
-                                android:background="@drawable/am_frame"
-                                android:clipToOutline="true">
-
-                                <TextView
-                                    android:id="@+id/p.m."
-                                    android:layout_width="46dp"
-                                    android:layout_height="18dp"
-                                    android:layout_marginLeft="10dp"
-                                    android:lineSpacingExtra="-3sp"
-                                    android:text="@string/am_string"
-                                    android:textAppearance="@style/newTask_style" />
-                                <!--This needs to be a drop down-->
-                            </RelativeLayout>
-                        </LinearLayout>
                     </RelativeLayout>
                 </LinearLayout>
                 <!--Doesn't want to display because Android Studio-->
@@ -394,55 +369,41 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="58dp"
                 android:orientation="horizontal">
 
-                <RelativeLayout
-                    android:id="@+id/picture_frame"
+
+                <TextView
+                    android:id="@+id/picture_meta"
                     android:layout_width="148dp"
                     android:layout_height="36dp"
                     android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
                     android:background="@drawable/picture_frame" />
 
-                <RelativeLayout
-                    android:id="@+id/add_frame"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/add_frame"
-                    android:text="@string/picture">
 
-                    <TextView
-                        android:id="@+id/plus"
-                        android:layout_width="320dp"
-                        android:layout_height="18dp"
-                        android:layout_marginLeft="10dp"
-                        android:text="@string/add"
-                        android:textAppearance="@style/newTask_style"
-                        android:textSize="30sp" />
-                </RelativeLayout>
+                <Button
+                    android:id="@+id/BtnAddPicture"
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="#FFFEF7"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="#6B664A"
+                    app:icon="@drawable/circle_plus_solid"
+                    app:iconTint="#2C502B" />
             </LinearLayout>
 
 
-            <RelativeLayout
-                android:id="@+id/addButton_frame"
-                android:layout_width="320dp"
-                android:layout_height="52dp"
-                android:layout_marginLeft="35dp"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/add_button_frame">
-
-                <Button
-                    android:id="@+id/btn_create_new"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_horizontal|bottom"
-                    android:lineSpacingExtra="-1sp"
-                    android:text="@string/create_new_btn"
-                    android:textAppearance="@style/create_new_style" />
-            </RelativeLayout>
+            <Button
+                android:id="@+id/btn_create_new"
+                android:layout_width="200dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="110dp"
+                android:layout_marginTop="30dp"
+                android:backgroundTint="#2C502B"
+                android:text="Add New Task"
+                android:textAppearance="@style/btnStyle"
+                android:textColor="@color/SandyWhite"
+                android:textSize="20sp" />
 
         </LinearLayout>
 
