@@ -68,7 +68,7 @@
                     android:gravity="bottom"
                     android:lineSpacingExtra="-1sp"
                     android:hint="@string/newTask_example"
-                    android:textAppearance="@style/editText_style" />
+                    android:textAppearance="@style/newTask_style" />
             </RelativeLayout>
 
             <LinearLayout
@@ -116,7 +116,7 @@
                     android:gravity="top"
                     android:lineSpacingExtra="-1sp"
                     android:hint="@string/taskDesc_example"
-                    android:textAppearance="@style/editText_style" />
+                    android:textAppearance="@style/newTask_style"/>
             </RelativeLayout>
 
             <LinearLayout
@@ -146,23 +146,6 @@
                     android:text="@string/category_string"
                     android:textAppearance="@style/newTask_style"
                     />
-
-                <Button
-                    android:id="@+id/BtnAddCategory"
-                    android:layout_width="wrap_content"
-                    android:layout_height="53dp"
-                    android:backgroundTint="#FFFEF7"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:text="New Category"
-                    android:textSize="14sp"
-                    android:textColor="#6B664A"
-                    app:icon="@drawable/circle_plus_solid"
-                    app:iconTint="#2C502B"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.67"
-                    app:layout_constraintStart_toEndOf="@+id/textView15"
-                    app:layout_constraintTop_toTopOf="parent" />
             </LinearLayout>
 
             <RelativeLayout
@@ -232,7 +215,7 @@
                     android:gravity="bottom"
                     android:lineSpacingExtra="-1sp"
                     android:text="@string/deadline_example"
-                    android:textAppearance="@style/editText_style"
+                    android:textAppearance="@style/newTask_style"
                     android:textColor="#6B664A" />
 
                 <!--Needs to be a dropdown menu with a calendar -->

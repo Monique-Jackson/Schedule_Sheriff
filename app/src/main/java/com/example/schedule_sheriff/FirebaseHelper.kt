@@ -164,9 +164,10 @@ object FirebaseHelper {
             val uploadTask = imageRef.putFile(imageUri)
             uploadTask.addOnCompleteListener { task ->
                 if (task.isSuccessful) {
+                    // After successful download URL retrieval
                     imageRef.downloadUrl.addOnSuccessListener { uri ->
-                        // Get the download URL of the uploaded image
                         val imageUrl = uri.toString()
+                        // Call the callback function with the URL
                         callback(imageUrl)
                     }.addOnFailureListener {
                         // Handle failure to get download URL
