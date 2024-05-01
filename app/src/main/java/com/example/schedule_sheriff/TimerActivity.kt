@@ -137,14 +137,32 @@ fun saveTotalHours(totalHours: Double) {
         }
     }
     //Reset and save the timer data
-    private fun resetAction()
-    {
+    private fun resetAction() {
+        // Parse the text from TxtTimer into milliseconds
+        val timerText = binding.TxtTimer.text.toString()
+        val timeInMillis = parseTimeToMilliseconds(timerText)
 
+        // Convert milliseconds to hours
+        val totalHours = timeInMillis.toDouble() / (1000 * 60 * 60)
+
+        // Save total hours to Firebase
+        saveTotalHours(totalHours)
+
+        // Reset timer and UI
         timerHelper.setStopTime(null)
         timerHelper.setStartTime(null)
         stopTimer()
         binding.TxtTimer.text = FormatTime(0)
     }
+
+    private fun parseTimeToMilliseconds(timeString: String): Long {
+        val timeParts = timeString.split(":")
+        val hours = timeParts[0].toLong()
+        val minutes = timeParts[1].toLong()
+        val seconds = timeParts[2].toLong()
+        return ((hours * 60 * 60) + (minutes * 60) + seconds) * 1000
+    }
+
 
     private fun stopTimer()
     {
