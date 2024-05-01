@@ -14,6 +14,8 @@
         android:theme="@style/Theme.Schedule_Sheriff"
         tools:targetApi="31">
         <activity
+            android:name=".ProfileOverviewActivity" />
+        <activity
             android:name=".TimerActivity"
             android:exported="false"
             android:label="@string/title_activity_timer"

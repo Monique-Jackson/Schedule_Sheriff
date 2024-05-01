@@ -1,10 +1,13 @@
 package com.example.schedule_sheriff.ui.Settings
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import com.example.schedule_sheriff.ProfileOverviewActivity
 import com.example.schedule_sheriff.R
 
 // TODO: Rename parameter arguments, choose names that match
@@ -36,6 +39,22 @@ class SettingsFragment : Fragment() {
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_settings, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        // Set OnClickListener for the button with ID @id/saveButton
+        val saveButton = view.findViewById<Button>(R.id.profileOverviewButton)
+        saveButton.setOnClickListener {
+            openProfileOverviewActivity()
+        }
+    }
+
+    private fun openProfileOverviewActivity() {
+        //  Navigate to the profile overview activity here
+        val intent = Intent(context, ProfileOverviewActivity::class.java)
+        startActivity(intent)
     }
 
     companion object {
