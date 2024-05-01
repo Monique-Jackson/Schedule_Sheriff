@@ -140,7 +140,6 @@ fun saveTotalHours(totalHours: Double) {
     private fun resetAction() {
         // Parse the text from TxtTimer into milliseconds
         val timerText = binding.TxtTimer.text.toString()
-
         val timeInMillis = parseTimeToMilliseconds(timerText)
 
         // Convert milliseconds to hours
