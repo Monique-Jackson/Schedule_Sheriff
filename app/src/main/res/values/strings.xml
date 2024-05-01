@@ -114,6 +114,7 @@
     <!--string name="username">Username</string-->
     <string name="username">Username</string>
 
+    <string name="title_activity_timer">Timer</string>
     <string name="create_a_pa">Create a password (must be 10 characters)</string>
     <string name="confirm_pas">Confirm password</string>
     <string name="repeat_pass">Repeat password</string>
@@ -145,4 +146,12 @@
     <string name="bar_keep">Bar Keep</string>
     <string name="cowboy">Cowboy</string>
     <string name="save">Save</string>
+    <string name="activity_timer">00:00:00</string>
+    <string-array name="avatar_names">
+            <item>Mushroom Mike</item>
+            <item>Hungry Henry</item>
+        <item>Sally the Seal</item>
+        <item>Love Holster</item>
+        <item>Mushroom Gal</item>
+    </string-array>
 </resources>

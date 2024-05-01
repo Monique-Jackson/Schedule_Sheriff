@@ -17,7 +17,7 @@
         android:fontFamily="@font/poppins_bold"
         android:text="Website Revamp"
         android:textAlignment="center"
-        android:textColor="@color/TxtPrimaryDark"
+        android:textColor="@color/dark_blue"
         android:textSize="25sp" />
 
 
@@ -31,7 +31,7 @@
         android:fontFamily="@font/poppins_semibold"
         android:text="Homepage Redesign"
         android:textAlignment="center"
-        android:textColor="@color/TxtPrimaryDark"
+        android:textColor="@color/dark_blue"
         android:textSize="18sp" />
 
 
@@ -71,13 +71,12 @@
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="30dp"
                     android:layout_marginRight="20dp"
-                    android:textColor="@color/black"
                     android:checked="true"
-                    android:text="Regular Timer" />
+                    android:text="Regular Timer"
+                    android:textColorLink="@color/black" />
 
                 <RadioButton
                     android:id="@+id/radioButton3"
-                    android:textColor="@color/black"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Pomodoro" />
@@ -103,7 +102,7 @@
                     android:text="Description:" />
 
                 <TextView
-                    android:id="@+id/TxtDescription"
+                    android:id="@+id/textView35"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
@@ -125,12 +124,12 @@
                     android:id="@+id/TxtTimer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
+                    android:layout_marginStart="35dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="30dp"
                     android:fontFamily="@font/rubik_bold"
                     android:text="@string/activity_timer"
-                    android:textColor="@color/TxtPrimaryDark"
+                    android:textColor="#070417"
                     android:textSize="60sp" />
 
                 <LinearLayout
@@ -218,16 +217,22 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="You have until :"
+                        android:text="You have :"
                         android:textSize="20sp"
                         android:layout_marginStart="15dp"
                         android:textColor="@color/white"/>
                     <TextView
-                        android:id="@+id/TxtDeadline"
+                        android:id="@+id/TxtHrsLeft"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textStyle="bold"
-                        android:text= "8hrs"
+                        android:text="8hrs"
+                        android:textSize="20sp"
+                        android:textColor="@color/white"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" left."
                         android:textSize="20sp"
                         android:textColor="@color/white"/>
                 </LinearLayout>
@@ -248,16 +253,7 @@
                 android:layout_height="200dp"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:scaleType="fitXY"
-            />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                style="@style/TxtCategory"
-                android:layout_marginTop="20dp"
-                android:layout_marginStart="15dp"
-                android:textColor="@color/TxtPrimaryDark"/>
+                android:background="@color/OffWhite"/>
 
         </LinearLayout>
     </ScrollView>
