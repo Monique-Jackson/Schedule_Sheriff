@@ -1,33 +1,26 @@
 package com.example.schedule_sheriff
 
 import android.os.Bundle
+import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContentProviderCompat.requireContext
+
 
 class ProfileOverviewActivity : AppCompatActivity() {
 
+    //private lateinit var numTrophiesTextView: TextView
     //private lateinit var usernameTextView: TextView
     private lateinit var profileNameEditText: EditText
     private lateinit var profileAvatarSpinner: Spinner
     private lateinit var availableThemesSpinner: Spinner
-
-    //private lateinit var numTrophiesTextView: TextView
+    private lateinit var profileAvatarImageView: ImageView
     private lateinit var saveButton: Button
-
-    //List of Avatars
-    /* val avatarList = listOf(
-        R.drawable.avatar1,
-        R.drawable.avatar2,
-        R.drawable.avatar3,
-        // Add more avatars as needed
-    )*/
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -44,37 +37,28 @@ class ProfileOverviewActivity : AppCompatActivity() {
         profileNameEditText = findViewById(R.id.profileNameEditText)
         profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
         availableThemesSpinner = findViewById(R.id.availableThemesSpinner)
+        profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
+        profileAvatarImageView = findViewById(R.id.profileAvatarImageView)
+        saveButton = findViewById(R.id.saveButton)
 
-        //For changing the profile pic
-        /* val spinner: Spinner = findViewById(R.id.profileAvatarSpinner)
-        // ArrayAdapter using the avatar list and a default spinner layout
-        val adapter = ArrayAdapter.createFromResource(
-            this,
-            R.array.avatar_array,
-            android.R.layout.simple_spinner_item
-        )
-        // Specifies the layout to use when the list of choices appears
+        // Populate the spinner with avatar names
+        val avatarNames = resources.getStringArray(R.array.avatar_names)
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, avatarNames)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        // Apply the adapter to the spinner
-        spinner.adapter = adapter
+        profileAvatarSpinner.adapter = adapter
 
-        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                // Update profile image in Firebase Storage based on the selected avatar
-                val selectedAvatarResourceId = avatarList[position]
-                // Call a function to update the profile image in Firebase Storage using the selected avatar resource ID
-                updateProfileImage(selectedAvatarResourceId)
+        // Set an OnItemSelectedListener for the spinner
+        profileAvatarSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                // Update the profile avatar when an option is selected
+                val selectedAvatarName = avatarNames[position]
+                updateProfileAvatar(selectedAvatarName)
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {
-                // Do nothing if nothing is selected
+                // Handle case where nothing is selected (optional)
             }
-        } */
+        }
 
         // Check if fields are not empty when save button is clicked or when required
         saveButton.setOnClickListener {
@@ -118,4 +102,24 @@ class ProfileOverviewActivity : AppCompatActivity() {
             }
         }
     }
+    private fun updateProfileAvatar(selectedAvatarName: String) {
+        // Assuming you have a method to get the avatar resource ID
+        val avatarResourceId = getAvatarResourceId(selectedAvatarName)
+
+        // Load the PNG into the ImageView
+        profileAvatarImageView.setImageResource(avatarResourceId)
+    }
+
+    private fun getAvatarResourceId(avatarName: String): Int {
+        // Assuming you have a mapping between avatar names and their resource IDs, replace this with your implementation
+        when (avatarName) {
+            "Mushroom Mike" -> return R.drawable.mushroom_mike
+            "Mushroom Gal" -> return R.drawable.mushroom_gal
+            "Hungry Henry" -> return R.drawable.hungry_henry
+            "Love Holster" -> return R.drawable.love_holster
+            "Sally the Seal" -> return R.drawable.sally_the_seal
+            else -> return R.drawable.mushroom_mike // Default avatar resource ID
+        }
+    }
+
 }
