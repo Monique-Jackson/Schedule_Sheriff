@@ -8,13 +8,11 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
-import android.util.Log
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.DatePicker
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.TimePicker
@@ -22,16 +20,13 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import com.google.android.gms.tasks.Task
-import com.google.firebase.database.core.view.View
 import java.time.LocalDateTime
 import java.util.Calendar
-import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.FirebaseDatabase
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var deadline : String
     private lateinit var pictureMeta : TextView
+    private var uploadedImageUrl: String? = null
 
     private lateinit var taskNameEditText: EditText
     private lateinit var taskDescEditText: EditText
@@ -98,6 +93,7 @@ class AddTaskActivity : AppCompatActivity() {
             ordersDatePicker.show()
         }
 
+
         //Getting Start Time
         val startTimeButton = findViewById<Button>(R.id.et_am) // Update ID as needed
         startTimeButton.setOnClickListener {
@@ -109,27 +105,29 @@ class AddTaskActivity : AppCompatActivity() {
             setupTimePicker(endTimeButton)
         }
 
-        //Getting Spinner Info
-        /*val spinner: Spinner = findViewById(R.id.spinner_category)
-        // Create an ArrayAdapter using the string array and a default spinner layout.
-        ArrayAdapter.createFromResource(
-            this,
-            R.array.categories_array,
-            android.R.layout.simple_spinner_item
-        ).also { adapter ->
-            // Specify the layout to use when the list of choices appears.
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-            // Apply the adapter to the spinner.
-            spinner.adapter = adapter
-        }*/
 
-        //Getting Image from user
+        // Getting Image from user
         val btnAddPicture = findViewById<Button>(R.id.BtnAddPicture)
-        pictureMeta = findViewById(R.id.picture_meta)
+        pictureMeta = findViewById<Button>(R.id.picture_meta)
 
-        /*btnAddPicture.setOnClickListener {
-            launchSystemFilePicker()
-        }*/
+        btnAddPicture.setOnClickListener {
+            // Check if permission is already granted
+            /*if (ContextCompat.checkSelfPermission(
+                    this,
+                    android.Manifest.permission.READ_EXTERNAL_STORAGE
+                ) == PackageManager.PERMISSION_GRANTED
+            ) {*/
+                // Permission is granted, launch system file picker
+                launchSystemFilePicker()
+            /*} else {
+                // Permission is not granted, request the permission
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(android.Manifest.permission.READ_EXTERNAL_STORAGE),
+                    PERMISSION_REQUEST_CODE
+                )
+            }*/
+        }
 
 
         createNewButton.setOnClickListener {
@@ -148,9 +146,11 @@ class AddTaskActivity : AppCompatActivity() {
                 return@setOnClickListener // Exit click listener if validation fails
             }
 
+
             // Get current user and database reference (assuming FirebaseHelper methods exist)
             val userId = FirebaseHelper.getCurrentUser()
             val databaseReference = FirebaseHelper.databaseReference
+
 
             if (userId != null && databaseReference != null) {
                 // Create task data
@@ -161,6 +161,11 @@ class AddTaskActivity : AppCompatActivity() {
                     "task_start_time" to startTime,
                     "task_end_time" to endTime
                 )
+
+                // Add image URL if uploaded
+                uploadedImageUrl?.let {
+                    taskData["task_image_url"] = it
+                }
 
                 // Create task reference with category path
                 val categoryRef = databaseReference.child(userId).child("categories").child(category)
@@ -212,6 +217,7 @@ class AddTaskActivity : AppCompatActivity() {
         timePickerDialog.show()
     }
 
+    //Navigate to Dashboard
     private fun navigateToLoginActivity() {
         val intent = Intent(this, MainActivity::class.java)
         startActivity(intent)
@@ -257,43 +263,31 @@ class AddTaskActivity : AppCompatActivity() {
         }
     }
 
-    //Getting Category Data
-    /*private fun launchSystemFilePicker() {
-        // Check if permission is already granted
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-            // Permission is already granted, launch system file picker
-            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-            intent.addCategory(Intent.CATEGORY_OPENABLE)
-            intent.type = "image/*"
-            startActivityForResult(intent, IMAGE_PICK_CODE)
-        }
-        else {
-            // Permission is not granted, request the permission
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
-                PERMISSION_REQUEST_CODE
-            )
-        }
-    }
-    */
-     */
 
-    //Sending Image to Firebase
+    private fun launchSystemFilePicker() {
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+        intent.addCategory(Intent.CATEGORY_OPENABLE)
+        intent.type = "image/*"
+        startActivityForResult(intent, IMAGE_PICK_CODE)
+    }
+
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == IMAGE_PICK_CODE && resultCode == Activity.RESULT_OK && data != null) {
             // Get the image URI
             val imageUri = data.data
-            // Display image name on the interface
+            // Display image name on the interface (optional)
             val imageName = getImageName(imageUri)
-            //pictureMeta.visibility = View
             pictureMeta.text = imageName
+
             // Upload the image to Firebase storage
-            FirebaseHelper.uploadImage(imageUri) { imageUrl ->
-                // Handle the uploaded image URL here
-                Toast.makeText(this, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
-            }
+            /*FirebaseHelper.uploadImage(imageUri) { imageUrl ->
+                if (imageUrl != null) {
+                    uploadedImageUrl = imageUrl // Store the URL in AddTaskActivity
+                    Toast.makeText(this, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
+                }
+            }*/
         }
     }
 
@@ -310,8 +304,8 @@ class AddTaskActivity : AppCompatActivity() {
         return ""
     }
 
-    //Request user's permission for camera/photos
-    /*override fun onRequestPermissionsResult(
+    //Getting permission from the app
+    override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
         grantResults: IntArray
@@ -331,5 +325,6 @@ class AddTaskActivity : AppCompatActivity() {
                 ).show()
             }
         }
-    }*/
+    }
 }
+
