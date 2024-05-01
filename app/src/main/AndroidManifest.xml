@@ -20,9 +20,15 @@
             android:theme="@style/Theme.Schedule_Sheriff" />
         <activity
             android:name=".LoginActivity"
-            android:exported="false"
+            android:exported="true"
             android:label="Login"
-            android:theme="@style/Theme.Schedule_Sheriff" />
+            android:theme="@style/Theme.Schedule_Sheriff" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".MainActivity"
             android:exported="false"
@@ -35,14 +41,8 @@
             android:theme="@style/Theme.Schedule_Sheriff" />
         <activity
             android:name=".SignUpActivity"
-            android:exported="true"
-            android:label="@string/app_name">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:exported="false"
+            android:label="@string/app_name"/>
 
         <meta-data
             android:name="preloaded_fonts"
