@@ -15,16 +15,17 @@ import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.AddTaskActivity
 import com.example.schedule_sheriff.FirebaseHelper
-import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.Task
 import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
+import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import java.text.SimpleDateFormat
 import java.util.Calendar
 
@@ -40,6 +41,9 @@ class HomeFragment : Fragment() {
     private lateinit var numberOfCategoriesTextView: TextView
     private lateinit var numberOfTasksTextView: TextView
     private lateinit var completedTasksTextView: TextView
+    private lateinit var completedTotalHors: TextView
+    private lateinit var totalHoursTextView: TextView
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -68,11 +72,14 @@ class HomeFragment : Fragment() {
         numberOfCategoriesTextView = root.findViewById(R.id.number_of_categories)
         numberOfTasksTextView = root.findViewById(R.id.number_of_tasks)
         completedTasksTextView = root.findViewById(R.id.completed_tasks)
+        totalHoursTextView = root.findViewById(R.id.total_hours_spent_on_task)
+
 
         // Fetch data from Firebase and update the TextViews
         fetchCategoryCount()
         fetchTaskCount()
         fetchCompletedTaskCount()
+        fetchTotalHours()
 
         Worker.updateHelloLabel { greeting: String ->
             helloText.text = greeting
@@ -156,6 +163,15 @@ class HomeFragment : Fragment() {
         }
     }
 
+    private fun fetchTotalHours() {
+        FirebaseHelper.getTotalHours { totalHours ->
+            totalHours?.let {
+                val roundedHours = String.format("%.2f", it)
+                totalHoursTextView.text = roundedHours
+            }
+        }
+    }
+
     // Function to fetch the number of categories from Firebase
     private fun fetchCategoryCount() {
         FirebaseHelper.getCategories { categories ->
@@ -169,6 +185,7 @@ class HomeFragment : Fragment() {
             numberOfTasksTextView.text = tasks.size.toString()
         }
     }
+
 
     // Function to fetch the number of completed tasks from Firebase
     private fun fetchCompletedTaskCount() {
@@ -256,18 +273,26 @@ class HomeFragment : Fragment() {
 
         // Create a timer button
         val timerButton = Button(parentLayout.context)
+
+        // Set the background drawable to play_solid.xml
+        val drawable = ContextCompat.getDrawable(parentLayout.context, R.drawable.play_solid)
+        timerButton.background = drawable
+
         val buttonLayoutParams = LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
+            convertDpToPx(25),
+            convertDpToPx(25)
         )
-        buttonLayoutParams.setMargins(convertDpToPx(10), convertDpToPx(12), 0, 0)
+        buttonLayoutParams.setMargins(convertDpToPx(10), convertDpToPx(15), convertDpToPx(10), 0)
         timerButton.layoutParams = buttonLayoutParams
+
         timerButton.setOnClickListener {
             val intent = Intent(parentLayout.context, TimerActivity::class.java)
             intent.putExtra("title", title)
             parentLayout.context.startActivity(intent)
         }
+
         titleLayout.addView(timerButton)
+
 
         val descriptionTextView = TextView(parentLayout.context)
         descriptionTextView.id = View.generateViewId()
