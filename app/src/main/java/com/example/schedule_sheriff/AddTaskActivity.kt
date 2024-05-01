@@ -43,6 +43,8 @@ class AddTaskActivity : AppCompatActivity() {
 
     // Request code for image pick
     private val IMAGE_PICK_CODE = 1002
+    // Request code for permission
+    private val PERMISSION_REQUEST_CODE = 1001
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -125,9 +127,9 @@ class AddTaskActivity : AppCompatActivity() {
         val btnAddPicture = findViewById<Button>(R.id.BtnAddPicture)
         pictureMeta = findViewById(R.id.picture_meta)
 
-        btnAddPicture.setOnClickListener {
+        /*btnAddPicture.setOnClickListener {
             launchSystemFilePicker()
-        }
+        }*/
 
 
         createNewButton.setOnClickListener {
@@ -256,12 +258,26 @@ class AddTaskActivity : AppCompatActivity() {
     }
 
     //Getting Category Data
-    private fun launchSystemFilePicker() {
-        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-        intent.addCategory(Intent.CATEGORY_OPENABLE)
-        intent.type = "image/*"
-        startActivityForResult(intent, IMAGE_PICK_CODE)
+    /*private fun launchSystemFilePicker() {
+        // Check if permission is already granted
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+            // Permission is already granted, launch system file picker
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+            intent.type = "image/*"
+            startActivityForResult(intent, IMAGE_PICK_CODE)
+        }
+        else {
+            // Permission is not granted, request the permission
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
+                PERMISSION_REQUEST_CODE
+            )
+        }
     }
+    */
+     */
 
     //Sending Image to Firebase
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -293,4 +309,27 @@ class AddTaskActivity : AppCompatActivity() {
         }
         return ""
     }
+
+    //Request user's permission for camera/photos
+    /*override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == PERMISSION_REQUEST_CODE) {
+            // Check if the permission is granted
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                // Permission is granted, launch the system file picker
+                launchSystemFilePicker()
+            } else {
+                // Permission is denied, show a message to the user
+                Toast.makeText(
+                    this,
+                    "Permission denied. You can grant the permission in the app settings.",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }*/
 }
