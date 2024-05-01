@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:id="@+id/main"
+    android:id="@+id/activity_Timer"
     android:layout_height="match_parent"
     android:orientation="vertical"
     tools:context=".TimerActivity"
@@ -128,7 +128,7 @@
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="30dp"
                     android:fontFamily="@font/rubik_bold"
-                    android:text="00:00:00"
+                    android:text="@string/activity_timer"
                     android:textColor="#070417"
                     android:textSize="60sp" />
 
@@ -138,50 +138,28 @@
                     android:orientation="horizontal"
                     android:padding="5dp">
 
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/fab_refresh"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="15dp"
-                        android:layout_marginEnd="30dp"
-                        android:backgroundTint="#FFFEF7"
-                        android:clickable="true"
-                        android:contentDescription="stop"
-                        android:src="@drawable/refresh"
-                        app:iconTint="#2C502B" />
 
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/BtnPause"
-                        android:layout_width="100dp"
+
+                    <Button
+                        android:id="@+id/BtnPlay"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:backgroundTint="#FFFEF7"
+                        android:text="Start Timer"
+                        android:textColor="@color/black"/>
+                    <Button
+                        android:id="@+id/BtnReset"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
                         android:layout_marginEnd="20dp"
                         android:backgroundTint="#FFFEF7"
-                        android:clickable="true"
-                        android:src="@drawable/pause"
-                        android:contentDescription="stop"
-                        app:iconTint="#2C502B" />
+                        android:text="Reset and Save "
+                        android:textColor="@color/black"/>
 
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/BtnPlay"
-                        android:layout_width="100dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginRight="30dp"
-                        android:backgroundTint="#FFFEF7"
-                        android:clickable="true"
-                        android:src="@drawable/play_solid"
-                        android:contentDescription="stop"
-                        app:iconTint="#2C502B" />
 
-                    <com.google.android.material.floatingactionbutton.FloatingActionButton
-                        android:id="@+id/fab_stop2"
-                        android:layout_width="66dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="30dp"
-                        android:backgroundTint="#FFFEF7"
-                        android:clickable="true"
-                        android:contentDescription="stop"
-                        android:src="@drawable/square"
-                        app:iconTint="#2C502B" />
                 </LinearLayout>
 
                 <LinearLayout
