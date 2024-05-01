@@ -19,12 +19,12 @@ import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.AddTaskActivity
 import com.example.schedule_sheriff.FirebaseHelper
-import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.Task
 import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
+import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import java.text.SimpleDateFormat
 import java.util.Calendar
 
@@ -40,6 +40,7 @@ class HomeFragment : Fragment() {
     private lateinit var numberOfCategoriesTextView: TextView
     private lateinit var numberOfTasksTextView: TextView
     private lateinit var completedTasksTextView: TextView
+    private lateinit var completedTotalHors: TextView
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -68,6 +69,7 @@ class HomeFragment : Fragment() {
         numberOfCategoriesTextView = root.findViewById(R.id.number_of_categories)
         numberOfTasksTextView = root.findViewById(R.id.number_of_tasks)
         completedTasksTextView = root.findViewById(R.id.completed_tasks)
+        completedTotalHors = root.findViewById(R.id.total_hours_spent_on_task)
 
         // Fetch data from Firebase and update the TextViews
         fetchCategoryCount()
@@ -167,6 +169,13 @@ class HomeFragment : Fragment() {
     private fun fetchTaskCount() {
         FirebaseHelper.getTasks { tasks ->
             numberOfTasksTextView.text = tasks.size.toString()
+        }
+    }
+
+    // fetches total hours
+    private fun fetchTotalHours(){
+        FirebaseHelper.getTotalHours { hours ->
+            completedTotalHors.text = hours.toString()
         }
     }
 
