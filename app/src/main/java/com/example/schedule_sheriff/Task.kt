@@ -5,5 +5,6 @@ data class Task(
     val task_description: String = "",
     val task_end_time: String = "",
     val task_name: String = "",
-    val task_start_time: String = ""
+    val task_start_time: String = "",
+    val task_Category: String  = ""
 )
