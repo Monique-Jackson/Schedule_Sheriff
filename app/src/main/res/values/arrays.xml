@@ -4,6 +4,33 @@
         <item>Mercury</item>
         <item>Venus</item>
         <item>Earth</item>
-        <!-- Add more items as needed -->
+    </string-array>
+    <string-array name="theme_array">
+        <item>Cactus Desert</item>
+        <item>Night Desert</item>
+        <item>Oasis</item>
+        <item>Town</item>
+    </string-array>
+
+    <string-array name="volume_array">
+        <item>Off</item>
+        <item>Low</item>
+        <item>Medium</item>
+        <item>High</item>
+    </string-array>
+    <string-array name="notifications_array">
+        <item>On</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="notifications_start_array">
+        <item>10min before</item>
+        <item>1 hour before</item>
+        <item>1 day before</item>
+    </string-array>
+    <string-array name="notifications_sound">
+        <item>Whip</item>
+        <item>Gunshot</item>
+        <item>Howdy</item>
+        <item>Off</item>
     </string-array>
 </resources>

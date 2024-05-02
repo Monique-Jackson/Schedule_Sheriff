@@ -2,14 +2,16 @@ package com.example.schedule_sheriff.ui.Settings
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ArrayAdapter
 import android.widget.Button
+import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.LoginActivity
 import com.example.schedule_sheriff.ProfileOverviewActivity
 import com.example.schedule_sheriff.R
+import com.example.schedule_sheriff.databinding.FragmentSettingsBinding
 
 // TODO: Rename parameter arguments, choose names that match
 // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -25,15 +27,7 @@ class SettingsFragment : Fragment() {
     // TODO: Rename and change types of parameters
     private var param1: String? = null
     private var param2: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        arguments?.let {
-            param1 = it.getString(ARG_PARAM1)
-            param2 = it.getString(ARG_PARAM2)
-        }
-    }
-
+    private lateinit var binding: FragmentSettingsBinding
     private fun signOutUser() {
          // Launch the LoginActivity
         val intent = Intent(requireActivity(), LoginActivity::class.java)
@@ -55,31 +49,84 @@ class SettingsFragment : Fragment() {
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        val view = inflater.inflate(R.layout.fragment_settings, container, false)
-
+    ): View {
+        binding = FragmentSettingsBinding.inflate(inflater, container, false)
         // Find the sign-out button using the inflated view
-        val signOutButton = view.findViewById<Button>(R.id.signOutButton)
+
 
         // Set click listener for sign-out button
-        signOutButton.setOnClickListener {
+        binding.signOutButton.setOnClickListener {
             signOutUser() // Call a method to handle sign-out logic
         }
 
         // ... rest of your code in onCreateView
 
-        return view
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        populateSpinners()
         // Set OnClickListener for the button with ID @id/saveButton
         val saveButton = view.findViewById<Button>(R.id.profileOverviewButton)
         saveButton.setOnClickListener {
             openProfileOverviewActivity()
         }
+
     }
+    //Populates the spinners with options
+    private fun populateSpinners() {
+        // Create adapters for each spinner using string arrays from resources
+
+        val themeAdapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.theme_array,
+            android.R.layout.simple_spinner_item
+        )
+        themeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.DropTheme.adapter = themeAdapter
+
+        val volumeAdapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.volume_array,
+            android.R.layout.simple_spinner_item
+        )
+        volumeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.DropVolume.adapter = volumeAdapter
+
+        val notifyAdapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.notifications_array,
+            android.R.layout.simple_spinner_item
+        )
+        notifyAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.DropNotify.adapter = notifyAdapter
+
+        val notifyStartAdapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.notifications_start_array,
+            android.R.layout.simple_spinner_item
+        )
+        notifyStartAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.DropNotifyStart.adapter = notifyStartAdapter
+
+        val notifyEndAdapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.notifications_start_array,
+            android.R.layout.simple_spinner_item
+        )
+        notifyEndAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.DropNotifyEnd.adapter = notifyEndAdapter
+
+        val notifySoundAdapter = ArrayAdapter.createFromResource(
+            requireContext(),
+            R.array.notifications_sound,
+            android.R.layout.simple_spinner_item
+        )
+        notifySoundAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.DropNotifySound.adapter = notifySoundAdapter
+    }
+
 
     private fun openProfileOverviewActivity() {
         //  Navigate to the profile overview activity here
