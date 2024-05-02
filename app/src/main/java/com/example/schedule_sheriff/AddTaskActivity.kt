@@ -1,5 +1,6 @@
 package com.example.schedule_sheriff
 
+import android.Manifest
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
@@ -8,6 +9,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Bundle
 import android.provider.OpenableColumns
+import android.util.Log
 import android.view.MenuItem
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -20,12 +22,16 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.google.firebase.Firebase
+import com.google.firebase.storage.FirebaseStorage
+import com.google.firebase.storage.StorageReference
+import com.google.firebase.storage.storage
 import java.time.LocalDateTime
 import java.util.Calendar
 
 class AddTaskActivity : AppCompatActivity() {
-    private lateinit var deadline : String
-    private lateinit var pictureMeta : TextView
+    private lateinit var deadline: String
+    private lateinit var pictureMeta: TextView
     private var uploadedImageUrl: String? = null
 
     private lateinit var taskNameEditText: EditText
@@ -40,6 +46,8 @@ class AddTaskActivity : AppCompatActivity() {
     private val IMAGE_PICK_CODE = 1002
     // Request code for permission
     private val PERMISSION_REQUEST_CODE = 1001
+
+    private val storageRef = Firebase.storage.reference
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,7 +77,6 @@ class AddTaskActivity : AppCompatActivity() {
             categorySpinner.adapter = adapter
         }
 
-
         //Getting the date through DatePicker
         findViewById<Button>(R.id.btn_deadline).setOnClickListener {
             // Create a calendar to get today's date
@@ -93,7 +100,6 @@ class AddTaskActivity : AppCompatActivity() {
             ordersDatePicker.show()
         }
 
-
         //Getting Start Time
         val startTimeButton = findViewById<Button>(R.id.et_am) // Update ID as needed
         startTimeButton.setOnClickListener {
@@ -105,30 +111,28 @@ class AddTaskActivity : AppCompatActivity() {
             setupTimePicker(endTimeButton)
         }
 
-
         // Getting Image from user
         val btnAddPicture = findViewById<Button>(R.id.BtnAddPicture)
         pictureMeta = findViewById<Button>(R.id.picture_meta)
 
         btnAddPicture.setOnClickListener {
             // Check if permission is already granted
-            /*if (ContextCompat.checkSelfPermission(
+            if (ContextCompat.checkSelfPermission(
                     this,
                     android.Manifest.permission.READ_EXTERNAL_STORAGE
                 ) == PackageManager.PERMISSION_GRANTED
-            ) {*/
+            ) {
                 // Permission is granted, launch system file picker
                 launchSystemFilePicker()
-            /*} else {
+            } else {
                 // Permission is not granted, request the permission
                 ActivityCompat.requestPermissions(
                     this,
                     arrayOf(android.Manifest.permission.READ_EXTERNAL_STORAGE),
                     PERMISSION_REQUEST_CODE
                 )
-            }*/
+            }
         }
-
 
         createNewButton.setOnClickListener {
             // Get user inputs
@@ -140,55 +144,17 @@ class AddTaskActivity : AppCompatActivity() {
             val endTime = endTimeEditText.text.toString().trim()
 
             // Validate and display error message if needed
-            val errorMessage = validateUserInput(taskName, taskDesc, deadline, startTime, endTime)
+            val errorMessage =
+                validateUserInput(taskName, taskDesc, deadline, startTime, endTime)
             if (errorMessage.isNotEmpty()) {
                 Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener // Exit click listener if validation fails
             }
 
-
-            // Get current user and database reference (assuming FirebaseHelper methods exist)
-            val userId = FirebaseHelper.getCurrentUser()
-            val databaseReference = FirebaseHelper.databaseReference
-
-
-            if (userId != null && databaseReference != null) {
-                // Create task data
-                val taskData = hashMapOf(
-                    "task_name" to taskName,
-                    "task_description" to taskDesc,
-                    "task_deadline" to deadline,
-                    "task_start_time" to startTime,
-                    "task_end_time" to endTime
-                )
-
-                // Add image URL if uploaded
-                uploadedImageUrl?.let {
-                    taskData["task_image_url"] = it
-                }
-
-                // Create task reference with category path
-                val categoryRef = databaseReference.child(userId).child("categories").child(category)
-                val taskRef = categoryRef.child("tasks").child(taskName)
-
-                // Save task to Firebase
-                taskRef.setValue(taskData)
-                    .addOnSuccessListener {
-                        Toast.makeText(this, "Task created successfully.", Toast.LENGTH_SHORT).show()
-                        navigateToLoginActivity()
-                        finish() // Close activity after successful creation (optional)
-                    }
-                    .addOnFailureListener { e ->
-                        Toast.makeText(this, "Failed to create task: ${e.message}", Toast.LENGTH_SHORT).show()
-                    }
-            } else {
-                // Handle user not logged in or database reference issue
-                val message = if (userId == null) {
-                    "Please log in to create tasks."
-                } else {
-                    "Failed to create task: Database reference is null."
-                }
-                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+            // Upload image if available
+            uploadedImageUrl?.let { imageUrl ->
+                // Save task to Firebase with image URL
+                saveTaskToFirebase(taskName, taskDesc, category, deadline, startTime, endTime, imageUrl)
             }
         }
     }
@@ -265,31 +231,116 @@ class AddTaskActivity : AppCompatActivity() {
 
 
     private fun launchSystemFilePicker() {
-        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
-        intent.addCategory(Intent.CATEGORY_OPENABLE)
-        intent.type = "image/*"
-        startActivityForResult(intent, IMAGE_PICK_CODE)
+        // Check if permission is already granted
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
+            // Permission is already granted, launch system file picker
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+            intent.addCategory(Intent.CATEGORY_OPENABLE)
+            intent.type = "image/*"
+            startActivityForResult(intent, IMAGE_PICK_CODE)
+        }
+        else {
+            // Permission is not granted, request the permission
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE),
+                PERMISSION_REQUEST_CODE
+            )
+        }
+    }
+
+    private fun saveTaskToFirebase(
+        taskName: String,
+        taskDesc: String,
+        category: String,
+        deadline: String,
+        startTime: String,
+        endTime: String,
+        imageUrl: String?
+    ) {
+
+        val taskData: Map<String, Any> = hashMapOf(
+            "task_name" to taskName,
+            "task_description" to taskDesc,
+            "task_deadline" to deadline,
+            "task_start_time" to startTime,
+            "task_end_time" to endTime,
+            "task_image_url" to imageUrl as Any
+        ).toMap()
+
+
+        // Save task to Firebase
+        FirebaseHelper.saveTask(category, taskName, taskData) { success ->
+            if (success) {
+                // Task saved successfully
+                Toast.makeText(this, "Task created successfully", Toast.LENGTH_SHORT).show()
+                finish()
+            } else {
+                // Failed to save task
+                Toast.makeText(this, "Failed to create task", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == IMAGE_PICK_CODE && resultCode == Activity.RESULT_OK && data != null) {
-            // Get the image URI
-            val imageUri = data.data
-            // Display image name on the interface (optional)
-            val imageName = getImageName(imageUri)
-            pictureMeta.text = imageName
-
-            // Upload the image to Firebase storage
-            /*FirebaseHelper.uploadImage(imageUri) { imageUrl ->
-                if (imageUrl != null) {
-                    uploadedImageUrl = imageUrl // Store the URL in AddTaskActivity
-                    Toast.makeText(this, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
+        if (resultCode == Activity.RESULT_OK && requestCode == IMAGE_PICK_CODE) {
+            data?.data?.let { uri ->
+                // Get meta data of the selected image
+                val cursor = contentResolver.query(uri, null, null, null, null)
+                cursor?.use { cursor ->
+                    // Check if the cursor contains the DISPLAY_NAME column
+                    val displayNameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (displayNameIndex != -1) {
+                        // The DISPLAY_NAME column exists, retrieve the data
+                        if (cursor.moveToFirst()) {
+                            val displayName = cursor.getString(displayNameIndex)
+                            pictureMeta.text = "Selected image: $displayName"
+                        }
+                    } else {
+                        // The DISPLAY_NAME column doesn't exist or couldn't be found
+                        // Handle this situation as needed
+                        pictureMeta.text = "Selected image: Unknown"
+                    }
                 }
-            }*/
+                // Upload the selected image to Firebase Storage
+                uploadImageToFirebase(uri)
+            }
         }
     }
+
+    private fun uploadImageToFirebase(uri: Uri) {
+        val storageRef: StorageReference = FirebaseStorage.getInstance().reference
+        val imagesRef = storageRef.child("images/${System.currentTimeMillis()}")
+
+        val uploadTask = imagesRef.putFile(uri)
+
+        uploadTask.addOnSuccessListener { taskSnapshot ->
+            // Image uploaded successfully, get download URL
+            imagesRef.downloadUrl.addOnSuccessListener { imageUrl ->
+                uploadedImageUrl = imageUrl.toString()
+                Toast.makeText(this, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
+            }.addOnFailureListener { exception ->
+                // Handle failure to get download URL
+                handleFirebaseStorageError("Failed to get download URL", exception)
+            }
+        }.addOnFailureListener { exception ->
+            // Handle failure to upload image
+            handleFirebaseStorageError("Failed to upload image", exception)
+        }
+    }
+
+
+
+    private fun handleFirebaseStorageError(message: String, exception: Exception) {
+        Toast.makeText(applicationContext, "$message: ${exception.message}", Toast.LENGTH_SHORT).show()
+        Log.e("FirebaseStorage", message, exception)
+    }
+
+
+
+
 
     //Getting Image
     private fun getImageName(uri: Uri?): String {
@@ -312,19 +363,13 @@ class AddTaskActivity : AppCompatActivity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == PERMISSION_REQUEST_CODE) {
-            // Check if the permission is granted
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Permission is granted, launch the system file picker
+                // Permission granted, launch system file picker
                 launchSystemFilePicker()
             } else {
-                // Permission is denied, show a message to the user
-                Toast.makeText(
-                    this,
-                    "Permission denied. You can grant the permission in the app settings.",
-                    Toast.LENGTH_SHORT
-                ).show()
+                // Permission denied, show a message to the user
+                Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show()
             }
         }
     }
 }
-
