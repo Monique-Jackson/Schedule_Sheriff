@@ -63,7 +63,25 @@ object FirebaseHelper {
             callback(null)
         }
     }
+    // Define a method to save a task to Firebase Realtime Database
+    fun saveTask(category: String, taskName: String, taskData: Map<String, Any>, callback: (Boolean) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val categoryRef = databaseReference.child(userId).child("categories").child(category)
+            val taskRef = categoryRef.child("tasks").child(taskName)
 
+            taskRef.setValue(taskData)
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        // Task saved successfully
+                        callback(true)
+                    } else {
+                        // Failed to save task
+                        callback(false)
+                    }
+                }
+        }
+    }
     // Extension function to add a listener for a single value event
     inline fun DatabaseReference.addSingleValueEventListener(
         crossinline onDataChange: (DataSnapshot) -> Unit,

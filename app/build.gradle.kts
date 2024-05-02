@@ -1,3 +1,12 @@
+import org.gradle.accessors.dm.LibrariesForLibs
+
+val LibrariesForLibs.glideCompiler: Any
+    get() = "com.github.bumptech.glide:compiler:4.12.0"
+
+val LibrariesForLibs.glide: Any
+    get() = "com.github.bumptech.glide:glide:4.12.0"
+
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.jetbrainsKotlinAndroid)
@@ -85,9 +94,6 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
-
-    implementation(libs.firebase.database.ktx)
-    implementation(libs.firebase.auth.ktx)
-
-
+    implementation(libs.glide)
+    annotationProcessor(libs.glideCompiler)
 }

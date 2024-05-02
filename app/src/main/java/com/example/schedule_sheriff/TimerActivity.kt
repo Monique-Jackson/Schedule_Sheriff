@@ -2,8 +2,13 @@ package com.example.schedule_sheriff
 
 import android.os.Bundle
 import android.view.MenuItem
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.bumptech.glide.Glide
 import com.example.schedule_sheriff.databinding.ActivityTimerBinding
+import com.google.firebase.Firebase
+import com.google.firebase.storage.storage
 import java.util.Date
 import java.util.Timer
 import java.util.TimerTask
@@ -11,58 +16,73 @@ import java.util.TimerTask
 
 class TimerActivity : AppCompatActivity() {
 
-
+    private val storageRef = Firebase.storage.reference
 
     private val timer = Timer()
-    lateinit var timerHelper:TimerHelper
+    lateinit var timerHelper: TimerHelper
     lateinit var binding: ActivityTimerBinding
     private var taskTime: Double = 0.0
-    private var currentTask:Task? = null
+    private var currentTask: Task? = null
+    private lateinit var TxtCategoryTitle: TextView
+    private lateinit var TxtTaskTitle: TextView
+    private lateinit var TxtDescription: TextView
+    private lateinit var TxtDeadline: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTimerBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_timer)
         timerHelper = TimerHelper(applicationContext)
 
         // calling the action bar
         var actionBar = getSupportActionBar()
 
-
         // showing the back button in action bar
-        if (actionBar != null) {
-            actionBar.setDisplayHomeAsUpEnabled(true)
-        }
+        actionBar?.setDisplayHomeAsUpEnabled(true)
 
-        binding.BtnPlay.setOnClickListener{ startStopAction() }
-        binding.BtnReset.setOnClickListener{ resetAction() }
+        binding.BtnPlay.setOnClickListener { startStopAction() }
+        binding.BtnReset.setOnClickListener { resetAction() }
 
-        if(timerHelper.timerCounting())
-        {
+        if (timerHelper.timerCounting()) {
             startTimer()
-        }
-        else
-        {
+        } else {
             stopTimer()
-            if(timerHelper.startTime() != null && timerHelper.stopTime() != null)
-            {
+            if (timerHelper.startTime() != null && timerHelper.stopTime() != null) {
                 val time = Date().time - calcRestartTime().time
                 binding.TxtTimer.text = FormatTime(time)
             }
         }
 
         timer.scheduleAtFixedRate(TimeTask(), 0, 500)
+
+
+        TxtCategoryTitle = findViewById(R.id.TxtCategoryTitle)
+        TxtTaskTitle = findViewById(R.id.TxtTaskTitle)
+        TxtDescription = findViewById(R.id.TxtDescription)
+        TxtDeadline = findViewById(R.id.TxtDeadline)
+
+
         //--------------------------------------------------------------------
         // Ensuring the data is accurate on timer and setting the description , task name and category
         val taskName: String? = intent.getStringExtra("title")
         if (!taskName.isNullOrEmpty()) {
-            fetchTaskDetails(taskName)
-
-
+            taskName?.let {
+                FirebaseHelper.getTaskByName(it) { task ->
+                    task?.let {
+                        currentTask = task
+                        TxtCategoryTitle.text = task.task_Category.toString()
+                        TxtTaskTitle.text = task.task_name
+                        TxtDescription.text = task.task_description
+                        TxtDeadline.text = task.task_deadline
+                        loadImage(task.task_image_url)
+                    } ?: run {
+                        // Handle task not found or failed to fetch details
+                    }
+                }
+            }
         }
-
-
     }
+
     //For the back button
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
@@ -113,29 +133,20 @@ fun saveTotalHours(totalHours: Double) {
     }
 }
 
-    // fetches all task Info
-    private fun fetchTaskDetails(taskName: String?) {
-        taskName?.let {
-            FirebaseHelper.getTaskByName(it) { task ->
-                task?.let {
-                    currentTask = task
-                    updateUIWithTaskDetails(task)
-                } ?: run {
-                    // Handle task not found or failed to fetch details
-                }
-            }
-        }
-    }
-    //Updates task details
 
-    private fun updateUIWithTaskDetails(task: Task) {
-        binding.apply {
-            TxtCategoryTitle.text = task.task_Category.toString()
-            TxtTaskTitle.text = task.task_name
-            TxtDescription.text = task.task_description
-            TxtDeadline.text = task.task_deadline
+    private fun loadImage(imageUri: String?) {
+
+        if (!imageUri.isNullOrEmpty()) {
+
+            val imageView: ImageView = findViewById(R.id.ImgTaskPic)
+
+            Glide.with(this@TimerActivity)
+                .load(imageUri)
+                .into(imageView)
         }
+
     }
+
     //Reset and save the timer data
     private fun resetAction() {
         // Parse the text from TxtTimer into milliseconds
