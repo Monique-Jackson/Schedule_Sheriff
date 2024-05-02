@@ -16,37 +16,34 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:padding="10dp">
-
-            <TextView
-                android:id="@+id/create_new_"
-                style="@style/TxtTitleLight"
-                android:layout_width="321dp"
-                android:layout_height="45sp"
-                android:gravity="bottom"
-                android:text="@string/create_new_" />
+            >
 
             <TextView
                 android:id="@+id/good_mornin"
                 android:layout_width="346dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="30dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="16dp"
                 android:gravity="bottom"
+                android:fontFamily="@font/poppins"
                 android:text="@string/good_morning"
                 android:textColor="@color/TxtPrimaryDark"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:textSize="12sp"/>
+
 
             <TextView
                 android:id="@+id/sept_2024"
                 android:layout_width="140dp"
-                android:layout_height="21dp"
-                android:layout_marginStart="30dp"
-                android:gravity="bottom"
+                android:layout_height="40dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="50dp"
+                android:layout_marginBottom="2dp"
+                android:fontFamily="@font/poppins"
+                android:gravity="top"
                 android:lineSpacingExtra="-3sp"
+                android:paddingBottom="5dp"
                 android:text="@string/Date"
-                android:textSize="15sp" />
+                android:textSize="12sp" />
 
             <Button
                 android:id="@+id/btn_add_category_main"

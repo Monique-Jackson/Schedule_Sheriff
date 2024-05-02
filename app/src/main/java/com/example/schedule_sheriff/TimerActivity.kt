@@ -3,6 +3,7 @@ package com.example.schedule_sheriff
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ImageView
+import android.widget.RadioButton
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
@@ -61,6 +62,25 @@ class TimerActivity : AppCompatActivity() {
         TxtDescription = findViewById(R.id.TxtDescription)
         TxtDeadline = findViewById(R.id.TxtDeadline)
 
+        val regularTimerRadioButton = findViewById<RadioButton>(R.id.radioButton2)
+        val pomodoroRadioButton = findViewById<RadioButton>(R.id.radioButton3)
+
+        regularTimerRadioButton.isChecked = true
+
+        regularTimerRadioButton.setOnClickListener {
+            if (!regularTimerRadioButton.isChecked) {
+                regularTimerRadioButton.isChecked = true
+                pomodoroRadioButton.isChecked = false
+            }
+        }
+
+        pomodoroRadioButton.setOnClickListener {
+            if (!pomodoroRadioButton.isChecked) {
+                pomodoroRadioButton.isChecked = true
+                regularTimerRadioButton.isChecked = false
+            }
+        }
+
 
         //--------------------------------------------------------------------
         // Ensuring the data is accurate on timer and setting the description , task name and category
@@ -70,7 +90,7 @@ class TimerActivity : AppCompatActivity() {
                 FirebaseHelper.getTaskByName(it) { task ->
                     task?.let {
                         currentTask = task
-                        TxtCategoryTitle.text = task.task_Category.toString()
+                        TxtCategoryTitle.text = task.task_category
                         TxtTaskTitle.text = task.task_name
                         TxtDescription.text = task.task_description
                         TxtDeadline.text = task.task_deadline

@@ -18,8 +18,8 @@
             android:orientation="vertical">
             <TextView
                 android:layout_width="match_parent"
-                android:layout_height="80dp"
-                android:text="Trophy Path"
+                android:layout_height="10dp"
+                android:text=""
                 style="@style/TxtTitleLight"
                 android:textAlignment="center"/>
             <LinearLayout

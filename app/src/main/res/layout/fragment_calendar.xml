@@ -6,36 +6,29 @@
     android:layout_height="match_parent"
     tools:context=".ui.Calendar.CalendarFragment">
     <ScrollView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
         <LinearLayout
             android:layout_width="1020dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:background="@drawable/background_schedulesheriff">
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:text="Calendar"
-                    style="@style/TxtTitleLight"
-                    />
 
                 <CalendarView
                     android:id="@+id/calendarView"
-                    android:layout_width="match_parent"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginLeft="25dp"
-                    android:layout_marginRight="10dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginLeft="25dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginRight="10dp"
                     android:background="@drawable/roundedstyle"
                     android:backgroundTint="#B5FFA62B"
                     android:dateTextAppearance="@style/CalenderViewDateCustomText"
-                    android:weekNumberColor="@color/SecondaryBlue"
-                    />
+                    android:weekNumberColor="@color/SecondaryBlue" />
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -62,10 +55,10 @@
 
 
                 <ScrollView
-                    android:layout_width="wrap_content"
+                    android:layout_width="353dp"
                     android:layout_height="421dp"
-                    android:layout_marginTop="10dp"
                     android:layout_marginLeft="25dp"
+                    android:layout_marginTop="10dp"
                     android:layout_marginRight="10dp"
                     android:background="@drawable/roundedstyle"
                     android:backgroundTint="#CE58350B">
@@ -78,7 +71,7 @@
 
                         <TextView
                             style="@style/TxtTitleLight"
-                            android:layout_width="390dp"
+                            android:layout_width="match_parent"
                             android:layout_height="60dp"
                             android:background="@color/DarkBrown"
 
