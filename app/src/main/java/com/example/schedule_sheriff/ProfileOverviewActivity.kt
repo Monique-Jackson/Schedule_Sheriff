@@ -23,6 +23,8 @@ class ProfileOverviewActivity : AppCompatActivity() {
     private lateinit var profileAvatarImageView: ImageView
     private lateinit var saveButton: Button
     private lateinit var usernameTextView : TextView
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile_overview)
@@ -43,6 +45,7 @@ class ProfileOverviewActivity : AppCompatActivity() {
         saveButton = findViewById(R.id.saveButton)
 
         usernameTextView = findViewById(R.id.usernameTextView)
+
 
         usernameTextView.text = FirebaseHelper.getCurrentUser()
 

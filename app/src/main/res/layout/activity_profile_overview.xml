@@ -267,7 +267,7 @@
                     android:hint="@string/username"
                     android:inputType="text"
                     android:paddingStart="5dp"
-                    android:text="Sedrick"
+                    android:text=""
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textView27" />
 
