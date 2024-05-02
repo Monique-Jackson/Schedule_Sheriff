@@ -31,7 +31,7 @@ class TimerActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTimerBinding.inflate(layoutInflater)
-        setContentView(R.layout.activity_timer)
+        setContentView(binding.root)
         timerHelper = TimerHelper(applicationContext)
 
         // calling the action bar
@@ -122,16 +122,16 @@ class TimerActivity : AppCompatActivity() {
         }
 
     }
-//Saves new total hours
-fun saveTotalHours(totalHours: Double) {
-    FirebaseHelper.saveTotalHours(totalHours) { success ->
-        if (success) {
-            // Total hours saved successfully
-        } else {
-            // Failed to save total hours
+    //Saves new total hours
+    fun saveTotalHours(totalHours: Double) {
+        FirebaseHelper.saveTotalHours(totalHours) { success ->
+            if (success) {
+                // Total hours saved successfully
+            } else {
+                // Failed to save total hours
+            }
         }
     }
-}
 
 
     private fun loadImage(imageUri: String?) {
@@ -139,10 +139,10 @@ fun saveTotalHours(totalHours: Double) {
         if (!imageUri.isNullOrEmpty()) {
 
             val imageView: ImageView = findViewById(R.id.ImgTaskPic)
-
             Glide.with(this@TimerActivity)
                 .load(imageUri)
                 .into(imageView)
+
         }
 
     }
