@@ -2,8 +2,10 @@ package com.example.schedule_sheriff.ui.Category
 
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
+import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -131,7 +133,13 @@ class CategoryFragment : Fragment() {
             }
         }
     }
-
+    private fun convertDpToPx(dp: Int): Int {
+        return TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_DIP,
+            dp.toFloat(),
+            Resources.getSystem().displayMetrics
+        ).toInt()
+    }
     @SuppressLint("ResourceAsColor")
     private fun buildCategoryLayout(categoryData: CategoryData) {
         val categoryContainer = LinearLayout(requireContext())
@@ -145,12 +153,8 @@ class CategoryFragment : Fragment() {
             resources.getDimensionPixelSize(R.dimen.layout_width),
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
-        params.setMargins(
-            resources.getDimensionPixelSize(R.dimen.layout_margin),
-            resources.getDimensionPixelSize(R.dimen.layout_margin_top),
-            0,
-            0
-        )
+
+        params.setMargins(convertDpToPx(25), convertDpToPx(12), convertDpToPx(25), 0)
 
         categoryContainer.layoutParams = params
         categoryContainer.setPadding(

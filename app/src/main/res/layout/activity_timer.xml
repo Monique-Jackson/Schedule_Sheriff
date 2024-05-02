@@ -17,7 +17,7 @@
         android:fontFamily="@font/poppins_bold"
         android:text="Website Revamp"
         android:textAlignment="center"
-        android:textColor="@color/dark_blue"
+        android:textColor="@color/TxtPrimaryDark"
         android:textSize="25sp" />
 
 
@@ -31,7 +31,7 @@
         android:fontFamily="@font/poppins_semibold"
         android:text="Homepage Redesign"
         android:textAlignment="center"
-        android:textColor="@color/dark_blue"
+        android:textColor="@color/TxtPrimaryDark"
         android:textSize="18sp" />
 
 
@@ -130,7 +130,7 @@
                     android:layout_marginBottom="30dp"
                     android:fontFamily="@font/rubik_bold"
                     android:text="@string/activity_timer"
-                    android:textColor="#070417"
+                    android:textColor="@color/TxtPrimaryDark"
                     android:textSize="60sp" />
 
                 <LinearLayout

@@ -78,7 +78,7 @@
 
                 <Spinner
                     android:id="@+id/DropTheme"
-                    android:layout_width="150dp"
+                    android:layout_width="125dp"
                     android:layout_height="30dp"
                     android:layout_row="0"
                     android:layout_column="1"
@@ -99,7 +99,7 @@
                     />
                 <Spinner
                     android:id="@+id/DropVolume"
-                    android:layout_width="150dp"
+                    android:layout_width="125dp"
                     android:layout_height="30dp"
                     android:layout_marginTop="10dp"
                     android:layout_row="1"
@@ -132,7 +132,7 @@
                     />
                 <Spinner
                     android:id="@+id/DropNotify"
-                    android:layout_width="150dp"
+                    android:layout_width="125dp"
                     android:layout_height="30dp"
                     android:layout_marginTop="10dp"
                     android:layout_row="3"
@@ -153,7 +153,7 @@
                     />
                 <Spinner
                     android:id="@+id/DropNotifyStart"
-                    android:layout_width="150dp"
+                    android:layout_width="125dp"
                     android:layout_height="30dp"
                     android:layout_marginTop="10dp"
                     android:layout_row="4"
@@ -174,7 +174,7 @@
                     />
                 <Spinner
                     android:id="@+id/DropNotifyEnd"
-                    android:layout_width="150dp"
+                    android:layout_width="125dp"
                     android:layout_height="30dp"
                     android:layout_marginTop="10dp"
                     android:layout_row="5"
@@ -195,7 +195,7 @@
                     />
                 <Spinner
                     android:id="@+id/DropNotifySound"
-                    android:layout_width="150dp"
+                    android:layout_width="125dp"
                     android:layout_height="30dp"
                     android:layout_marginTop="10dp"
                     android:layout_row="6"

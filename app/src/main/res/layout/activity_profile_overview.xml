@@ -55,6 +55,7 @@
                 android:fontFamily="@font/rye"
                 android:text="@string/sedrick"
                 android:textColor="#7B4D2A"
+                android:textAlignment="center"
                 android:textSize="24sp"
                 app:layout_constraintStart_toStartOf="@+id/wantedPosterImageView"
                 app:layout_constraintTop_toBottomOf="@+id/profileAvatarImageView" />

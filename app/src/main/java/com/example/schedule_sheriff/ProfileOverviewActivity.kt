@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 
@@ -21,7 +22,7 @@ class ProfileOverviewActivity : AppCompatActivity() {
     private lateinit var availableThemesSpinner: Spinner
     private lateinit var profileAvatarImageView: ImageView
     private lateinit var saveButton: Button
-
+    private lateinit var usernameTextView : TextView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_profile_overview)
@@ -40,6 +41,10 @@ class ProfileOverviewActivity : AppCompatActivity() {
         profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
         profileAvatarImageView = findViewById(R.id.profileAvatarImageView)
         saveButton = findViewById(R.id.saveButton)
+
+        usernameTextView = findViewById(R.id.usernameTextView)
+
+        usernameTextView.text = FirebaseHelper.getCurrentUser()
 
         // Populate the spinner with avatar names
         val avatarNames = resources.getStringArray(R.array.avatar_names)
