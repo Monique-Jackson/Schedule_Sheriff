@@ -373,6 +373,18 @@
                     android:textColor="#6B664A"
                     app:icon="@drawable/circle_plus_solid"
                     app:iconTint="#2C502B" />
+                <Button
+                    android:id="@+id/photoFab"
+                    android:layout_width="55dp"
+                    android:layout_height="57dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginLeft="20dp"
+                    android:backgroundTint="#FFFEF7"
+                    android:clickable="true"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:icon="@drawable/camera_grab" />
+
             </LinearLayout>
 
 

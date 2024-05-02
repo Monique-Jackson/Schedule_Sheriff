@@ -6,8 +6,11 @@ import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.provider.OpenableColumns
 import android.util.Log
 import android.view.MenuItem
@@ -20,14 +23,22 @@ import android.widget.TextView
 import android.widget.TimePicker
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.camera.core.CameraSelector
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.Preview
+import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.google.common.util.concurrent.ListenableFuture
 import com.google.firebase.Firebase
 import com.google.firebase.storage.FirebaseStorage
-import com.google.firebase.storage.StorageReference
 import com.google.firebase.storage.storage
+import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 import java.time.LocalDateTime
 import java.util.Calendar
+import java.util.concurrent.ExecutorService
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var deadline: String
@@ -41,11 +52,23 @@ class AddTaskActivity : AppCompatActivity() {
     private lateinit var startTimeEditText: Button
     private lateinit var endTimeEditText: Button
     private lateinit var createNewButton: Button
+    private lateinit var photoFab: Button
+
+
+    private lateinit var cameraProviderFuture: ListenableFuture<ProcessCameraProvider>
+    private lateinit var cameraSelector: CameraSelector
+    private var imageCapture: ImageCapture? = null
+    private lateinit var imgCaptureExecutor: ExecutorService
 
     // Request code for image pick
     private val IMAGE_PICK_CODE = 1002
     // Request code for permission
     private val PERMISSION_REQUEST_CODE = 1001
+
+    // Request code for camera permission
+    private val CAMERA_PERMISSION_REQUEST_CODE = 1003
+    // Define constants for request codes
+    private val IMAGE_CAPTURE_REQUEST_CODE = 1004
 
     private val storageRef = Firebase.storage.reference
 
@@ -66,9 +89,10 @@ class AddTaskActivity : AppCompatActivity() {
         taskDescEditText = findViewById(R.id.tb_decs)
         categorySpinner = findViewById(R.id.spinner_category)
         deadlineEditText = findViewById(R.id.btn_deadline)
-        startTimeEditText = findViewById(R.id.et_am) // this is for start time
-        endTimeEditText = findViewById(R.id.et_pm) //  this is for end time
+        startTimeEditText = findViewById(R.id.et_am)
+        endTimeEditText = findViewById(R.id.et_pm)
         createNewButton = findViewById(R.id.btn_create_new)
+        photoFab = findViewById(R.id.photoFab)
 
         // Fetch categories from Firebase and populate the spinner
         FirebaseHelper.getCategories { categories ->
@@ -134,6 +158,14 @@ class AddTaskActivity : AppCompatActivity() {
             }
         }
 
+        photoFab.setOnClickListener {
+            // Check and request camera permission if not granted
+            if (checkCameraPermission()) {
+                // Permission granted, start camera for image capture
+                startCameraForResult()
+            }
+        }
+
         createNewButton.setOnClickListener {
             // Get user inputs
             val taskName = taskNameEditText.text.toString().trim()
@@ -157,6 +189,175 @@ class AddTaskActivity : AppCompatActivity() {
                 saveTaskToFirebase(taskName, taskDesc, category, deadline, startTime, endTime, imageUrl)
             }
         }
+    }
+
+    // Function to check camera permission
+    private fun checkCameraPermission(): Boolean {
+        return if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            true
+        } else {
+            // Permission is not granted, request the permission
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(Manifest.permission.CAMERA),
+                CAMERA_PERMISSION_REQUEST_CODE
+            )
+            false
+        }
+    }
+
+    // Function to start camera for capturing image
+    private fun startCameraForResult() {
+        val takePictureIntent = Intent(MediaStore.ACTION_IMAGE_CAPTURE)
+        if (takePictureIntent.resolveActivity(packageManager) != null) {
+            startActivityForResult(takePictureIntent, IMAGE_CAPTURE_REQUEST_CODE)
+        } else {
+            Toast.makeText(this, "No camera app found", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+
+private val WRITE_EXTERNAL_STORAGE_PERMISSION_REQUEST_CODE = 1005
+
+    private fun getImageUri(bitmap: Bitmap): Uri {
+        val imagesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+        Log.d("getImageUri", "Images directory: $imagesDir")
+
+        val fileName = "${System.currentTimeMillis()}.jpg"
+        val image = File(imagesDir, fileName)
+        Log.d("getImageUri", "Image file path: ${image.absolutePath}")
+
+        val outputStream = FileOutputStream(image)
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream)
+        Log.d("getImageUri", "Bitmap compressed and written to file")
+
+        outputStream.flush()
+        outputStream.close()
+        Log.d("getImageUri", "Output stream flushed and closed")
+
+        val uri = Uri.fromFile(image)
+        Log.d("getImageUri", "Image Uri: $uri")
+
+        return uri
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode == Activity.RESULT_OK) {
+            if (requestCode == IMAGE_PICK_CODE) {
+                data?.data?.let { uri ->
+                    // Get meta data of the selected image
+                    val cursor = contentResolver.query(uri, null, null, null, null)
+                    cursor?.use { cursor ->
+                        // Check if the cursor contains the DISPLAY_NAME column
+                        val displayNameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                        if (displayNameIndex != -1) {
+                            // The DISPLAY_NAME column exists, retrieve the data
+                            if (cursor.moveToFirst()) {
+                                val displayName = cursor.getString(displayNameIndex)
+                                pictureMeta.text = "Selected image: $displayName"
+                            }
+                        } else {
+                            // The DISPLAY_NAME column doesn't exist or couldn't be found
+                            // Handle this situation as needed
+                            pictureMeta.text = "Selected image: Unknown"
+                        }
+                    }
+                    // Upload the selected image to Firebase Storage
+                    uploadImageToFirebase(uri)
+                }
+            } else if (requestCode == IMAGE_CAPTURE_REQUEST_CODE) {
+                // Image captured successfully
+                val imageBitmap = data?.extras?.get("data") as Bitmap
+
+                saveImageToPicturesDirectory(imageBitmap)
+                // Display a message indicating successful storage
+                Toast.makeText(this, "Image saved successfully", Toast.LENGTH_SHORT).show()
+
+            }
+        }
+    }
+    private fun saveImageToPicturesDirectory(bitmap: Bitmap) {
+        val imagesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+        val fileName = "${System.currentTimeMillis()}.jpg"
+        val imageFile = File(imagesDir, fileName)
+        val outputStream = FileOutputStream(imageFile)
+
+        try {
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, outputStream)
+            outputStream.flush()
+            outputStream.close()
+        } catch (e: IOException) {
+            e.printStackTrace()
+            Toast.makeText(this, "Failed to save image", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun getImageFile(uri: Uri): File {
+        val imagesDir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
+        val fileName = "${System.currentTimeMillis()}.jpg"
+        return File(imagesDir, fileName)
+    }
+
+
+    private var capturedImageBitmap: Bitmap? = null
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        when (requestCode) {
+            WRITE_EXTERNAL_STORAGE_PERMISSION_REQUEST_CODE -> {
+                if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                    // Permission granted, call getImageUri with the stored bitmap
+                    val uri = getImageUri(capturedImageBitmap!!)
+                    // Upload the captured image to Firebase Storage
+                    uploadImageToFirebase(uri)
+                } else {
+                    // Permission denied, show a message or handle accordingly
+                    Toast.makeText(this, "Write permission denied", Toast.LENGTH_SHORT).show()
+                }
+        }
+        }
+    }
+
+    // Function to request camera permission
+    private fun requestCameraPermission() {
+        val cameraPermission = android.Manifest.permission.CAMERA
+        if (ContextCompat.checkSelfPermission(this, cameraPermission) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(
+                this,
+                arrayOf(cameraPermission),
+                CAMERA_PERMISSION_REQUEST_CODE
+            )
+        } else {
+            // Permission already granted
+            startCamera()
+        }
+    }
+
+    // Function to start camera
+    private fun startCamera() {
+        // Initialize camera provider
+        cameraProviderFuture = ProcessCameraProvider.getInstance(this)
+        cameraProviderFuture.addListener({
+            val cameraProvider = cameraProviderFuture.get()
+            val preview = Preview.Builder().build()
+            val imageCapture = ImageCapture.Builder().build()
+
+            // Select back camera as default
+            cameraSelector = CameraSelector.DEFAULT_BACK_CAMERA
+
+            try {
+                // Unbind previous use cases and bind new ones
+                cameraProvider.unbindAll()
+                cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageCapture)
+            } catch (ex: Exception) {
+                Log.e("AddTaskActivity", "Error setting up camera: ${ex.message}")
+            }
+        }, ContextCompat.getMainExecutor(this))
     }
 
     //TimePicker Method
@@ -229,6 +430,26 @@ class AddTaskActivity : AppCompatActivity() {
         }
     }
 
+    private fun uploadImageToFirebase(uri: Uri) {
+        val storageRef = FirebaseStorage.getInstance().reference
+        val imagesRef = storageRef.child("images/${System.currentTimeMillis()}")
+
+        val uploadTask = imagesRef.putFile(uri)
+
+        uploadTask.addOnSuccessListener { taskSnapshot ->
+            // Image uploaded successfully, get download URL
+            imagesRef.downloadUrl.addOnSuccessListener { imageUrl ->
+                uploadedImageUrl = imageUrl.toString()
+                Toast.makeText(this, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
+            }.addOnFailureListener { exception ->
+                // Handle failure to get download URL
+                handleFirebaseStorageError("Failed to get download URL", exception)
+            }
+        }.addOnFailureListener { exception ->
+            // Handle failure to upload image
+            handleFirebaseStorageError("Failed to upload image", exception)
+        }
+    }
 
     private fun launchSystemFilePicker() {
         // Check if permission is already granted
@@ -282,65 +503,10 @@ class AddTaskActivity : AppCompatActivity() {
         }
     }
 
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (resultCode == Activity.RESULT_OK && requestCode == IMAGE_PICK_CODE) {
-            data?.data?.let { uri ->
-                // Get meta data of the selected image
-                val cursor = contentResolver.query(uri, null, null, null, null)
-                cursor?.use { cursor ->
-                    // Check if the cursor contains the DISPLAY_NAME column
-                    val displayNameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    if (displayNameIndex != -1) {
-                        // The DISPLAY_NAME column exists, retrieve the data
-                        if (cursor.moveToFirst()) {
-                            val displayName = cursor.getString(displayNameIndex)
-                            pictureMeta.text = "Selected image: $displayName"
-                        }
-                    } else {
-                        // The DISPLAY_NAME column doesn't exist or couldn't be found
-                        // Handle this situation as needed
-                        pictureMeta.text = "Selected image: Unknown"
-                    }
-                }
-                // Upload the selected image to Firebase Storage
-                uploadImageToFirebase(uri)
-            }
-        }
-    }
-
-    private fun uploadImageToFirebase(uri: Uri) {
-        val storageRef: StorageReference = FirebaseStorage.getInstance().reference
-        val imagesRef = storageRef.child("images/${System.currentTimeMillis()}")
-
-        val uploadTask = imagesRef.putFile(uri)
-
-        uploadTask.addOnSuccessListener { taskSnapshot ->
-            // Image uploaded successfully, get download URL
-            imagesRef.downloadUrl.addOnSuccessListener { imageUrl ->
-                uploadedImageUrl = imageUrl.toString()
-                Toast.makeText(this, "Image uploaded successfully", Toast.LENGTH_SHORT).show()
-            }.addOnFailureListener { exception ->
-                // Handle failure to get download URL
-                handleFirebaseStorageError("Failed to get download URL", exception)
-            }
-        }.addOnFailureListener { exception ->
-            // Handle failure to upload image
-            handleFirebaseStorageError("Failed to upload image", exception)
-        }
-    }
-
-
-
     private fun handleFirebaseStorageError(message: String, exception: Exception) {
         Toast.makeText(applicationContext, "$message: ${exception.message}", Toast.LENGTH_SHORT).show()
         Log.e("FirebaseStorage", message, exception)
     }
-
-
-
-
 
     //Getting Image
     private fun getImageName(uri: Uri?): String {
@@ -353,23 +519,5 @@ class AddTaskActivity : AppCompatActivity() {
             }
         }
         return ""
-    }
-
-    //Getting permission from the app
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == PERMISSION_REQUEST_CODE) {
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                // Permission granted, launch system file picker
-                launchSystemFilePicker()
-            } else {
-                // Permission denied, show a message to the user
-                Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show()
-            }
-        }
     }
 }
