@@ -236,7 +236,7 @@ class CategoryFragment : Fragment() {
         )
         buttonLayout.addView(emptyTextView)
 
-        // Creating Button
+        /* Creating Button
         val button = Button(requireContext())
         button.layoutParams = LinearLayout.LayoutParams(
             resources.getDimensionPixelSize(R.dimen.button_width),
@@ -249,7 +249,7 @@ class CategoryFragment : Fragment() {
         button.textSize = resources.getDimensionPixelSize(R.dimen.button_text_size).toFloat()
         buttonLayout.addView(button)
 
-        categoryContainer.addView(buttonLayout)
+        categoryContainer.addView(buttonLayout)*/
 
         categoryLinearLayout.addView(categoryContainer)
     }
@@ -307,20 +307,5 @@ class CategoryFragment : Fragment() {
             LinearLayout.LayoutParams.MATCH_PARENT
         )
         buttonLayout.addView(emptyTextView)
-
-        // Creating Button
-        val button = Button(requireContext())
-        button.layoutParams = LinearLayout.LayoutParams(
-            resources.getDimensionPixelSize(R.dimen.button_width),
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        )
-        button.text = "+ Add Task"
-        button.setTextColor(ContextCompat.getColor(requireContext(), R.color.TxtPrimaryDark))
-        button.backgroundTintList =
-            ColorStateList.valueOf(ContextCompat.getColor(requireContext(), R.color.white))
-        button.textSize = resources.getDimensionPixelSize(R.dimen.button_text_size).toFloat()
-        buttonLayout.addView(button)
-
-        categoryContainer.addView(buttonLayout)
     }
 }
