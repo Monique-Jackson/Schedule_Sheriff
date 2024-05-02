@@ -10,21 +10,21 @@
         android:id="@+id/background"
         android:layout_width="1020dp"
         android:layout_height="match_parent"
-        android:background="@drawable/background_schedulesheriff"
-        >
+        android:background="@drawable/catusdesert">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="10dp">
+
             <TextView
                 android:id="@+id/create_new_"
+                style="@style/TxtTitleLight"
                 android:layout_width="321dp"
                 android:layout_height="45sp"
                 android:gravity="bottom"
-                android:text="@string/create_new_"
-                style="@style/TxtTitleLight"
-                />
+                android:text="@string/create_new_" />
 
             <TextView
                 android:id="@+id/good_mornin"
@@ -37,16 +37,16 @@
                 android:textColor="@color/TxtPrimaryDark"
                 android:textSize="20sp"
                 android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/sept_2024"
                 android:layout_width="140dp"
                 android:layout_height="21dp"
-                android:text="@string/Date"
-                android:lineSpacingExtra="-3sp"
-                android:gravity="bottom"
                 android:layout_marginStart="30dp"
-                android:textSize="15sp"
-                />
+                android:gravity="bottom"
+                android:lineSpacingExtra="-3sp"
+                android:text="@string/Date"
+                android:textSize="15sp" />
 
             <Button
                 android:id="@+id/btn_add_category_main"
@@ -89,10 +89,10 @@
                     android:layout_column="1"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="5dp"
+                    android:backgroundTint="@color/black"
                     android:ems="10"
                     android:inputType="text"
-                    android:textColor="@color/black"
-                    android:backgroundTint="@color/black" />
+                    android:textColor="@color/black" />
 
                 <TextView
                     style="@style/TxtTitleLight"
@@ -163,7 +163,7 @@
                     android:id="@+id/category_linear_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"/>
+                    android:orientation="vertical" />
 
             </ScrollView>
 

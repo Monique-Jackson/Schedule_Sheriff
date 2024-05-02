@@ -37,8 +37,8 @@
 
             <ImageView
                 android:id="@+id/profileAvatarImageView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="150dp"
+                android:layout_height="120dp"
                 android:layout_marginTop="112dp"
                 app:layout_constraintEnd_toEndOf="@+id/wantedPosterImageView"
                 app:layout_constraintHorizontal_bias="0.505"
@@ -63,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/profileAvatarImageView">
+                app:layout_constraintTop_toBottomOf="@+id/usernameTextView">
 
                 <TextView
                     android:id="@+id/textView23"

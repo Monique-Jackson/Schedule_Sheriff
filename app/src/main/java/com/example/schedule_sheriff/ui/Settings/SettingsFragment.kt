@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import com.example.schedule_sheriff.LoginActivity
 import com.example.schedule_sheriff.ProfileOverviewActivity
 import com.example.schedule_sheriff.R
 
@@ -33,12 +34,41 @@ class SettingsFragment : Fragment() {
         }
     }
 
-    override fun onCreateView(
+    private fun signOutUser() {
+         // Launch the LoginActivity
+        val intent = Intent(requireActivity(), LoginActivity::class.java)
+        // Clear any existing activities on top (optional)
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        // Optional: Add flags to clear any existing activities
+        startActivity(intent)
+    }
+
+    /*override fun onCreateView(
+
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_settings, container, false)
+    }*/
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        val view = inflater.inflate(R.layout.fragment_settings, container, false)
+
+        // Find the sign-out button using the inflated view
+        val signOutButton = view.findViewById<Button>(R.id.signOutButton)
+
+        // Set click listener for sign-out button
+        signOutButton.setOnClickListener {
+            signOutUser() // Call a method to handle sign-out logic
+        }
+
+        // ... rest of your code in onCreateView
+
+        return view
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
