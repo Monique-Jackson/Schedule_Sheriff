@@ -211,7 +211,17 @@ class HomeFragment : Fragment() {
 
     private fun filterTasksForToday(tasks: List<Task>): List<Task> {
         val currentDate = Worker.getCurrentDateInCorrectFormat()
-        return tasks.filter { it.task_deadline == currentDate }
+        val currentDateSplit = currentDate.split("-")
+        val currentYear = currentDateSplit[2].toInt()
+        val currentMonth = currentDateSplit[1].toInt()
+        val currentDay = currentDateSplit[0].toInt()
+        return tasks.filter { task ->
+            val deadlineDate = task.task_deadline.split("-")
+            val taskYear = deadlineDate[2].toInt()
+            val taskMonth = deadlineDate[1].toInt()
+            val taskDay = deadlineDate[0].toInt()
+            taskYear == currentYear && taskMonth == currentMonth && taskDay == currentDay
+        }
     }
 
     private fun filterTasksForThisWeek(tasks: List<Task>): List<Task> {
