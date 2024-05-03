@@ -2,6 +2,7 @@ package com.example.schedule_sheriff
 
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 object Worker {
@@ -30,6 +31,23 @@ object Worker {
             "!"
         }
     }
+
+    fun getLastDayOfMonth(date: String): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val calendar = Calendar.getInstance()
+        calendar.time = sdf.parse(date) ?: Date()
+        calendar.set(Calendar.DAY_OF_MONTH, calendar.getActualMaximum(Calendar.DAY_OF_MONTH))
+        return sdf.format(calendar.time)
+    }
+
+    fun getFirstDayOfMonth(date: String): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        val calendar = Calendar.getInstance()
+        calendar.time = sdf.parse(date) ?: Date()
+        calendar.set(Calendar.DAY_OF_MONTH, 1)
+        return sdf.format(calendar.time)
+    }
+
 
     fun getCurrentDate(): String {
         val calendar = Calendar.getInstance()

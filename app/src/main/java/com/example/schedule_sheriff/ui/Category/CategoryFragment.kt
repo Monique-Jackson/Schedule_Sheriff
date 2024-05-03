@@ -26,6 +26,10 @@ import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.Task
 import com.example.schedule_sheriff.Worker
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 class CategoryFragment : Fragment() {
 
@@ -258,6 +262,8 @@ class CategoryFragment : Fragment() {
         categoryLinearLayout.addView(categoryContainer)
     }
 
+
+
     private fun filterTasksForToday(tasks: List<Task>): List<Task> {
         val currentDate = Worker.getCurrentDateInCorrectFormat()
         return tasks.filter { it.task_deadline == currentDate }
@@ -266,14 +272,37 @@ class CategoryFragment : Fragment() {
     private fun filterTasksForThisWeek(tasks: List<Task>): List<Task> {
         val currentDate = Worker.getCurrentDateInCorrectFormat()
         val endDate = Worker.getDateAfterDays(currentDate, 7)
-        return tasks.filter { it.task_deadline in currentDate..endDate }
+        return tasks.filter { isDateInRange(it.task_deadline, currentDate, endDate) }
     }
 
     private fun filterTasksForThisMonth(tasks: List<Task>): List<Task> {
-        val currentDate = Worker.getCurrentDateInCorrectFormat()
-        val endDate = Worker.getDateAfterDays(currentDate, 30)
-        return tasks.filter { it.task_deadline in currentDate..endDate }
+        val currentCalendar = Calendar.getInstance()
+        val currentYear = currentCalendar.get(Calendar.YEAR)
+        val currentMonth = currentCalendar.get(Calendar.MONTH) + 1
+        return tasks.filter { task ->
+            val deadlineDate = task.task_deadline.split("-")
+            val taskYear = deadlineDate[2].toInt()
+            val taskMonth = deadlineDate[1].toInt()
+            taskYear == currentYear && taskMonth == currentMonth
+        }
     }
+
+
+
+
+    private fun isDateInRange(dateToCheck: String, startDate: String, endDate: String): Boolean {
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        try {
+            val date = sdf.parse(dateToCheck)
+            val start = sdf.parse(startDate)
+            val end = sdf.parse(endDate)
+            return date in start..end
+        } catch (e: ParseException) {
+            e.printStackTrace()
+        }
+        return false
+    }
+
 
     private fun displayTasks(tasks: List<Task>, categoryContainer: LinearLayout) {
         categoryContainer.removeViews(3, categoryContainer.childCount - 3)
