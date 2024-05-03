@@ -154,4 +154,5 @@
         <item>Love Holster</item>
         <item>Mushroom Gal</item>
     </string-array>
+    <string name="notifications_title">Notifications</string>
 </resources>

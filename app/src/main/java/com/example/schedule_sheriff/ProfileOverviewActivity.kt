@@ -34,6 +34,8 @@ class ProfileOverviewActivity : AppCompatActivity() {
         // showing the back button in action bar
         actionBar?.setDisplayHomeAsUpEnabled(true)
 
+        actionBar?.setTitle("Profile Overview")
+
         // Initialize views
         val minGoalEditText = findViewById<EditText>(R.id.minGoalEditTextNumber)
         val maxGoalEditText = findViewById<EditText>(R.id.maxGoalEditTextNumber)
@@ -64,7 +66,7 @@ class ProfileOverviewActivity : AppCompatActivity() {
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {
-                // Handle case where nothing is selected (optional)
+                // Handle case where nothing is selected
             }
         }
 
