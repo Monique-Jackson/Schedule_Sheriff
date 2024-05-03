@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="74.25dp"
+    android:height="97dp"
+    android:viewportWidth="74.25"
+    android:viewportHeight="97"
+    >
+    <group>
+        <clip-path
+            android:pathData="M12 0H62.25C68.8774 0 74.25 5.37258 74.25 12V85C74.25 91.6274 68.8774 97 62.25 97H12C5.37258 97 0 91.6274 0 85V12C0 5.37258 5.37258 0 12 0Z"
+            />
+        <path
+            android:pathData="M0 0V97H74.25V0"
+            android:fillColor="#FFF6EA"
+            />
+        <path
+            android:pathData="M12 0H62.25C68.8774 0 74.25 5.37258 74.25 12V85C74.25 91.6274 68.8774 97 62.25 97H12C5.37258 97 0 91.6274 0 85V12C0 5.37258 5.37258 0 12 0Z"
+            android:strokeWidth="2"
+            android:strokeColor="#6B664A"
+            />
+    </group>
+</vector>

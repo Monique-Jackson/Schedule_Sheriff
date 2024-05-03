@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ScheduleSheriff_ST10096757_Part_2"
+rootProject.name = "Schedule_Sheriff"
 include(":app")
  

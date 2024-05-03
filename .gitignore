@@ -1,6 +1,13 @@
 *.iml
 .gradle
 /local.properties
+.idea/compiler.xml
+.idea/deploymentTargetDropDown.xml
+.idea/gradle.xml
+.idea/kotlinc.xml
+.idea/migrations.xml
+.idea/misc.xml
+.idea/vcs.xml
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -13,3 +20,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+.idea/gradle.xml
+.idea/misc.xml
+.idea/vcs.xml
+.gitignore

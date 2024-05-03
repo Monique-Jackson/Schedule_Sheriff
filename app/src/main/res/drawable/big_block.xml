@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+    <!-- drawable/frame_42731.xml -->
+<vector
+xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:aapt="http://schemas.android.com/aapt"
+android:width="321dp"
+android:height="144dp"
+android:viewportWidth="321"
+android:viewportHeight="144"
+    >
+<group>
+    <clip-path
+        android:pathData="M12 0H309C315.627 0 321 5.37258 321 12V132C321 138.627 315.627 144 309 144H12C5.37258 144 0 138.627 0 132V12C0 5.37258 5.37258 0 12 0Z"
+        />
+    <path
+        android:pathData="M0 0V144H321V0"
+        android:fillColor="#FFF6EA"
+        />
+    <path
+        android:pathData="M12 0H309C315.627 0 321 5.37258 321 12V132C321 138.627 315.627 144 309 144H12C5.37258 144 0 138.627 0 132V12C0 5.37258 5.37258 0 12 0Z"
+        android:strokeWidth="2"
+        android:strokeColor="#6B664A"
+        />
+</group>
+</vector>
