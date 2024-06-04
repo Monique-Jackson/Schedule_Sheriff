@@ -5,6 +5,7 @@ import android.content.res.ColorStateList
 import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
+import android.util.Log
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -29,7 +30,7 @@ import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
-import com.example.schedule_sheriff.ui.Report.ReportFragment
+import com.google.firebase.database.core.Context
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -50,6 +51,9 @@ class HomeFragment : Fragment() {
     private lateinit var completedTotalHors: TextView
     private lateinit var totalHoursTextView: TextView
     private lateinit var spinner: Spinner
+
+    //POE Variables
+    private var profileName: String? = null // Define profileName variable
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -73,23 +77,6 @@ class HomeFragment : Fragment() {
                 .addToBackStack(null)
                 .commit()
         }
-
-        //--------- For the Stats Report ------------------------------------
-        // Find the "View Report" button
-        val viewReportButton: Button = root.findViewById(R.id.btnViewReport)
-
-        // Set an OnClickListener on the "View Report" button
-        viewReportButton.setOnClickListener {
-            // Create an instance of ReportFragment
-            val fragment = ReportFragment()
-
-            // Replace the current fragment with ReportFragment
-            requireActivity().supportFragmentManager.beginTransaction()
-                .replace(R.id.container, fragment)
-                .addToBackStack(null)
-                .commit()
-        }
-        //--------- For the Stats Report ------------------------------------
 
         helloText = root.findViewById(R.id.textView2)
         dateText = root.findViewById(R.id.textView3)
@@ -222,6 +209,22 @@ class HomeFragment : Fragment() {
 
         // Fetch all tasks by default
         fetchAllTasks()
+
+
+
+        // Fetch min_goal and max_goal values
+        profileName?.let { name ->
+            FirebaseHelper.getProfileData(name) { minGoal, maxGoal ->
+                if (minGoal != null && maxGoal != null) {
+                    // Use minGoal and maxGoal here
+                    // For example:
+                    Log.d("TAG", "minGoal: $minGoal, maxGoal: $maxGoal")
+                } else {
+                    // Handle error or data not found
+                    Log.e("TAG", "Error fetching min_goal and max_goal")
+                }
+            }
+        }
 
         return root
     }
@@ -460,4 +463,7 @@ class HomeFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
+
+
+
 }

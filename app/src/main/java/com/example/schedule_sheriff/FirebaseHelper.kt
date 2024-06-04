@@ -296,6 +296,29 @@ object FirebaseHelper {
             callback(emptyList())
         }
     }
+
+    // Function to get profile data by profile name
+    fun getProfileData(profileName: String, callback: (minGoal: Int?, maxGoal: Int?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId).child("profileData").child(profileName)
+            userRef.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                    val minGoal = dataSnapshot.child("min_goal").getValue(Int::class.java)
+                    val maxGoal = dataSnapshot.child("max_goal").getValue(Int::class.java)
+                    callback(minGoal, maxGoal)
+                }
+
+                override fun onCancelled(databaseError: DatabaseError) {
+                    // Handle error
+                    callback(null, null)
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(null, null)
+        }
+    }
 }
 
 
