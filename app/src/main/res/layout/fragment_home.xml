@@ -77,6 +77,62 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/maxGoalCountDownTxtView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/max_daily_goal_countdown" />
+
+                <TextView
+                    android:id="@+id/TxtMaxTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:fontFamily="@font/rubik_medium"
+                    android:text="@string/activity_timer"
+                    android:textColor="@color/TxtPrimaryDark"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/minGoalCountDownTxtView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/min_daily_goal_countdown" />
+
+
+                <TextView
+                    android:id="@+id/TxtMinTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:fontFamily="@font/rubik_medium"
+                    android:text="@string/activity_timer"
+                    android:textColor="@color/TxtPrimaryDark"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
             <!-- ___________________ View Report Temporary Btn ______________________  -->
             <LinearLayout
                 android:layout_width="match_parent"

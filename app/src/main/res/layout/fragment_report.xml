@@ -64,6 +64,15 @@
         android:textAppearance="@style/newTask_style"
         android:textColor="#6B664A" />
 
+    <Button
+        android:id="@+id/generateBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="15dp"
+        android:backgroundTint="@color/SecondaryBlue"
+        android:text="Generate Report" />
+
     <androidx.compose.ui.platform.ComposeView
         android:id="@+id/compose_view"
         android:layout_width="match_parent"
@@ -72,21 +81,17 @@
 
     </androidx.compose.ui.platform.ComposeView>
 
+
     <Button
         android:id="@+id/exportBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
+        android:layout_marginTop="15dp"
         android:backgroundTint="@color/TxtPrimaryDark"
         android:text="Export Report" />
 
-    <Button
-        android:id="@+id/generateBtn"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:backgroundTint="@color/SecondaryBlue"
-        android:text="Generate Report" />
+
 
 
 </LinearLayout>

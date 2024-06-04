@@ -154,4 +154,7 @@
         <item>Love Holster</item>
         <item>Mushroom Gal</item>
     </string-array>
+    <string name="notifications_title">Notifications</string>
+    <string name="min_daily_goal_countdown">Min Daily Goal Countdown:</string>
+    <string name="max_daily_goal_countdown">Max Daily Goal Countdown:</string>
 </resources>
