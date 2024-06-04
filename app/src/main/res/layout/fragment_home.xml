@@ -67,6 +67,7 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="30dp"
                     android:background="@drawable/ic_notifications_black_24dp"
+                    android:backgroundTint="@color/TxtPrimaryDark"
                     android:contentDescription="notification bell"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -75,6 +76,26 @@
                     app:layout_constraintVertical_bias="0.461" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ___________________ View Report Temporary Btn ______________________  -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/btnViewReport"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_margin="10dp"
+                    android:backgroundTint="@color/TxtPrimaryDark"
+                    android:text="View Report" />
+
+
+            </LinearLayout>
+            <!-- ___________________________________________________________________  -->
+
 
             <LinearLayout
                 android:layout_width="match_parent"

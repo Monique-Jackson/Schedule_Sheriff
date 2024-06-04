@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/fragment_container"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/OffWhite"
+    android:orientation="vertical"
+    tools:context=".ui.Report.ReportFragment">
+
+    <TextView
+        android:id="@+id/reportFragmentTxtView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center|top"
+        android:layout_marginTop="25dp"
+        android:layout_marginBottom="15dp"
+        android:fontFamily="@font/lato_bold"
+        android:text="Stats Report"
+        android:textColor="@color/TxtPrimaryDark"
+        android:textSize="48sp" />
+
+    <TextView
+        android:id="@+id/startDateTxtView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:text="Start Date" />
+
+    <Button
+        android:id="@+id/startDateButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:backgroundTint="#FFFEF7"
+        android:clickable="true"
+        android:fontFamily="@font/poppins"
+        android:gravity="bottom"
+        android:lineSpacingExtra="-1sp"
+        android:text="@string/deadline_example"
+        android:textAppearance="@style/newTask_style"
+        android:textColor="#6B664A" />
+
+    <TextView
+        android:id="@+id/endDateTxtView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:text="End Date" />
+
+    <Button
+        android:id="@+id/endDateButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="10dp"
+        android:layout_marginRight="10dp"
+        android:backgroundTint="#FFFEF7"
+        android:clickable="true"
+        android:fontFamily="@font/poppins"
+        android:gravity="bottom"
+        android:lineSpacingExtra="-1sp"
+        android:text="@string/deadline_example"
+        android:textAppearance="@style/newTask_style"
+        android:textColor="#6B664A" />
+
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@+id/compose_view"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center">
+
+    </androidx.compose.ui.platform.ComposeView>
+
+    <Button
+        android:id="@+id/exportBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:backgroundTint="@color/TxtPrimaryDark"
+        android:text="Export Report" />
+
+    <Button
+        android:id="@+id/generateBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:backgroundTint="@color/SecondaryBlue"
+        android:text="Generate Report" />
+
+
+</LinearLayout>

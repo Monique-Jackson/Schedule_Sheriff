@@ -9,11 +9,14 @@ import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.RadioGroup
+import android.widget.Spinner
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -26,8 +29,11 @@ import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
+import com.example.schedule_sheriff.ui.Report.ReportFragment
+import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Locale
 
 class HomeFragment : Fragment() {
 
@@ -43,6 +49,7 @@ class HomeFragment : Fragment() {
     private lateinit var completedTasksTextView: TextView
     private lateinit var completedTotalHors: TextView
     private lateinit var totalHoursTextView: TextView
+    private lateinit var spinner: Spinner
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -67,12 +74,30 @@ class HomeFragment : Fragment() {
                 .commit()
         }
 
+        //--------- For the Stats Report ------------------------------------
+        // Find the "View Report" button
+        val viewReportButton: Button = root.findViewById(R.id.btnViewReport)
+
+        // Set an OnClickListener on the "View Report" button
+        viewReportButton.setOnClickListener {
+            // Create an instance of ReportFragment
+            val fragment = ReportFragment()
+
+            // Replace the current fragment with ReportFragment
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.container, fragment)
+                .addToBackStack(null)
+                .commit()
+        }
+        //--------- For the Stats Report ------------------------------------
+
         helloText = root.findViewById(R.id.textView2)
         dateText = root.findViewById(R.id.textView3)
         numberOfCategoriesTextView = root.findViewById(R.id.number_of_categories)
         numberOfTasksTextView = root.findViewById(R.id.number_of_tasks)
         completedTasksTextView = root.findViewById(R.id.completed_tasks)
         totalHoursTextView = root.findViewById(R.id.total_hours_spent_on_task)
+
 
 
         // Fetch data from Firebase and update the TextViews
@@ -93,6 +118,50 @@ class HomeFragment : Fragment() {
             val intent = Intent(requireActivity(), AddTaskActivity::class.java)
             startActivity(intent)
         }
+// Initialize the spinner
+        spinner = root.findViewById(R.id.dashboard_spinner)
+
+        // Define the items to be displayed in the spinner
+        val items = arrayOf(
+            "Select Tasks To View",
+            "View Tasks For Today",
+            "View Tasks For This Week",
+            "View Tasks For This Month"
+        )
+
+        // Create an ArrayAdapter using the string array and a default spinner layout
+        val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, items)
+
+        // Specify the layout to use when the list of choices appears
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+
+        // Apply the adapter to the spinner
+        spinner.adapter = adapter
+
+        // Set a listener to handle item selections
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            var firstSelection = true
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val selectedItem = parent?.getItemAtPosition(position).toString()
+                if (!firstSelection) {
+                    FirebaseHelper.getTasks { tasks ->
+                        val filteredTasks = when (selectedItem) {
+                            "View Tasks For Today" -> filterTasksForToday(tasks)
+                            "View Tasks For This Week" -> filterTasksForThisWeek(tasks)
+                            "View Tasks For This Month" -> filterTasksForThisMonth(tasks)
+                            else -> tasks
+                        }
+                        displayTasks(filteredTasks)
+                    }
+                }
+                firstSelection = false
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                // Do nothing if nothing is selected
+            }
+        }
+
 
         val parentLayout = root.findViewById<LinearLayout>(R.id.task_linear_layout)
         showAllTasksRadioButton = root.findViewById(R.id.show_all_tasks)
@@ -156,6 +225,59 @@ class HomeFragment : Fragment() {
 
         return root
     }
+
+
+    private fun filterTasksForToday(tasks: List<Task>): List<Task> {
+        val currentDate = Worker.getCurrentDateInCorrectFormat()
+        val currentDateSplit = currentDate.split("-")
+        val currentYear = currentDateSplit[2].toInt()
+        val currentMonth = currentDateSplit[1].toInt()
+        val currentDay = currentDateSplit[0].toInt()
+        return tasks.filter { task ->
+            val deadlineDate = task.task_deadline.split("-")
+            val taskYear = deadlineDate[2].toInt()
+            val taskMonth = deadlineDate[1].toInt()
+            val taskDay = deadlineDate[0].toInt()
+            taskYear == currentYear && taskMonth == currentMonth && taskDay == currentDay
+        }
+    }
+
+    private fun filterTasksForThisWeek(tasks: List<Task>): List<Task> {
+        val currentDate = Worker.getCurrentDateInCorrectFormat()
+        val endDate = Worker.getDateAfterDays(currentDate, 7)
+        return tasks.filter { isDateInRange(it.task_deadline, currentDate, endDate) }
+    }
+
+    private fun filterTasksForThisMonth(tasks: List<Task>): List<Task> {
+        val currentCalendar = Calendar.getInstance()
+        val currentYear = currentCalendar.get(Calendar.YEAR)
+        val currentMonth = currentCalendar.get(Calendar.MONTH) + 1
+        return tasks.filter { task ->
+            val deadlineDate = task.task_deadline.split("-")
+            val taskYear = deadlineDate[2].toInt()
+            val taskMonth = deadlineDate[1].toInt()
+            taskYear == currentYear && taskMonth == currentMonth
+        }
+    }
+
+
+
+
+    private fun isDateInRange(dateToCheck: String, startDate: String, endDate: String): Boolean {
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+        try {
+            val date = sdf.parse(dateToCheck)
+            val start = sdf.parse(startDate)
+            val end = sdf.parse(endDate)
+            return date in start..end
+        } catch (e: ParseException) {
+            e.printStackTrace()
+        }
+        return false
+    }
+
+
+
 
     private fun fetchAllTasks() {
         FirebaseHelper.getTasks { tasks ->
