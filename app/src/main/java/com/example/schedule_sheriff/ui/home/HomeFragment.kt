@@ -30,8 +30,9 @@ import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
-import com.google.firebase.database.core.Context
+import com.example.schedule_sheriff.ui.Report.ReportFragment
 import java.text.ParseException
+import com.google.firebase.database.core.Context
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -77,6 +78,23 @@ class HomeFragment : Fragment() {
                 .addToBackStack(null)
                 .commit()
         }
+
+        //--------- For the Stats Report ------------------------------------
+        // Find the "View Report" button
+        val viewReportButton: Button = root.findViewById(R.id.btnViewReport)
+
+        // Set an OnClickListener on the "View Report" button
+        viewReportButton.setOnClickListener {
+            // Create an instance of ReportFragment
+            val fragment = ReportFragment()
+
+            // Replace the current fragment with ReportFragment
+            requireActivity().supportFragmentManager.beginTransaction()
+                .replace(R.id.container, fragment)
+                .addToBackStack(null)
+                .commit()
+        }
+        //-
 
         helloText = root.findViewById(R.id.textView2)
         dateText = root.findViewById(R.id.textView3)
@@ -211,7 +229,6 @@ class HomeFragment : Fragment() {
         fetchAllTasks()
 
 
-
         // Fetch min_goal and max_goal values
         profileName?.let { name ->
             FirebaseHelper.getProfileData(name) { minGoal, maxGoal ->
@@ -225,6 +242,7 @@ class HomeFragment : Fragment() {
                 }
             }
         }
+
 
         return root
     }
@@ -463,7 +481,4 @@ class HomeFragment : Fragment() {
         super.onDestroyView()
         _binding = null
     }
-
-
-
 }
