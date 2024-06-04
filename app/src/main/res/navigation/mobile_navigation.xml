@@ -10,6 +10,11 @@
         android:name="com.example.schedule_sheriff.ui.home.HomeFragment"
         android:label="@string/title_home"
         tools:layout="@layout/fragment_home" />
+    <fragment
+        android:id="@+id/navigation_TropyPath"
+        android:name="com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment"
+        android:label="Trophy Path"
+        tools:layout="@layout/fragment_trophy_path"/>
 
     <fragment
         android:id="@+id/navigation_calendar"
@@ -26,11 +31,13 @@
         android:name="com.example.schedule_sheriff.ui.Settings.SettingsFragment"
         android:label="Settings"
         tools:layout="@layout/fragment_settings" />
-    <fragment
-        android:id="@+id/navigation_TrophyPath"
-        android:name="com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment"
-        android:label="Trophy Path"
-        tools:layout="@layout/fragment_trophy_path" />
+
+    <activity
+        android:id="@+id/navigation_ProfileOverview"
+        android:name="com.example.schedule_sheriff.ProfileOverviewActivity"
+        android:label="Profile Overview"
+        tools:layout="@layout/activity_profile_overview" />
+
     <fragment
         android:id="@+id/fragment_notifications"
         android:name="com.example.schedule_sheriff.ui.Notifications.NotificationsActivity"
