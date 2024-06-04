@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.DatePicker
+import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
@@ -21,7 +22,10 @@ import co.yml.charts.axis.AxisData
 import co.yml.charts.common.model.Point
 import co.yml.charts.ui.linechart.LineChart
 import co.yml.charts.ui.linechart.model.*
+import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
+import com.google.firebase.database.FirebaseDatabase
+import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -45,6 +49,54 @@ class ReportFragment : Fragment() {
         startDateButton = view.findViewById(R.id.startDateButton)
         endDateButton = view.findViewById(R.id.endDateButton)
         val composeView = view.findViewById<ComposeView>(R.id.compose_view)
+
+
+
+
+
+        // Accessing exportBtn
+        val exportButton = view.findViewById<Button>(R.id.exportBtn)
+        exportButton.setOnClickListener {
+            val userId = FirebaseHelper.getCurrentUser()
+
+            // Check if user is logged in
+            if (userId != null) {
+                // Query user data from Firebase
+                FirebaseHelper.getCategoriesWithData { categoryDataList ->
+                    // Prepare CSV data
+                    val csvContent = StringBuilder()
+                    csvContent.append("Category,Task Name,Task Description,Task Priority\n") // CSV header
+
+                    //This is for testing purposes
+                    categoryDataList.forEach { categoryData ->
+                        val categoryName = categoryData.categoryName
+                        categoryData.tasks.forEach { task ->
+                            val taskName = task.task_name
+                            val taskDescription = task.task_description
+                            //val taskPriority = task.task_priority
+                            csvContent.append("$categoryName,$taskName,$taskDescription\n")
+                        }
+                    }
+
+                    // Write CSV data to a file
+                    val file = context?.getExternalFilesDir(null)?.let { externalFilesDir ->
+                        File(externalFilesDir, "user_data.csv")
+                    }
+                    file?.writeText(csvContent.toString())
+
+                    // Notify the user that export is completed
+                    Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                // Handle case where no user is signed in
+                // You might want to show an error message or take appropriate action
+            }
+        }
+
+
+
+
+
 
         startDateButton.setOnClickListener {
             showDatePickerDialog(true)
