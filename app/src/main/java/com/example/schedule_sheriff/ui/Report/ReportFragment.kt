@@ -1,6 +1,7 @@
 package com.example.schedule_sheriff.ui.Report
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -17,6 +18,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import co.yml.charts.axis.AxisData
 import co.yml.charts.common.model.Point
@@ -86,6 +88,17 @@ class ReportFragment : Fragment() {
 
                     // Notify the user that export is completed
                     Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
+
+                    // Launch an intent to open the exported CSV file
+                    file?.let { safeFile ->
+                        context?.let { safeContext ->
+                            val uri = FileProvider.getUriForFile(safeContext, "com.example.schedule_sheriff.fileprovider", safeFile)
+                            val intent = Intent(Intent.ACTION_VIEW)
+                            intent.setDataAndType(uri, "text/csv")
+                            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            safeContext.startActivity(intent)
+                        }
+                    }
                 }
             } else {
                 // Handle case where no user is signed in
