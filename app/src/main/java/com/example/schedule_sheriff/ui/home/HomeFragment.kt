@@ -291,7 +291,7 @@ class HomeFragment : Fragment() {
                 // Update the TextView with the time left for min hours
                 TxtMinTimer.text = timeLeftString
 
-                updateProgressBar(minHours, maxHours, millisUntilFinished)
+
             }
 
             override fun onFinish() {
@@ -300,7 +300,7 @@ class HomeFragment : Fragment() {
 
                 // Show a toast message to indicate minimum time reached
                 Toast.makeText(requireContext(), "Minimum time reached!", Toast.LENGTH_SHORT).show()
-                updateProgressBar(minHours, maxHours, 0)
+
             }
         }
         minCountDownTimer.start() // Start the countdown timer
@@ -322,7 +322,7 @@ class HomeFragment : Fragment() {
                 // Update the TextView with the time left for max hours
                 TxtMaxTimer.text = timeLeftString
 
-                updateProgressBar(minHours, maxHours, millisUntilFinished)
+
             }
 
             override fun onFinish() {
@@ -331,7 +331,7 @@ class HomeFragment : Fragment() {
 
                 // Show a toast message to indicate maximum time reached
                 Toast.makeText(requireContext(), "Maximum time reached!", Toast.LENGTH_SHORT).show()
-                updateProgressBar(minHours, maxHours, 0)
+
             }
         }
         maxCountDownTimer.start() // Start the countdown timer
