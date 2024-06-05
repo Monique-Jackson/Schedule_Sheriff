@@ -5,6 +5,7 @@ import android.content.res.ColorStateList
 import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.util.Log
 import android.util.TypedValue
 import android.view.LayoutInflater
@@ -54,7 +55,9 @@ class HomeFragment : Fragment() {
     private lateinit var spinner: Spinner
 
     //POE Variables
-    private var profileName: String? = null // Define profileName variable
+    //private var profileName: String? = null // Define profileName variable
+    private lateinit var minCountDownTimer: CountDownTimer
+    private lateinit var maxCountDownTimer: CountDownTimer
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -228,24 +231,53 @@ class HomeFragment : Fragment() {
         // Fetch all tasks by default
         fetchAllTasks()
 
-
-        // Fetch min_goal and max_goal values
-        profileName?.let { name ->
-            FirebaseHelper.getProfileData(name) { minGoal, maxGoal ->
-                if (minGoal != null && maxGoal != null) {
-                    // Use minGoal and maxGoal here
-                    // For example:
-                    Log.d("TAG", "minGoal: $minGoal, maxGoal: $maxGoal")
-                } else {
-                    // Handle error or data not found
-                    Log.e("TAG", "Error fetching min_goal and max_goal")
-                }
-            }
-        }
-
+        // Start fetching min and max hours and setting up countdown timers
+        setupCountDownTimers()
 
         return root
     }
+
+    private fun setupCountDownTimers() {
+        FirebaseHelper.getMinHours { minHours ->
+            minHours?.let {
+                startMinCountDownTimer(minHours)
+            }
+        }
+
+        FirebaseHelper.getMaxHours { maxHours ->
+            maxHours?.let {
+                startMaxCountDownTimer(maxHours)
+            }
+        }
+    }
+
+    private fun startMinCountDownTimer(minHours: Double) {
+        minCountDownTimer = object : CountDownTimer((minHours * 60 * 60 * 1000).toLong(), 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                // Update UI with time left for min hours
+            }
+
+            override fun onFinish() {
+                // Notify user when min countdown finishes
+            }
+        }
+        minCountDownTimer.start()
+    }
+
+    private fun startMaxCountDownTimer(maxHours: Double) {
+        maxCountDownTimer = object : CountDownTimer((maxHours * 60 * 60 * 1000).toLong(), 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                // Update UI with time left for max hours
+            }
+
+            override fun onFinish() {
+                // Notify user when max countdown finishes
+            }
+        }
+        maxCountDownTimer.start()
+    }
+
+    // Your existing methods...
 
 
     private fun filterTasksForToday(tasks: List<Task>): List<Task> {
@@ -477,8 +509,12 @@ class HomeFragment : Fragment() {
         ).toInt()
     }
 
+
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null
+        // Stop countdown timers to avoid memory leaks
+        minCountDownTimer.cancel()
+        maxCountDownTimer.cancel()
     }
+
 }
