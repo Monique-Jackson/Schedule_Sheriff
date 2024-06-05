@@ -16,12 +16,10 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Spinner
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
@@ -62,11 +60,6 @@ class HomeFragment : Fragment() {
     private lateinit var maxCountDownTimer: CountDownTimer
     // Declare TxtMinTimer as a member variable
     private lateinit var TxtMinTimer: TextView
-    // Declare TxtMaxTimer as a member variable
-    private lateinit var TxtMaxTimer: TextView
-
-    //REMOVE??
-    //private lateinit var goalProgressBar: ProgressBar  // Declare goalProgressBar here
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -235,112 +228,60 @@ class HomeFragment : Fragment() {
 
             }
         }
+
+
         // Fetch all tasks by default
         fetchAllTasks()
 
-    //----------------------------- Daily Goal Timer ----------------------------------------//
         // Initialize TxtMinTimer
         TxtMinTimer = root.findViewById(R.id.TxtMinTimer)
-        // Initialize TxtMaxTimer
-        TxtMaxTimer = root.findViewById(R.id.TxtMaxTimer)
         // Start fetching min and max hours and setting up countdown timers
         setupCountDownTimers()
-    //---------------------------------------------------------------------------------------//
 
         return root
     }
 
-    // Function to set up countdown timers for minimum and maximum hours
     private fun setupCountDownTimers() {
-        var minHours: Double? = null
-        var maxHours: Double? = null
+        FirebaseHelper.getMinHours { minHours ->
+            minHours?.let {
+                startMinCountDownTimer(minHours)
+            }
+        }
 
-        // Fetch minimum hours from Firebase
-        FirebaseHelper.getMinHours { min ->
-            min?.let {
-                minHours = it
-
-                // Once minimum hours are fetched, fetch maximum hours
-                FirebaseHelper.getMaxHours { max ->
-                    max?.let {
-                        maxHours = it
-
-                        // Start countdown timer after fetching both minimum and maximum hours
-                        minHours?.let { startMinCountDownTimer(it, maxHours!!) }
-                        maxHours?.let { startMaxCountDownTimer(it, minHours!!) }
-                    }
-                }
+        FirebaseHelper.getMaxHours { maxHours ->
+            maxHours?.let {
+                startMaxCountDownTimer(maxHours)
             }
         }
     }
 
-    // Function to start the countdown timer for minimum hours
-    private fun startMinCountDownTimer(minHours: Double, maxHours: Double) {
-        // Create a countdown timer with the specified duration
+    private fun startMinCountDownTimer(minHours: Double) {
         minCountDownTimer = object : CountDownTimer((minHours * 60 * 60 * 1000).toLong(), 1000) {
             override fun onTick(millisUntilFinished: Long) {
-                // Calculate hours, minutes, and seconds from milliseconds
-                val hours = millisUntilFinished / (1000 * 60 * 60)
-                val minutes = (millisUntilFinished % (1000 * 60 * 60)) / (1000 * 60)
-                val seconds = (millisUntilFinished % (1000 * 60)) / 1000
-
-                // Format the time into a string (e.g., "02:30:15")
-                val timeLeftString = String.format("%02d:%02d:%02d", hours, minutes, seconds)
-
-                // Update the TextView with the time left for min hours
-                TxtMinTimer.text = timeLeftString
-
 
             }
 
             override fun onFinish() {
-                // Notify the user when min countdown finishes
-                TxtMinTimer.text = "Time's up!"
-
-                // Show a toast message to indicate minimum time reached
-                Toast.makeText(requireContext(), "Minimum time reached!", Toast.LENGTH_SHORT).show()
 
             }
         }
-        minCountDownTimer.start() // Start the countdown timer
+        minCountDownTimer.start()
     }
 
-    // Function to start the countdown timer for maximum hours
-    private fun startMaxCountDownTimer(minHours: Double, maxHours: Double) {
-        // Create a countdown timer with the specified duration
+    private fun startMaxCountDownTimer(maxHours: Double) {
         maxCountDownTimer = object : CountDownTimer((maxHours * 60 * 60 * 1000).toLong(), 1000) {
             override fun onTick(millisUntilFinished: Long) {
-                // Calculate hours, minutes, and seconds from milliseconds
-                val hours = millisUntilFinished / (1000 * 60 * 60)
-                val minutes = (millisUntilFinished % (1000 * 60 * 60)) / (1000 * 60)
-                val seconds = (millisUntilFinished % (1000 * 60)) / 1000
-
-                // Format the time into a string (e.g., "02:30:15")
-                val timeLeftString = String.format("%02d:%02d:%02d", hours, minutes, seconds)
-
-                // Update the TextView with the time left for max hours
-                TxtMaxTimer.text = timeLeftString
-
-
+                // Update UI with time left for max hours
             }
 
             override fun onFinish() {
-                // Notify the user when max countdown finishes
-                TxtMinTimer.text = "Time's up!"
-
-                // Show a toast message to indicate maximum time reached
-                Toast.makeText(requireContext(), "Maximum time reached!", Toast.LENGTH_SHORT).show()
-
+                // Notify user when max countdown finishes
             }
         }
-        maxCountDownTimer.start() // Start the countdown timer
+        maxCountDownTimer.start()
     }
 
-    private fun updateProgressBar(minHours: Double, maxHours: Double, millisUntilFinished: Long) {
-        val totalMillis = (maxHours - minHours) * 60 * 60 * 1000
-        val progress = ((totalMillis - millisUntilFinished) / totalMillis * 100).toInt()
-
-    }
+    // Your existing methods...
 
 
     private fun filterTasksForToday(tasks: List<Task>): List<Task> {
