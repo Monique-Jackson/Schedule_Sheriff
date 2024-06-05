@@ -6,21 +6,16 @@ import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment
 
 
 class ProfileOverviewActivity : AppCompatActivity() {
 
-    //private lateinit var numTrophiesTextView: TextView
-    //private lateinit var usernameTextView: TextView
-    private lateinit var profileNameEditText: EditText
     private lateinit var profileAvatarSpinner: Spinner
     private lateinit var availableThemesSpinner: Spinner
     private lateinit var profileAvatarImageView: ImageView
@@ -43,7 +38,6 @@ class ProfileOverviewActivity : AppCompatActivity() {
         // Initialize views
         val minGoalEditText = findViewById<EditText>(R.id.minGoalEditTextNumber)
         val maxGoalEditText = findViewById<EditText>(R.id.maxGoalEditTextNumber)
-        profileNameEditText = findViewById(R.id.profileNameEditText)
         profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
         availableThemesSpinner = findViewById(R.id.availableThemesSpinner)
         profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
@@ -97,50 +91,63 @@ class ProfileOverviewActivity : AppCompatActivity() {
         }
 
 
-
-
-
         // Check if fields are not empty when save button is clicked or when required
         saveButton.setOnClickListener {
             val minGoal = minGoalEditText.text.toString()
             val maxGoal = maxGoalEditText.text.toString()
-            val profileName = profileNameEditText.text.toString()
             val selectedAvatar = profileAvatarSpinner.selectedItem.toString()
-            val selectedTheme = availableThemesSpinner.selectedItem.toString()
 
-            if (minGoal.isNotEmpty() && maxGoal.isNotEmpty() && profileName.isNotEmpty()) {
+            if (minGoal.isNotEmpty() && maxGoal.isNotEmpty() ) {
                 // Insert data into Firebase database
                 val userId = FirebaseHelper.getCurrentUser()
 
                 if (userId != null) {
-                    val userRef =
-                        FirebaseHelper.databaseReference.child(userId).child("profileData")
-                            .child(profileName)
-                    val profileData = HashMap<String, Any>()
-                    profileData["min_goal"] = minGoal
-                    profileData["max_goal"] = maxGoal
-                    profileData["profile_name"] = profileName
-                    profileData["selected_Avatar"] = selectedAvatar
-                    profileData["selected_Theme"] = selectedTheme
-                    userRef.setValue(profileData)
+                    // Save profile data
+                    val profileDataRef = FirebaseHelper.databaseReference.child(userId).child("profileData")
+                    val profileData = mapOf(
+                        "min_goal" to minGoal.toInt(),
+                        "max_goal" to maxGoal.toInt(),
+                        "selected_Avatar" to selectedAvatar
+                    )
+                    profileDataRef.setValue(profileData)
                         .addOnSuccessListener {
+                            // Save minimum and maximum hours
+                            FirebaseHelper.saveHourData(0.0, minGoal.toDouble(), maxGoal.toDouble()) { success ->
+                                if (success) {
+                                    Toast.makeText(
+                                        this@ProfileOverviewActivity,
+                                        "Profile data added successfully",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                } else {
+                                    Toast.makeText(
+                                        this@ProfileOverviewActivity,
+                                        "Failed to save minimum and maximum hours.",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                        }
+                        .addOnFailureListener {
+                            // Handle failure to save profile data
                             Toast.makeText(
                                 this@ProfileOverviewActivity,
-                                "Profile data added successfully",
+                                "Failed to save profile data.",
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
+
                 }
-                else {
-                    // Display error message if any field is empty
-                    Toast.makeText(
-                        this@ProfileOverviewActivity,
-                        "Please fill in all fields.",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
+            } else {
+                // Display error message if any field is empty
+                Toast.makeText(
+                    this@ProfileOverviewActivity,
+                    "Please fill in all fields.",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
+
     }
     private fun updateProfileAvatar(selectedAvatarName: String) {
         // Assuming you have a method to get the avatar resource ID

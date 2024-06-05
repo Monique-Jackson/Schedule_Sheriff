@@ -7,14 +7,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.DatePicker
 import android.widget.Toast
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
@@ -23,13 +21,19 @@ import androidx.fragment.app.Fragment
 import co.yml.charts.axis.AxisData
 import co.yml.charts.common.model.Point
 import co.yml.charts.ui.linechart.LineChart
-import co.yml.charts.ui.linechart.model.*
+import co.yml.charts.ui.linechart.model.GridLines
+import co.yml.charts.ui.linechart.model.Line
+import co.yml.charts.ui.linechart.model.LineChartData
+import co.yml.charts.ui.linechart.model.LinePlotData
+import co.yml.charts.ui.linechart.model.LineStyle
+import co.yml.charts.ui.linechart.model.LineType
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
-import com.google.firebase.database.FirebaseDatabase
 import java.io.File
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 
 class ReportFragment : Fragment() {
 
@@ -52,44 +56,48 @@ class ReportFragment : Fragment() {
         endDateButton = view.findViewById(R.id.endDateButton)
         val composeView = view.findViewById<ComposeView>(R.id.compose_view)
 
+        startDateButton.setOnClickListener {
+            showDatePickerDialog(true)
+        }
+        endDateButton.setOnClickListener {
+            showDatePickerDialog(false)
+        }
 
-
-
-
-        // Accessing exportBtn
         val exportButton = view.findViewById<Button>(R.id.exportBtn)
         exportButton.setOnClickListener {
             val userId = FirebaseHelper.getCurrentUser()
-
-            // Check if user is logged in
             if (userId != null) {
-                // Query user data from Firebase
-                FirebaseHelper.getCategoriesWithData { categoryDataList ->
-                    // Prepare CSV data
-                    val csvContent = StringBuilder()
-                    csvContent.append("Category,Task Name,Task Description,Task Priority\n") // CSV header
+                FirebaseHelper.getTotalHours { totalHours ->
+                    if (totalHours != null) {
+                        FirebaseHelper.getMinHours { minHours ->
+                            FirebaseHelper.getMaxHours { maxHours ->
+                                composeView.setContent {
+                                    LineChartScreen(startDate, endDate, totalHours, minHours, maxHours)
+                                }
+                            }
+                        }
+                    }
+                }
 
-                    //This is for testing purposes
+                FirebaseHelper.getCategoriesWithData { categoryDataList ->
+                    val csvContent = StringBuilder()
+                    csvContent.append("Category,Task Name,Task Description\n")
                     categoryDataList.forEach { categoryData ->
                         val categoryName = categoryData.categoryName
                         categoryData.tasks.forEach { task ->
                             val taskName = task.task_name
                             val taskDescription = task.task_description
-                            //val taskPriority = task.task_priority
                             csvContent.append("$categoryName,$taskName,$taskDescription\n")
                         }
                     }
 
-                    // Write CSV data to a file
                     val file = context?.getExternalFilesDir(null)?.let { externalFilesDir ->
                         File(externalFilesDir, "user_data.csv")
                     }
                     file?.writeText(csvContent.toString())
 
-                    // Notify the user that export is completed
                     Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
 
-                    // Launch an intent to open the exported CSV file
                     file?.let { safeFile ->
                         context?.let { safeContext ->
                             val uri = FileProvider.getUriForFile(safeContext, "com.example.schedule_sheriff.fileprovider", safeFile)
@@ -104,18 +112,6 @@ class ReportFragment : Fragment() {
                 // Handle case where no user is signed in
                 // You might want to show an error message or take appropriate action
             }
-        }
-
-
-
-
-
-
-        startDateButton.setOnClickListener {
-            showDatePickerDialog(true)
-        }
-        endDateButton.setOnClickListener {
-            showDatePickerDialog(false)
         }
 
         composeView.setContent {
@@ -141,7 +137,6 @@ class ReportFragment : Fragment() {
                 endDateButton.text = endDate
             }
 
-            // Redraw the Compose view with the new dates
             view?.findViewById<ComposeView>(R.id.compose_view)?.setContent {
                 LineChartScreen(startDate, endDate)
             }
@@ -150,69 +145,62 @@ class ReportFragment : Fragment() {
         DatePickerDialog(requireContext(), listener, year, month, day).show()
     }
 
-        @Composable
-        fun LineChartScreen(startDate: String, endDate: String) {
-            val dataPoints = fetchData(startDate, endDate)
+    @Composable
+    fun LineChartScreen(startDate: String, endDate: String, totalHours: Double? = 0.0, minHours: Double? = 0.0, maxHours: Double? = 0.0) {
+        // Fetch data points based on the selected date range
+        val dataPoints = fetchData(startDate, endDate, totalHours, minHours, maxHours)
 
-            val xAxisData = AxisData.Builder()
-                .axisStepSize(1.dp)
-                .backgroundColor(Color.Transparent)
-                .labelData { i -> i.toString() }
-                .labelAndAxisLinePadding(15.dp)
-                .axisLineColor(MaterialTheme.colorScheme.tertiary)
-                .axisLabelColor(MaterialTheme.colorScheme.tertiary)
-                .axisLabelDescription { "Selected Period" }
-                .build()
+        // Construct x-axis data
+        val xAxisData = AxisData.Builder()
+            .axisStepSize(1.dp)
+            .backgroundColor(Color.Transparent)
+            .labelData { i -> i.toString() }
+            .labelAndAxisLinePadding(15.dp)
+            .axisLineColor(MaterialTheme.colorScheme.tertiary)
+            .axisLabelColor(MaterialTheme.colorScheme.tertiary)
+            .axisLabelDescription { "Selected Period" }
+            .build()
 
-            val yAxisData = AxisData.Builder()
-                .steps(10)
-                .backgroundColor(Color.Transparent)
-                .labelAndAxisLinePadding(20.dp)
-                .labelData { i -> (i * 10).toString() }
-                .axisLineColor(MaterialTheme.colorScheme.tertiary)
-                .axisLabelColor(MaterialTheme.colorScheme.tertiary)
-                .axisLabelDescription {"Total Hours Worked"  }
-                .build()
+        // Construct y-axis data
+        val yAxisData = AxisData.Builder()
+            .steps(10)
+            .backgroundColor(Color.Transparent)
+            .labelAndAxisLinePadding(20.dp)
+            .labelData { i -> (i * 10).toString() }
+            .axisLineColor(MaterialTheme.colorScheme.tertiary)
+            .axisLabelColor(MaterialTheme.colorScheme.tertiary)
+            .axisLabelDescription { "Total Hours Worked" }
+            .build()
 
-            val linePlotData = LinePlotData(
-                lines = listOf(
-                    Line(
-                        dataPoints = dataPoints,
-                        lineStyle = LineStyle(color = Color.Blue, lineType = LineType.SmoothCurve()),
-                        intersectionPoint = IntersectionPoint(color = Color.Blue),
-                        selectionHighlightPoint = SelectionHighlightPoint(color = Color.Blue),
-                        shadowUnderLine = ShadowUnderLine(
-                            alpha = 0.5f,
-                            brush = Brush.verticalGradient(
-                                colors = listOf(
-                                    MaterialTheme.colorScheme.inversePrimary,
-                                    MaterialTheme.colorScheme.secondary,
-                                    Color.Transparent
-                                )
-                            )
-                        ),
-                        selectionHighlightPopUp = SelectionHighlightPopUp()
-                    )
+        // Construct line plot data
+        val linePlotData = LinePlotData(
+            lines = listOf(
+                Line(
+                    dataPoints = dataPoints,
+                    lineStyle = LineStyle(color = Color.Blue, lineType = LineType.SmoothCurve())
                 )
             )
+        )
 
-            val lineChartData = LineChartData(
-                linePlotData = linePlotData,
-                backgroundColor = MaterialTheme.colorScheme.surface,
-                xAxisData = xAxisData,
-                yAxisData = yAxisData,
-                gridLines = GridLines(color = MaterialTheme.colorScheme.outline)
-            )
+        // Construct line chart data
+        val lineChartData = LineChartData(
+            linePlotData = linePlotData,
+            backgroundColor = MaterialTheme.colorScheme.surface,
+            xAxisData = xAxisData,
+            yAxisData = yAxisData,
+            gridLines = GridLines(color = MaterialTheme.colorScheme.outline)
+        )
 
-            LineChart(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(300.dp),
-                lineChartData = lineChartData
-            )
-        }
+        // Display the line chart
+        LineChart(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(300.dp),
+            lineChartData = lineChartData
+        )
+    }
 
-    private fun fetchData(startDate: String, endDate: String): List<Point> {
+    private fun fetchData(startDate: String, endDate: String, totalHours: Double?, minHours: Double?, maxHours: Double?): List<Point> {
         val dataPoints = mutableListOf<Point>()
         val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         val calendar = Calendar.getInstance()
@@ -227,4 +215,3 @@ class ReportFragment : Fragment() {
         return dataPoints
     }
 }
-

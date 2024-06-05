@@ -320,6 +320,77 @@ object FirebaseHelper {
         }
     }
 
+
+    // Function to save total, minimum, and maximum hours to Firebase
+    fun saveHourData(totalHours: Double, minHours: Double, maxHours: Double, callback: (Boolean) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            val hourDataMap = mapOf(
+                "totalHours" to totalHours,
+                "minHours" to minHours,
+                "maxHours" to maxHours
+            )
+            userRef.updateChildren(hourDataMap)
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        callback(true)
+                    } else {
+                        // Handle failure to save hour data
+                        callback(false)
+                    }
+                }
+        } else {
+            // Handle case where user is not logged in
+            callback(false)
+        }
+    }
+
+    // Function to get minimum hours from Firebase
+    fun getMinHours(callback: (Double?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("minHours").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    val minHours = snapshot.getValue(Double::class.java)
+                    callback(minHours)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(null)
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(null)
+        }
+    }
+
+    // Function to get maximum hours from Firebase
+    fun getMaxHours(callback: (Double?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("maxHours").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    val maxHours = snapshot.getValue(Double::class.java)
+                    callback(maxHours)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(null)
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(null)
+        }
+    }
+
+
 }
 
 
