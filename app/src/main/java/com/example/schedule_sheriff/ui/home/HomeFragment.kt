@@ -64,7 +64,9 @@ class HomeFragment : Fragment() {
     private lateinit var TxtMinTimer: TextView
     // Declare TxtMaxTimer as a member variable
     private lateinit var TxtMaxTimer: TextView
-    private lateinit var goalProgressBar: ProgressBar  // Declare goalProgressBar here
+
+    //REMOVE??
+    //private lateinit var goalProgressBar: ProgressBar  // Declare goalProgressBar here
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -288,7 +290,7 @@ class HomeFragment : Fragment() {
                 // Update the TextView with the time left for min hours
                 TxtMinTimer.text = timeLeftString
 
-                updateProgressBar(minHours, maxHours, millisUntilFinished)
+
             }
 
             override fun onFinish() {
@@ -297,7 +299,7 @@ class HomeFragment : Fragment() {
 
                 // Show a toast message to indicate minimum time reached
                 Toast.makeText(requireContext(), "Minimum time reached!", Toast.LENGTH_SHORT).show()
-                updateProgressBar(minHours, maxHours, 0)
+
             }
         }
         minCountDownTimer.start() // Start the countdown timer
@@ -319,7 +321,7 @@ class HomeFragment : Fragment() {
                 // Update the TextView with the time left for max hours
                 TxtMaxTimer.text = timeLeftString
 
-                updateProgressBar(minHours, maxHours, millisUntilFinished)
+
             }
 
             override fun onFinish() {
@@ -328,7 +330,7 @@ class HomeFragment : Fragment() {
 
                 // Show a toast message to indicate maximum time reached
                 Toast.makeText(requireContext(), "Maximum time reached!", Toast.LENGTH_SHORT).show()
-                updateProgressBar(minHours, maxHours, 0)
+
             }
         }
         maxCountDownTimer.start() // Start the countdown timer
@@ -337,7 +339,7 @@ class HomeFragment : Fragment() {
     private fun updateProgressBar(minHours: Double, maxHours: Double, millisUntilFinished: Long) {
         val totalMillis = (maxHours - minHours) * 60 * 60 * 1000
         val progress = ((totalMillis - millisUntilFinished) / totalMillis * 100).toInt()
-        goalProgressBar.progress = progress
+
     }
 
 

@@ -7,11 +7,18 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.example.schedule_sheriff.FirebaseHelper.databaseReference
+import com.example.schedule_sheriff.FirebaseHelper.getCurrentUser
 import com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.ValueEventListener
+import java.util.Calendar
 
 
 class ProfileOverviewActivity : AppCompatActivity() {
@@ -22,6 +29,13 @@ class ProfileOverviewActivity : AppCompatActivity() {
     private lateinit var saveButton: Button
     private lateinit var usernameTextView : TextView
     private  lateinit var BtnTrophyPath : Button
+
+    //POE Variables
+    private lateinit var goalProgressBar: ProgressBar
+    // Timer variables
+    private var minHours: Double = 0.0
+    private var maxHours: Double = 0.0
+    private var elapsedTime: Double = 0.0
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -35,15 +49,21 @@ class ProfileOverviewActivity : AppCompatActivity() {
 
         actionBar?.setTitle("Profile Overview")
 
-        // Initialize views
-        val minGoalEditText = findViewById<EditText>(R.id.minGoalEditTextNumber)
-        val maxGoalEditText = findViewById<EditText>(R.id.maxGoalEditTextNumber)
+
         profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
         availableThemesSpinner = findViewById(R.id.availableThemesSpinner)
         profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
         profileAvatarImageView = findViewById(R.id.profileAvatarImageView)
         saveButton = findViewById(R.id.saveButton)
         BtnTrophyPath = findViewById(R.id.BtnTrophyPath)
+        // Initialize views
+        val minGoalEditText = findViewById<EditText>(R.id.minGoalEditTextNumber)
+        val maxGoalEditText = findViewById<EditText>(R.id.maxGoalEditTextNumber)
+        // Initialize views
+        goalProgressBar = findViewById(R.id.goalProgressBar)
+
+        // Start fetching min and max hours and setting up progress bar
+        setupProgressBar()
 
 
         usernameTextView = findViewById(R.id.usernameTextView)
@@ -147,8 +167,53 @@ class ProfileOverviewActivity : AppCompatActivity() {
                 ).show()
             }
         }
-
     }
+
+
+    private fun setupProgressBar() {
+        // Fetch min and max hours from Firebase
+        FirebaseHelper.getMinHours { min ->
+            min?.let {
+                minHours = it
+
+                FirebaseHelper.getMaxHours { max ->
+                    max?.let {
+                        maxHours = it
+
+                        // Calculate elapsed time
+                        elapsedTime = calculateElapsedTime()
+
+                        // Update progress bar
+                        updateProgressBar()
+                    }
+                }
+            }
+        }
+    }
+    private fun calculateElapsedTime(): Double {
+        // Calculate elapsed time within the range
+        // For simplicity, assume the current time is between min and max hours
+        // You may need to adjust this based on your actual requirements
+        val currentTime = Calendar.getInstance().timeInMillis
+        val startTime = minHours // Use minHours as the start time
+
+        // Calculate the difference between current time and start time
+        val elapsedTimeMillis = currentTime - startTime
+
+        // Convert milliseconds to hours
+        return (elapsedTimeMillis / (60 * 60 * 1000)).toDouble()
+    }
+
+    private fun updateProgressBar() {
+        // Calculate progress percentage
+        val progress = ((elapsedTime - minHours) / (maxHours - minHours) * 100).toInt()
+
+        // Update progress bar
+        goalProgressBar.progress = progress
+    }
+
+
+
     private fun updateProfileAvatar(selectedAvatarName: String) {
         // Assuming you have a method to get the avatar resource ID
         val avatarResourceId = getAvatarResourceId(selectedAvatarName)
