@@ -9,10 +9,7 @@
             <gradient
                 android:startColor="@color/TxtPrimaryDark" android:centerColor="@color/pomodoro_green"
                 android:endColor="@color/PrimaryGreen"
-
                 />
-
-
 
         </shape>
     </item>

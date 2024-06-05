@@ -17,7 +17,7 @@
         android:fontFamily="@font/poppins_bold"
         android:text="Website Revamp"
         android:textAlignment="center"
-        android:textColor="@color/dark_blue"
+        android:textColor="@color/TxtPrimaryDark"
         android:textSize="25sp" />
 
 
@@ -31,7 +31,7 @@
         android:fontFamily="@font/poppins_semibold"
         android:text="Homepage Redesign"
         android:textAlignment="center"
-        android:textColor="@color/dark_blue"
+        android:textColor="@color/TxtPrimaryDark"
         android:textSize="18sp" />
 
 
@@ -65,22 +65,39 @@
                 android:paddingTop="5dp"
                 android:paddingBottom="5dp">
 
-                <RadioButton
-                    android:id="@+id/radioButton2"
-                    android:layout_width="wrap_content"
+                <RadioGroup
+                    android:id="@+id/TimersRadioGroup"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="30dp"
-                    android:layout_marginRight="20dp"
-                    android:checked="true"
-                    android:text="Regular Timer"
-                    android:textColorLink="@color/black" />
+                    android:orientation="horizontal">
 
-                <RadioButton
-                    android:id="@+id/radioButton3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Pomodoro" />
+                    <RadioButton
+                        android:id="@+id/radioButton2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:layout_weight="1"
+                        android:text="Regular"
+                        android:checked="true"
+                        android:textColor="@color/white"
+                        android:textAlignment="center"
+                        android:button="@null"
+                        android:background="@drawable/bg_radio_button"
+                        />
 
+                    <RadioButton
+                        android:id="@+id/radioButton3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_radio_button"
+                        android:button="@null"
+                        android:text="Pomodoro"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:layout_marginRight="10dp"
+                        />
+                </RadioGroup>
             </LinearLayout>
 
             <LinearLayout
@@ -102,7 +119,7 @@
                     android:text="Description:" />
 
                 <TextView
-                    android:id="@+id/textView35"
+                    android:id="@+id/TxtDescription"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
@@ -124,12 +141,12 @@
                     android:id="@+id/TxtTimer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="35dp"
+                    android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
                     android:layout_marginBottom="30dp"
                     android:fontFamily="@font/rubik_bold"
                     android:text="@string/activity_timer"
-                    android:textColor="#070417"
+                    android:textColor="@color/TxtPrimaryDark"
                     android:textSize="60sp" />
 
                 <LinearLayout
@@ -217,22 +234,16 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="You have :"
+                        android:text="You have until :"
                         android:textSize="20sp"
                         android:layout_marginStart="15dp"
                         android:textColor="@color/white"/>
                     <TextView
-                        android:id="@+id/TxtHrsLeft"
+                        android:id="@+id/TxtDeadline"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textStyle="bold"
-                        android:text="8hrs"
-                        android:textSize="20sp"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text=" left."
+                        android:text= "8hrs"
                         android:textSize="20sp"
                         android:textColor="@color/white"/>
                 </LinearLayout>
@@ -255,7 +266,14 @@
                 android:layout_marginEnd="20dp"
                 android:scaleType="fitXY"
             />
-
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text=""
+                style="@style/TxtCategory"
+                android:layout_marginTop="20dp"
+                android:layout_marginStart="15dp"
+                android:textColor="@color/TxtPrimaryDark"/>
 
         </LinearLayout>
     </ScrollView>

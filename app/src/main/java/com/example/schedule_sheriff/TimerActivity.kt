@@ -1,8 +1,11 @@
 package com.example.schedule_sheriff
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ImageView
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
@@ -31,7 +34,7 @@ class TimerActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTimerBinding.inflate(layoutInflater)
-        setContentView(R.layout.activity_timer)
+        setContentView(binding.root)
         timerHelper = TimerHelper(applicationContext)
 
         // calling the action bar
@@ -61,6 +64,42 @@ class TimerActivity : AppCompatActivity() {
         TxtDescription = findViewById(R.id.TxtDescription)
         TxtDeadline = findViewById(R.id.TxtDeadline)
 
+/*        val regularTimerRadioButton = findViewById<RadioButton>(R.id.radioButton2)
+        val pomodoroRadioButton = findViewById<RadioButton>(R.id.radioButton3)
+
+        regularTimerRadioButton.isChecked = true
+
+        regularTimerRadioButton.setOnClickListener {
+            if (!regularTimerRadioButton.isChecked) {
+                regularTimerRadioButton.isChecked = true
+                pomodoroRadioButton.isChecked = false
+            }
+        }
+
+        pomodoroRadioButton.setOnClickListener {
+            if (!pomodoroRadioButton.isChecked) {
+                pomodoroRadioButton.isChecked = true
+                regularTimerRadioButton.isChecked = false
+            }
+        }*/
+
+        //--------------Radio Buttons------------------------------------------
+        val radioGroup = findViewById<RadioGroup>(R.id.TimersRadioGroup)
+
+        radioGroup.setOnCheckedChangeListener { group, checkedId ->
+            when (checkedId) {
+                R.id.radioButton2 -> {
+                    // Already in the Regular Timer Activity, nothing to do here.
+                }
+                R.id.radioButton3 -> {
+                    // Launch the PomodoroTimerActivity
+                val intent = Intent(this, PomodoroTimerActivity::class.java)
+                                   startActivity(intent)
+                }
+            }
+        //--------------Radio Buttons------------------------------------------
+        }
+
 
         //--------------------------------------------------------------------
         // Ensuring the data is accurate on timer and setting the description , task name and category
@@ -70,7 +109,7 @@ class TimerActivity : AppCompatActivity() {
                 FirebaseHelper.getTaskByName(it) { task ->
                     task?.let {
                         currentTask = task
-                        TxtCategoryTitle.text = task.task_Category.toString()
+                        TxtCategoryTitle.text = task.task_category
                         TxtTaskTitle.text = task.task_name
                         TxtDescription.text = task.task_description
                         TxtDeadline.text = task.task_deadline
@@ -122,16 +161,16 @@ class TimerActivity : AppCompatActivity() {
         }
 
     }
-//Saves new total hours
-fun saveTotalHours(totalHours: Double) {
-    FirebaseHelper.saveTotalHours(totalHours) { success ->
-        if (success) {
-            // Total hours saved successfully
-        } else {
-            // Failed to save total hours
+    //Saves new total hours
+    fun saveTotalHours(totalHours: Double) {
+        FirebaseHelper.saveTotalHours(totalHours) { success ->
+            if (success) {
+                // Total hours saved successfully
+            } else {
+                // Failed to save total hours
+            }
         }
     }
-}
 
 
     private fun loadImage(imageUri: String?) {
@@ -139,10 +178,10 @@ fun saveTotalHours(totalHours: Double) {
         if (!imageUri.isNullOrEmpty()) {
 
             val imageView: ImageView = findViewById(R.id.ImgTaskPic)
-
             Glide.with(this@TimerActivity)
                 .load(imageUri)
                 .into(imageView)
+
         }
 
     }
