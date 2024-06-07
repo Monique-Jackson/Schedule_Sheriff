@@ -9,6 +9,7 @@ import android.view.MenuItem
 import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
 import java.io.Console
@@ -108,9 +109,18 @@ class TrophyPathFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         val view = inflater.inflate(R.layout.fragment_trophy_path, container, false)
-        TrophyBar = view.findViewById(R.id.TrophyBar) // Initialize TrophyBar
+        TrophyBar = view.findViewById(R.id.TrophyBar)
         CalculateTrophyPath()
+        setupBackButton(view)
         return view
+    }
+
+    private fun setupBackButton(view: View) {
+        val backButton = view.findViewById<ImageView>(R.id.backButton)
+        backButton.setOnClickListener {
+            // Navigate to the ProfileOverview fragment
+            findNavController().navigate(R.id.navigation_ProfileOverview)
+        }
     }
 
     companion object {
