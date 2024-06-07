@@ -1,6 +1,7 @@
 package com.example.schedule_sheriff.ui.ProfileOverview
 
 import android.os.Bundle
+import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,7 +14,6 @@ import android.widget.ProgressBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
-import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment
@@ -57,7 +57,7 @@ class ProfileOverviewFragment : Fragment() {
         goalProgressBar = rootView.findViewById(R.id.goalProgressBar)
 
         // Start fetching min and max hours and setting up progress bar
-        setupProgressBar()
+        //setupProgressBar()
 
         usernameTextView = rootView.findViewById(R.id.usernameTextView)
         usernameTextView.text = FirebaseHelper.getCurrentUser()
@@ -161,15 +161,15 @@ class ProfileOverviewFragment : Fragment() {
         return rootView
     }
 
-    private fun setupProgressBar() {
+    /*private fun setupProgressBar() {
         // Fetch min and max hours from Firebase
         FirebaseHelper.getMinHours { min ->
             min?.let {
-                minHours = it.toDouble()
+                minHours = it
 
                 FirebaseHelper.getMaxHours { max ->
                     max?.let {
-                        maxHours = it.toDouble()
+                        maxHours = it
 
                         // Calculate elapsed time
                         elapsedTime = calculateElapsedTime()
@@ -180,7 +180,7 @@ class ProfileOverviewFragment : Fragment() {
                 }
             }
         }
-    }
+    }*/
     private fun calculateElapsedTime(): Double {
         // Calculate elapsed time within the range
         // For simplicity, assume the current time is between min and max hours

@@ -6,6 +6,7 @@ import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.util.Log
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -34,6 +35,7 @@ import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import com.example.schedule_sheriff.ui.Report.ReportFragment
 import java.text.ParseException
+import com.google.firebase.database.core.Context
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -234,14 +236,14 @@ class HomeFragment : Fragment() {
         // Fetch all tasks by default
         fetchAllTasks()
 
-    //----------------------------- Daily Goal Timer ----------------------------------------//
+        //----------------------------- Daily Goal Timer ----------------------------------------//
         // Initialize TxtMinTimer
         TxtMinTimer = root.findViewById(R.id.TxtMinTimer)
         // Initialize TxtMaxTimer
         TxtMaxTimer = root.findViewById(R.id.TxtMaxTimer)
         // Start fetching min and max hours and setting up countdown timers
         setupCountDownTimers()
-    //---------------------------------------------------------------------------------------//
+        //---------------------------------------------------------------------------------------//
 
         return root
     }
@@ -254,12 +256,12 @@ class HomeFragment : Fragment() {
         // Fetch minimum hours from Firebase
         FirebaseHelper.getMinHours { min ->
             min?.let {
-                minHours = it.toDouble()
+                minHours = it
 
                 // Once minimum hours are fetched, fetch maximum hours
                 FirebaseHelper.getMaxHours { max ->
                     max?.let {
-                        maxHours = it.toDouble()
+                        maxHours = it
 
                         // Start countdown timer after fetching both minimum and maximum hours
                         minHours?.let { startMinCountDownTimer(it, maxHours!!) }
