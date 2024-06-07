@@ -53,7 +53,11 @@ class LoginActivity : AppCompatActivity() {
                                     "Login successful",
                                     Toast.LENGTH_SHORT
                                 ).show()
+                                FirebaseHelper.saveTotalHours { success ->
+                                    if (success) {
 
+                                    } else { }
+                                }
                                 navigateToMainActivity()// Redirect to Dashboard
                                 finish() // Close registration activity
                             } else {
