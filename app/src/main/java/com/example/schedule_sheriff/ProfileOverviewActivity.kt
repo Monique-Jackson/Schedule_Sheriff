@@ -59,11 +59,9 @@ class ProfileOverviewActivity : AppCompatActivity() {
         // Initialize views
         val minGoalEditText = findViewById<EditText>(R.id.minGoalEditTextNumber)
         val maxGoalEditText = findViewById<EditText>(R.id.maxGoalEditTextNumber)
-        // Initialize views
-        goalProgressBar = findViewById(R.id.goalProgressBar)
 
         // Start fetching min and max hours and setting up progress bar
-        setupProgressBar()
+        //setupProgressBar()
 
 
         usernameTextView = findViewById(R.id.usernameTextView)
@@ -125,8 +123,8 @@ class ProfileOverviewActivity : AppCompatActivity() {
                     // Save profile data
                     val profileDataRef = FirebaseHelper.databaseReference.child(userId).child("profileData")
                     val profileData = mapOf(
-                        "min_goal" to minGoal.toInt(),
-                        "max_goal" to maxGoal.toInt(),
+                        "min_goal" to minGoal.toDouble(), // Store minGoal as a double
+                        "max_goal" to maxGoal.toDouble(), // Store maxGoal as a double
                         "selected_Avatar" to selectedAvatar
                     )
                     profileDataRef.setValue(profileData)

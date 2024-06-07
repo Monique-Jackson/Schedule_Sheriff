@@ -213,8 +213,7 @@
                             android:background="@drawable/textbox"
                             android:ems="10"
                             android:hint="@string/minimum_hours"
-                            android:inputType="number"
-                            android:paddingStart="10dp"
+                            android:inputType="numberDecimal"  android:paddingStart="10dp"
                             android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
                     </LinearLayout>
@@ -246,21 +245,12 @@
                             android:background="@drawable/textbox"
                             android:ems="10"
                             android:hint="@string/maximum_hours"
-                            android:inputType="number"
                             android:paddingStart="10dp"
+                            android:inputType="numberDecimal"
                             android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
                     </LinearLayout>
 
-                    <ProgressBar
-                        android:id="@+id/goalProgressBar"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="45dp"
-                        android:layout_marginTop="8dp"
-                        android:layout_marginBottom="8dp"
-                        android:max="100"
-                        android:progress="0" />
                 </LinearLayout>
 
 

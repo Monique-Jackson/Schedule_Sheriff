@@ -1,15 +1,20 @@
 package com.example.schedule_sheriff
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.view.MenuItem
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.RadioGroup
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.bumptech.glide.Glide
 
-class PomodoroTimerActivity: Activity() {
+class PomodoroTimerActivity: AppCompatActivity() {
 
     //----------Variables-----------------------
     // Reference to the countdown timer object
@@ -24,32 +29,69 @@ class PomodoroTimerActivity: Activity() {
     // Total number of pomodoro sessions
     private val totalSessions = 4
 
+    private lateinit var skipButton: Button
+
+    // Number of complete sessions
+    private var completedPomodoroSessions = 0
+
+    private var completedSession = false
+
     // Duration of a pomodoro session in milliseconds
-    private val pomodoroDuration: Long = 25 * 60 * 1000 // in milliseconds
+    private val pomodoroDuration: Long = 25 * 60 * 1000
 
     // Duration of a short break in milliseconds
-    private val shortBreakDuration: Long = 5 * 60 * 1000 // in milliseconds
+    private val shortBreakDuration: Long = 5 * 60 * 1000
+
+    // Duration of a long break in milliseconds
+    private val longBreakDuration: Long = 15 * 60 * 1000
+
 
     // References to UI elements
     private lateinit var progressBar: ProgressBar
     private lateinit var pomodoroTxtTimer: TextView
     private lateinit var sessionCountTextView: TextView
+    private lateinit var smallSessionCountTxtView: TextView
+
+    private var currentTask: Task? = null
+    private lateinit var TxtCategoryTitle: TextView
+    private lateinit var TxtTaskTitle: TextView
+    private lateinit var TxtDescription: TextView
+    private lateinit var TxtDeadline: TextView
+
+    private val btnPomodoroTimer: Button by lazy { findViewById(R.id.PomodoroTimerBtn) }
+    private val btnShortBreak: Button by lazy { findViewById(R.id.ShortBreakBtn) }
+    private val btnLongBreak: Button by lazy { findViewById(R.id.LongBreakBtn) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pomodoro_timer)
 
+        // calling the action bar
+        var actionBar = getSupportActionBar()
+
+        // showing the back button in action bar
+        actionBar?.setDisplayHomeAsUpEnabled(true)
+
         // Initialize UI element references
         progressBar = findViewById(R.id.progressBar)
         pomodoroTxtTimer = findViewById(R.id.pomodoroTxtTimer)
         sessionCountTextView = findViewById(R.id.sessionCountTextView)
+        smallSessionCountTxtView = findViewById (R.id.smallSessionCountTxtView)
+        skipButton = findViewById(R.id.skipBtn)
 
         // Update the timer display to show the initial pomodoro duration
         updateTimerDisplay(pomodoroDuration)
 
+        // Attach click listeners to timer buttons
+        btnPomodoroTimer.setOnClickListener { startPomodoroTimer() }
+        btnShortBreak.setOnClickListener { startShortBreakTimer () }
+        btnLongBreak.setOnClickListener { startLongBreakTimer() }
+
+
         // Update the text view showing the current session and total sessions
         updateSessionCount()
 
+        //--------------------------------------------------------------------
         // Attach click listener to the start button
         val startBtn = findViewById<Button>(R.id.startBtn)
         startBtn.setOnClickListener {
@@ -61,6 +103,7 @@ class PomodoroTimerActivity: Activity() {
             }
         }
 
+        //--------------------------------------------------------------------
         // Attach click listener to the pause button
         val pauseBtn = findViewById<Button>(R.id.pauseBtn)
         pauseBtn.setOnClickListener {
@@ -72,6 +115,7 @@ class PomodoroTimerActivity: Activity() {
             }
         }
 
+        //--------------------------------------------------------------------
         //Attach click listener to the timers radio group
         val radioGroup = findViewById<RadioGroup>(R.id.TimersRadioGroup)
 
@@ -82,6 +126,7 @@ class PomodoroTimerActivity: Activity() {
                     val intent = Intent(this, TimerActivity::class.java)
                     startActivity(intent)
                 }
+
                 R.id.PomodoroRadioBtn -> {
                     // You're already in the PomodoroTimerActivity, nothing to do here.
                 }
@@ -89,12 +134,17 @@ class PomodoroTimerActivity: Activity() {
         }
 
         //--------------------------------------------------------------------
+        TxtCategoryTitle = findViewById(R.id.TxtCategoryTitle)
+        TxtTaskTitle = findViewById(R.id.TxtTaskTitle)
+        TxtDescription = findViewById(R.id.TxtDescription)
+        TxtDeadline = findViewById(R.id.TxtDeadline)
+
         // Ensuring the data is accurate on timer and setting the description , task name and category
-   /*     val taskName: String? = intent.getStringExtra("title")
+        val taskName: String? = intent.getStringExtra("title")
         if (!taskName.isNullOrEmpty()) {
             taskName?.let {
                 FirebaseHelper.getTaskByName(it) { task ->
-                    task?.let {
+                    task?.let  {
                         currentTask = task
                         TxtCategoryTitle.text = task.task_category
                         TxtTaskTitle.text = task.task_name
@@ -105,11 +155,67 @@ class PomodoroTimerActivity: Activity() {
                         // Handle task not found or failed to fetch details
                     }
                 }
-            }*/
+            }
+        }
+
+        skipButton.setOnClickListener {
+            skipTimer()
+        }
+
+    }
+    /**----------------------------------------------------------------------------------------------
+     *
+     *
+     */
+    private fun setButtonColors(pomodoroColor: Int, shortBreakColor: Int, longBreakColor: Int)
+    {
+        btnPomodoroTimer.setBackgroundColor(ContextCompat.getColor(this, pomodoroColor))
+        btnShortBreak.setBackgroundColor(ContextCompat.getColor(this, shortBreakColor))
+        btnLongBreak.setBackgroundColor(ContextCompat.getColor(this, longBreakColor))
     }
 
-    /**
-     * Updates the text view displaying the remaining time in MM:SS format.
+    /**----------------------------------------------------------------------------------------------
+     * Starts pomodoro timer from Pomo btn
+     * Changes btn to darker color to show it's selected
+     */
+    private fun startPomodoroTimer() {
+        resetTimer()
+        currentSession = 1
+        updateSessionCount()
+        startTimer(pomodoroDuration) // Pass the pomodoro duration
+        setButtonColors(R.color.TxtPrimaryDark, R.color.pomodoro_green, R.color.pomodoro_green)
+    }
+
+    private fun continuePomodoroTimer() {
+        resetTimer()
+        updateSessionCount()
+        startTimer(pomodoroDuration) // Pass the pomodoro duration
+        setButtonColors(R.color.TxtPrimaryDark, R.color.pomodoro_green, R.color.pomodoro_green)
+    }
+
+    /**----------------------------------------------------------------------------------------------
+     * Starts short break timer from short break btn
+     * Changes btn to darker color to show it's selected
+     */
+    private fun startShortBreakTimer() {
+        resetTimer()
+        startTimer(shortBreakDuration)
+        setButtonColors(R.color.pomodoro_green, R.color.TxtPrimaryDark, R.color.pomodoro_green)
+
+    }
+
+    /**----------------------------------------------------------------------------------------------
+     * Starts long break timer from long break btn
+     * Changes btn to darker color to show it's selected
+     */
+    private fun startLongBreakTimer() {
+        resetTimer()
+        startTimer(longBreakDuration)
+        setButtonColors(R.color.pomodoro_green, R.color.pomodoro_green, R.color.TxtPrimaryDark)
+    }
+
+    /**----------------------------------------------------------------------------------------------
+     * Updates the text view displaying the timer
      *
      * @param millisUntilFinished: Time remaining in milliseconds.
      */
@@ -120,69 +226,273 @@ class PomodoroTimerActivity: Activity() {
         pomodoroTxtTimer.text = String.format("%02d:%02d", minutes, seconds)
     }
 
-    /**
+    /**----------------------------------------------------------------------------------------------
      * Updates the text view displaying the current session and total sessions.
      */
     private fun updateSessionCount() {
-        sessionCountTextView.text = "$currentSession out of $totalSessions sessions"
+        if (completedSession) {
+            sessionCountTextView.text = "$currentSession out of $totalSessions sessions"
+            smallSessionCountTxtView.text="$currentSession/$totalSessions"
+            completedSession = false; // Reset flag after updating
+        }
+    }
+    /**----------------------------------------------------------------------------------------------
+     * Updates the progress bar
+     */
+    private fun updateProgressBar(millisUntilFinished: Long, totalDuration: Long) {
+        val progress = (totalDuration - millisUntilFinished).toFloat() / totalDuration.toFloat() * 100
+        progressBar.progress = progress.toInt()
     }
 
-    /**
+    /**----------------------------------------------------------------------------------------------
      * Starts a countdown timer with the specified duration.
      *
      * @param millisInFuture: Duration of the timer in milliseconds.
      */
-    private fun startTimer(millisInFuture: Long) {
-        pomodoroTimer = object : CountDownTimer(millisInFuture, 1000) {
+    private fun startTimer(duration: Long) {
+        pomodoroTimer = object : CountDownTimer(duration, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 updateTimerDisplay(millisUntilFinished)
-                val progress = (millisInFuture - millisUntilFinished) / pomodoroDuration.toFloat() * 100
-                progressBar.progress = progress.toInt()
+                updateProgressBar(millisUntilFinished, duration)
             }
 
             override fun onFinish() {
-                if (currentSession == totalSessions) {
-                    // All sessions completed
-                    // Show notification or congratulations message
-                    resetTimer()
-                } else {
+                timerRunning = false
+                if (currentSession < totalSessions) {
                     currentSession++
                     updateSessionCount()
-                    if (currentSession % 2 == 0) {
-                        startTimer(shortBreakDuration)
+                    completedPomodoroSessions++ // Track completed Pomodoros
+                    startShortBreakTimer() // Start short break after Pomodoro session
+                } else {
+                    if (completedPomodoroSessions == 4) {
+                        startLongBreakTimer()
                     } else {
-                        startTimer(pomodoroDuration)
+                        // All sessions finished, display toast and potentially reset
+                        showToast("Times Up!")
+                        completedPomodoroSessions = 0
+                        // Reset or handle completion here
                     }
                 }
             }
-        }.start()
+        }
+        pomodoroTimer.start()
+        timerRunning = true
     }
 
-    /**
+    /**----------------------------------------------------------------------------------------------
      * Resets the timer to its initial state.
      */
     private fun resetTimer() {
         pomodoroTimer.cancel()
         timerRunning = false
-        currentSession = 1
+
         updateTimerDisplay(pomodoroDuration)
         updateSessionCount()
         updateButtons()
     }
-
-    /**
-     *
+    /**----------------------------------------------------------------------------------------------
+     * Disables/enables buttons
      */
     private fun updateButtons() {
         val startBtn = findViewById<Button>(R.id.startBtn)
         val pauseBtn = findViewById<Button>(R.id.pauseBtn)
         if (timerRunning) {
-            startBtn.text = "Resume"
+            startBtn.text = "Start"
             pauseBtn.isEnabled = true
         } else {
-            startBtn.text = "Start"
+            startBtn.text = "Resume"
             pauseBtn.isEnabled = false
         }
     }
 
+    /**----------------------------------------------------------------------------------------------
+     * !!!!!!!!! Doesn't work!!!!!!!!!!!!
+     * loads img from
+     */
+    private fun loadImage(imageUri: String?) {
+
+        if (!imageUri.isNullOrEmpty()) {
+
+            val imageView: ImageView = findViewById(R.id.ImgTaskPic)
+            Glide.with(this@PomodoroTimerActivity)
+                .load(imageUri)
+                .into(imageView)
+
+        }
+    }
+    /**----------------------------------------------------------------------------------------------
+     * For the back button
+     */
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            android.R.id.home -> {
+                finish()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+    /**----------------------------------------------------------------------------------------------
+     * For the back button
+     */
+    private fun showToast(message: String) {
+        val toast = Toast.makeText(this, message, Toast.LENGTH_SHORT)
+        toast.show()
+    }
+
+    /**----------------------------------------------------------------------------------------------
+     *
+     */
+    private fun skipTimer() {
+
+        when {
+            // If currently on a Pomodoro session and not the last session
+            currentSession < totalSessions -> {
+                if (currentSession % 3 != 0) {
+                    // Skip to the next break
+                    startShortBreakTimer()
+                } else {
+                    // Skip to the next Pomodoro
+                    if (completedPomodoroSessions < totalSessions - 1) {
+                        // Move to the next Pomodoro
+                        completedPomodoroSessions++
+                        continuePomodoroTimer()
+                    } else {
+                        // Move to the last Pomodoro and long break
+                        completedPomodoroSessions++
+                        startLongBreakTimer()
+                    }
+                }
+                currentSession++ // Update the session count
+            }
+            // If completed all Pomodoro sessions
+            completedPomodoroSessions == totalSessions -> {
+                // Reset the timer and start a new cycle
+                completedPomodoroSessions = 0
+                startPomodoroTimer() // Start a new Pomodoro cycle
+                currentSession = 1 // Reset the session count
+            }
+            // If completed a long break or no Pomodoro sessions completed
+            else -> {
+                // Start a new Pomodoro cycle
+                startPomodoroTimer()
+                currentSession = 1 // Reset the session count
+            }
+        }
+        // Call function to update the session count TextViews
+        updateSessionCount()
+
+        /*
+        *
+        *
+        *
+        *
+        * */
+
+
+
+    /*    when {
+            currentSession < totalSessions -> {
+                if (currentSession % 2 != 0) {
+                    startShortBreakTimer(onFinish = onFinish) // Update after break finishes
+                } else {
+                    completedPomodoroSessions++
+                    startShortBreakTimer(onFinish = onFinish) // Update after break finishes
+                    if (completedPomodoroSessions < totalSessions - 1) {
+                        continuePomodoroTimer()
+                    } else {
+                        completedPomodoroSessions++
+                        startLongBreakTimer()
+                    }
+                }
+                currentSession++
+            }
+            completedPomodoroSessions == totalSessions -> {
+                completedPomodoroSessions = 0
+                startPomodoroTimer()
+                onFinish() // Update here since all sessions are completed
+            }
+            else -> {
+                startPomodoroTimer()
+            }
+        }*/
+           /* when {
+                // If currently on a Pomodoro session and not the last session
+                currentSession < totalSessions -> {
+                    if (currentSession % 2 != 0) {
+                        // Skip to the next break
+                        startShortBreakTimer()
+                    } else {
+                        // Skip to the next Pomodoro
+                        if (completedPomodoroSessions < totalSessions - 1) {
+                            // Move to the next Pomodoro
+                            completedPomodoroSessions++
+                            startPomodoroTimer()
+                        } else {
+                            // Move to the last Pomodoro and long break
+                            completedPomodoroSessions++
+                            startLongBreakTimer()
+                        }
+                    }
+                    currentSession++
+                }
+                // If completed all Pomodoro sessions
+                completedPomodoroSessions == totalSessions -> {
+                    // Reset the timer and start a new cycle
+                   currentSession = 1
+                    completedPomodoroSessions = 0
+                    startPomodoroTimer() // Start a new Pomodoro cycle
+                }
+                // If completed a long break or no Pomodoro sessions completed
+                else -> {
+                    // Start a new Pomodoro cycle
+                    startPomodoroTimer()
+                    currentSession = 1
+                }
+            }*/
+
+     /*   when {
+            // If currently on a Pomodoro session and not the last session
+            currentSession < totalSessions -> {
+                if (currentSession % 3 != 0) {
+                    // Skip to the next break
+                    startShortBreakTimer()
+                } else {
+                    // Skip to the next Pomodoro
+                    if (completedPomodoroSessions < totalSessions - 1) {
+                        // Move to the next Pomodoro
+                        completedPomodoroSessions++
+                        continuePomodoroTimer()
+                    } else {
+                        // Move to the last Pomodoro and long break
+                        completedPomodoroSessions++
+                        startLongBreakTimer()
+                    }
+                }
+                currentSession++
+            }
+            // If completed all Pomodoro sessions
+            completedPomodoroSessions == totalSessions -> {
+                // Reset the timer and start a new cycle
+                //currentSession = 1
+                completedPomodoroSessions = 0
+                startPomodoroTimer() // Start a new Pomodoro cycle
+            }
+            // If completed a long break or no Pomodoro sessions completed
+            else -> {
+                // Start a new Pomodoro cycle
+                startPomodoroTimer()
+               // currentSession = 1
+            }
+        }*/
+
+
+    }
+
+
+
+
 }
+
+
+/**-----------------------------------------------------------------------------------------------------------------------------**/

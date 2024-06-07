@@ -38,7 +38,7 @@ import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import com.example.schedule_sheriff.ui.Report.ReportFragment
 import com.google.firebase.database.FirebaseDatabase
 import java.text.ParseException
-
+//import com.google.firebase.database.core.Context
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -254,7 +254,7 @@ class HomeFragment : Fragment() {
         // Fetch all tasks by default
         fetchAllTasks()
 
-        //----------------------------- Daily Goal Timer ----------------------------------------//
+    //----------------------------- Daily Goal Timer ----------------------------------------//
         // Initialize TxtMinTimer
         TxtMinTimer = root.findViewById(R.id.TxtMinTimer)
         // Initialize TxtMaxTimer
@@ -267,7 +267,7 @@ class HomeFragment : Fragment() {
         // Initialize sharedPreferences
         sharedPreferences = requireActivity().getSharedPreferences("TimerPrefs", Context.MODE_PRIVATE)
         setupCountDownTimers()
-        //---------------------------------------------------------------------------------------//
+    //---------------------------------------------------------------------------------------//
 
         return root
     }
@@ -370,7 +370,7 @@ class HomeFragment : Fragment() {
 
             override fun onFinish() {
                 // Notify the user when max countdown finishes
-                TxtMinTimer.text = "Time's up!"
+                TxtMaxTimer.text = "Time's up!"
 
                 // Show a toast message to indicate maximum time reached
                 Toast.makeText(requireContext(), "Maximum time reached!", Toast.LENGTH_SHORT).show()
@@ -387,6 +387,7 @@ class HomeFragment : Fragment() {
         val progress = ((totalMillis - millisUntilFinished) / totalMillis * 100).toInt()
         goalProgressBar.progress = progress
     }
+
 
 
     private fun filterTasksForToday(tasks: List<Task>): List<Task> {
@@ -619,15 +620,8 @@ class HomeFragment : Fragment() {
     }
 
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        // Stop countdown timers to avoid memory leaks
-        if (::minCountDownTimer.isInitialized) {
-            minCountDownTimer.cancel()
-        }
-        if (::maxCountDownTimer.isInitialized) {
-            maxCountDownTimer.cancel()
-        }
-    }
+
+
+
 
 }
