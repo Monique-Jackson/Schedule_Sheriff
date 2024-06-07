@@ -6,7 +6,6 @@ import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.util.Log
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -35,7 +34,6 @@ import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
 import com.example.schedule_sheriff.ui.Report.ReportFragment
 import java.text.ParseException
-import com.google.firebase.database.core.Context
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -256,12 +254,12 @@ class HomeFragment : Fragment() {
         // Fetch minimum hours from Firebase
         FirebaseHelper.getMinHours { min ->
             min?.let {
-                minHours = it
+                minHours = it.toDouble()
 
                 // Once minimum hours are fetched, fetch maximum hours
                 FirebaseHelper.getMaxHours { max ->
                     max?.let {
-                        maxHours = it
+                        maxHours = it.toDouble()
 
                         // Start countdown timer after fetching both minimum and maximum hours
                         minHours?.let { startMinCountDownTimer(it, maxHours!!) }

@@ -1,7 +1,6 @@
 package com.example.schedule_sheriff.ui.ProfileOverview
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +13,7 @@ import android.widget.ProgressBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment
@@ -165,11 +165,11 @@ class ProfileOverviewFragment : Fragment() {
         // Fetch min and max hours from Firebase
         FirebaseHelper.getMinHours { min ->
             min?.let {
-                minHours = it
+                minHours = it.toDouble()
 
                 FirebaseHelper.getMaxHours { max ->
                     max?.let {
-                        maxHours = it
+                        maxHours = it.toDouble()
 
                         // Calculate elapsed time
                         elapsedTime = calculateElapsedTime()
