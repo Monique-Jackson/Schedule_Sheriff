@@ -43,6 +43,7 @@ class SignUpActivity : AppCompatActivity() {
                 // User does not exist, write to database
                 FirebaseHelper.databaseReference.child(userId).child("username").setValue(username)
                 FirebaseHelper.databaseReference.child(userId).child("password").setValue(hashedPassword)
+                FirebaseHelper.saveTotalTrophies(1){}
 
                 Toast.makeText(
                     this, "Registration successful. Please login.",

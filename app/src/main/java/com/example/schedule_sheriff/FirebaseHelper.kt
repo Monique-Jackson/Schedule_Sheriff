@@ -389,6 +389,45 @@ object FirebaseHelper {
             callback(null)
         }
     }
+    //Gets the number of trophies:
+    fun getTotalTrophies(callback: (Int) -> Unit) {
+        val userId = FirebaseHelper.getCurrentUser()
+        if (userId != null) {
+            val totalTrophiesRef = FirebaseHelper.databaseReference.child(userId.toString()).child("Trophies")
+            totalTrophiesRef.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                    val totalTrophies = dataSnapshot.getValue(Int::class.java) ?: 0
+                    callback(totalTrophies)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(0)
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(0)
+        }
+    }
+    //function to save new number of trophies to the firebase
+    fun saveTotalTrophies(trophies: Int, callback: (Boolean) -> Unit) {
+        val userId = FirebaseHelper.getCurrentUser()
+        if (userId != null) {
+            val totalTrophiesRef = FirebaseHelper.databaseReference.child(userId.toString()).child("Trophies")
+            totalTrophiesRef.setValue(trophies)
+                .addOnSuccessListener {
+                    callback(true) // Callback indicating success
+                }
+                .addOnFailureListener { exception ->
+                    // Handle failure
+                    callback(false)
+                }
+        } else {
+            // Handle case where user is not logged in
+            callback(false)
+        }
+    }
 
 
 }
