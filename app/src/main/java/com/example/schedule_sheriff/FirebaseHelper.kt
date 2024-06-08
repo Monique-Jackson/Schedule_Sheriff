@@ -520,7 +520,42 @@ object FirebaseHelper {
         }
     }
 
+    fun getMaxHoursDouble(callback: (Double?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("maxHours").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    val maxHours = snapshot.getValue(Double::class.java)
+                    callback(maxHours)
+                }
 
+                override fun onCancelled(error: DatabaseError) {
+                    callback(null)
+                }
+            })
+        } else {
+            callback(null)
+        }
+    }
+    fun getMinHoursDouble(callback: (Double?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("minHours").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    val minHours = snapshot.getValue(Double::class.java)
+                    callback(minHours)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    callback(null)
+                }
+            })
+        } else {
+            callback(null)
+        }
+    }
 }
 
 

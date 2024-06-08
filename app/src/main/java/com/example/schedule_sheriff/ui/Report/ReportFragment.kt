@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -34,6 +35,8 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import com.google.firebase.database.FirebaseDatabase
+import java.io.File
 
 class ReportFragment : Fragment() {
 
@@ -65,6 +68,45 @@ class ReportFragment : Fragment() {
         endDate = currentDate
         startDateButton.text = startDate
         endDateButton.text = endDate
+
+        // Accessing exportBtn
+        val exportButton = view.findViewById<Button>(R.id.exportBtn)
+        exportButton.setOnClickListener {
+            val userId = FirebaseHelper.getCurrentUser()
+
+            // Check if user is logged in
+            if (userId != null) {
+                // Query user data from Firebase
+                FirebaseHelper.getCategoriesWithData { categoryDataList ->
+                    // Prepare CSV data
+                    val csvContent = StringBuilder()
+                    csvContent.append("Category,Task Name,Task Description\n") // CSV header
+
+                    //This is for testing purposes
+                    categoryDataList.forEach { categoryData ->
+                        val categoryName = categoryData.categoryName
+                        categoryData.tasks.forEach { task ->
+                            val taskName = task.task_name
+                            val taskDescription = task.task_description
+                            //val taskPriority = task.task_priority
+                            csvContent.append("$categoryName,$taskName,$taskDescription\n")
+                        }
+                    }
+
+                    // Write CSV data to a file
+                    val file = context?.getExternalFilesDir(null)?.let { externalFilesDir ->
+                        File(externalFilesDir, "user_data.csv")
+                    }
+                    file?.writeText(csvContent.toString())
+
+                    // Notify the user that export is completed
+                    Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                // Handle case where no user is signed in
+                // You might want to show an error message or take appropriate action
+            }
+        }
 
         startDateButton.setOnClickListener {
             showDatePickerDialog(true)

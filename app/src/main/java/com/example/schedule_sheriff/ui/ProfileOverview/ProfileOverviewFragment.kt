@@ -32,13 +32,6 @@ class ProfileOverviewFragment : Fragment() {
     private lateinit var usernameTextView : TextView
     private lateinit var BtnTrophyPath : Button
 
-    //POE Variables
-    private lateinit var goalProgressBar: ProgressBar
-    // Timer variables
-    private var minHours: Double = 0.0
-    private var maxHours: Double = 0.0
-    private var elapsedTime: Double = 0.0
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -53,11 +46,6 @@ class ProfileOverviewFragment : Fragment() {
         // Initialize views
         val minGoalEditText = rootView.findViewById<EditText>(R.id.minGoalEditTextNumber)
         val maxGoalEditText = rootView.findViewById<EditText>(R.id.maxGoalEditTextNumber)
-        // Initialize views
-        goalProgressBar = rootView.findViewById(R.id.goalProgressBar)
-
-        // Start fetching min and max hours and setting up progress bar
-        //setupProgressBar()
 
         usernameTextView = rootView.findViewById(R.id.usernameTextView)
         usernameTextView.text = FirebaseHelper.getCurrentUser()
@@ -160,49 +148,6 @@ class ProfileOverviewFragment : Fragment() {
 
         return rootView
     }
-
-    /*private fun setupProgressBar() {
-        // Fetch min and max hours from Firebase
-        FirebaseHelper.getMinHours { min ->
-            min?.let {
-                minHours = it
-
-                FirebaseHelper.getMaxHours { max ->
-                    max?.let {
-                        maxHours = it
-
-                        // Calculate elapsed time
-                        elapsedTime = calculateElapsedTime()
-
-                        // Update progress bar
-                        updateProgressBar()
-                    }
-                }
-            }
-        }
-    }*/
-    private fun calculateElapsedTime(): Double {
-        // Calculate elapsed time within the range
-        // For simplicity, assume the current time is between min and max hours
-        // You may need to adjust this based on your actual requirements
-        val currentTime = Calendar.getInstance().timeInMillis
-        val startTime = minHours // Use minHours as the start time
-
-        // Calculate the difference between current time and start time
-        val elapsedTimeMillis = currentTime - startTime
-
-        // Convert milliseconds to hours
-        return (elapsedTimeMillis / (60 * 60 * 1000)).toDouble()
-    }
-
-    private fun updateProgressBar() {
-        // Calculate progress percentage
-        val progress = ((elapsedTime - minHours) / (maxHours - minHours) * 100).toInt()
-
-        // Update progress bar
-        goalProgressBar.progress = progress
-    }
-
 
 
     private fun updateProfileAvatar(selectedAvatarName: String) {
