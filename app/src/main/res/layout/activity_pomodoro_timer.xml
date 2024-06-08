@@ -117,6 +117,7 @@
                     android:textColor="@color/white"
                     android:text="Pomodoro Timer"
                     android:textSize="12sp"
+                    android:enabled="false"
                     />
 
                 <Button
@@ -128,7 +129,9 @@
                     android:textColor="@color/white"
                     android:layout_weight="1"
                     android:text="Short Break"
-                    android:textSize="12sp"/>
+                    android:textSize="12sp"
+                    android:enabled="false"
+                    />
 
                 <Button
                     android:id="@+id/LongBreakBtn"
@@ -139,7 +142,9 @@
                     android:backgroundTint="@color/pomodoro_green"
                     android:textColor="@color/white"
                     android:text="Long Break"
-                    android:textSize="12sp" />
+                    android:textSize="12sp"
+                    android:enabled="false"
+                    />
             </LinearLayout>
 
 
@@ -260,7 +265,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:layout_marginEnd="10dp"
-                        android:backgroundTint="#FFFEF7"
+                        android:backgroundTint="@color/timer_buttons_tint"
                         android:text="Start"
                         android:layout_weight="1"
                         android:textColor="@color/TxtPrimaryDark" />
@@ -269,9 +274,8 @@
                         android:id="@+id/pauseBtn"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
                         android:layout_marginEnd="10dp"
-                        android:backgroundTint="#FFFEF7"
+                        android:backgroundTint="@color/timer_buttons_tint"
                         android:layout_weight="1"
                         android:text="Pause"
                         android:textColor="@color/TxtPrimaryDark" />
