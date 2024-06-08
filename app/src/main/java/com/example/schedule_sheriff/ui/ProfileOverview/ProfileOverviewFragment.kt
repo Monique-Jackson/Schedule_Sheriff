@@ -1,7 +1,6 @@
 package com.example.schedule_sheriff.ui.ProfileOverview
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,15 +9,14 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.ProgressBar
 import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
+import androidx.fragment.app.Fragment
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
 import com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment
-import java.util.Calendar
 
 /**
  * A simple [Fragment] subclass.
@@ -112,43 +110,14 @@ class ProfileOverviewFragment : Fragment() {
                     )
                     profileDataRef.updateChildren(profileData)
                         .addOnSuccessListener {
-
-                            // Fetch both minimum and maximum hours
-                            FirebaseHelper.getMinHoursDouble { minHours ->
-                                FirebaseHelper.getMaxHoursDouble { maxHours ->
-                                    // Check if both minHours and maxHours are null
-                                    if (minHours == null && maxHours == null) {
-                                        // If both are null, save new minimum and maximum hours
-                                        FirebaseHelper.saveHourData(0.0, minGoal.toDouble(), maxGoal.toDouble()) { success ->
-                                            if (success) {
-                                                // Handle success, e.g., show a toast message
-                                                Toast.makeText(
-                                                    requireContext(),
-                                                    "Hour data saved successfully",
-                                                    Toast.LENGTH_SHORT
-                                                ).show()
-                                            } else {
-                                                // Handle failure, e.g., show a toast message
-                                                Toast.makeText(
-                                                    requireContext(),
-                                                    "Failed to save hour data",
-                                                    Toast.LENGTH_SHORT
-                                                ).show()
-                                            }
-                                        }
-                                    } else {
-                                        FirebaseHelper.updateMinHours(minGoal.toDouble())
-                                        FirebaseHelper.updateMaxHours(maxGoal.toDouble())
-                                    }
-                                }
-                            }
-
-
                             Toast.makeText(
                                 requireContext(),
                                 "Profile data updated successfully",
                                 Toast.LENGTH_SHORT
                             ).show()
+                            // Clear current min and max values
+                            FirebaseHelper.saveCurrentMinHours(null) { }
+                            FirebaseHelper.saveCurrentMaxHours(null) { }
                         }
                         .addOnFailureListener {
                             // Handle failure to update profile data
@@ -158,17 +127,33 @@ class ProfileOverviewFragment : Fragment() {
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
+                        // If both are null, save new minimum and maximum hours
+                        FirebaseHelper.saveHourData(0.0, minGoal.toDouble(), maxGoal.toDouble()) { success ->
+                            if (success) {
+                                // Handle success, e.g., show a toast message
+                                Toast.makeText(
+                                    requireContext(),
+                                    "Profile data updated successfully",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            } else {
+                                // Handle failure, e.g., show a toast message
+                                Toast.makeText(
+                                    requireContext(),
+                                    "Failed to update profile data.",
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+
+                        FirebaseHelper.saveTotalHours {  }
+                    } else {
+                    }
+
                 }
-            } else {
-                // Display error message if any field is empty
-                Toast.makeText(
-                    requireContext(),
-                    "Please fill in all fields.",
-                    Toast.LENGTH_SHORT
-                ).show()
 
             }
-        }
+
 
         return rootView
     }

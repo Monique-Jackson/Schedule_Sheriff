@@ -1,7 +1,6 @@
 package com.example.schedule_sheriff.ui.home
 
 import android.content.Intent
-import android.content.SharedPreferences
 import android.content.res.ColorStateList
 import android.content.res.Resources
 import android.graphics.Color
@@ -25,6 +24,7 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.example.schedule_sheriff.AddTaskActivity
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
@@ -33,16 +33,11 @@ import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
-import com.example.schedule_sheriff.ui.Report.ReportFragment
+import com.google.firebase.database.DatabaseReference
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
-import android.content.Context
-import androidx.navigation.fragment.findNavController
-import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.ktx.database
-import com.google.firebase.ktx.Firebase
 
 
 class HomeFragment : Fragment() {
@@ -68,7 +63,6 @@ class HomeFragment : Fragment() {
     // Declare TxtMaxTimer as a member variable
     private lateinit var TxtMaxTimer: TextView
     private lateinit var goalProgressBar: ProgressBar  // Declare goalProgressBar here
-    private lateinit var sharedPreferences: SharedPreferences
     private lateinit var database: DatabaseReference
 
 
@@ -246,129 +240,120 @@ class HomeFragment : Fragment() {
         //database = Firebase.database.reference
 
         // Initialize sharedPreferences
-        sharedPreferences = requireActivity().getSharedPreferences("TimerPrefs", Context.MODE_PRIVATE)
         setupCountDownTimers()
         //---------------------------------------------------------------------------------------//
 
         return root
     }
-
-    // Function to set up countdown timers for minimum and maximum hours
     private fun setupCountDownTimers() {
-        var minHours: Double? = sharedPreferences.getFloat("minHours", 0f).toDouble()
-        var maxHours: Double? = sharedPreferences.getFloat("maxHours", 0f).toDouble()
+        FirebaseHelper.getCurrentMinHours { min ->
+            FirebaseHelper.getCurrentMaxHours { max ->
+                if (min == null && max == null) {
+                    FirebaseHelper.getMinHoursDouble { min ->
+                        min?.let {
+                            val minHours = it
+                            val totalSeconds = (minHours * 60 * 60).toInt()
 
-        // Fetch minimum hours from Firebase if not already retrieved from SharedPreferences
-        if (minHours == 0.0) {
-            FirebaseHelper.getMinHoursDouble { min ->
-                min?.let {
-                    minHours = it
+                            val hoursValue = totalSeconds / 3600
+                            val minutesValue = (totalSeconds % 3600) / 60
+                            val secondsValue = totalSeconds % 60
 
-                    // Once minimum hours are fetched, fetch maximum hours
-                    FirebaseHelper.getMaxHoursDouble { max ->
+                            val minMillis = hoursValue + (minutesValue.toDouble() / 60) + (secondsValue.toDouble() / 3600)
+                            FirebaseHelper.saveCurrentMinHours(minMillis) { success ->
+                                if (success) {
+                                    FirebaseHelper.getMaxHoursDouble { max ->
+                                        max?.let {
+                                            val maxHours = it
+                                            val totalSeconds = (maxHours * 60 * 60).toInt()
+
+                                            val hoursValue = totalSeconds / 3600
+                                            val minutesValue = (totalSeconds % 3600) / 60
+                                            val secondsValue = totalSeconds % 60
+
+                                            val maxMillis = hoursValue + (minutesValue.toDouble() / 60) + (secondsValue.toDouble() / 3600)
+                                            FirebaseHelper.saveCurrentMaxHours(maxMillis) { success ->
+                                                if (success) {
+                                                    // Start countdown timers with fetched values
+                                                    startMinCountDownTimer(minMillis, maxMillis)
+                                                    startMaxCountDownTimer(minMillis, maxMillis)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    min?.let {
+                        val minHours = it
                         max?.let {
-                            maxHours = it
-
-                            // Start countdown timers with fetched values
-                            startMinCountDownTimer(minHours!!, maxHours!!)
-                            startMaxCountDownTimer(minHours!!, maxHours!!)
+                            val maxHours = it
+                            startMinCountDownTimer(minHours, maxHours)
+                            startMaxCountDownTimer(minHours, maxHours)
                         }
                     }
                 }
             }
-        } else {
-            // Start countdown timers with previously fetched values
-            minHours?.let { startMinCountDownTimer(it, maxHours!!) }
-            maxHours?.let { startMaxCountDownTimer(minHours!!, it) }
         }
     }
 
-    // Function to start the countdown timer for minimum hours
     private fun startMinCountDownTimer(minHours: Double, maxHours: Double) {
-        // Retrieve remaining time from SharedPreferences if available
-        var remainingMillis = sharedPreferences.getLong("minMillis", (minHours * 60 * 60 * 1000).toLong())
+        val remainingMillis = (minHours * 60 * 60 * 1000).toLong()
 
-        // Create a countdown timer with the specified remaining duration
         minCountDownTimer = object : CountDownTimer(remainingMillis, 1000) {
             override fun onTick(millisUntilFinished: Long) {
-                // Calculate hours, minutes, and seconds from milliseconds
-                val hours = millisUntilFinished / (1000 * 60 * 60)
-                val minutes = (millisUntilFinished % (1000 * 60 * 60)) / (1000 * 60)
-                val seconds = (millisUntilFinished % (1000 * 60)) / 1000
-
-                // Format the time into a string (e.g., "02:30:15")
-                val timeLeftString = String.format("%02d:%02d:%02d", hours, minutes, seconds)
-
-                // Update the TextView with the time left for min hours
+                val timeLeftString = formatTime(millisUntilFinished)
                 TxtMinTimer.text = timeLeftString
+                val currentMinHours = millisUntilFinished.toDouble() / (1000 * 60 * 60)
+                FirebaseHelper.saveCurrentMinHours(currentMinHours) { }
 
-                // Update the progress bar
                 updateProgressBar(minHours, maxHours, millisUntilFinished)
-
-                // Save remaining time to SharedPreferences
-                sharedPreferences.edit().putLong("minMillis", millisUntilFinished).apply()
             }
 
             override fun onFinish() {
-                // Notify the user when min countdown finishes
                 TxtMinTimer.text = "Time's up!"
-
-                // Show a toast message to indicate minimum time reached
                 Toast.makeText(requireContext(), "Minimum time reached!", Toast.LENGTH_SHORT).show()
-
-                // Clear remaining time from SharedPreferences
-                sharedPreferences.edit().remove("minMillis").apply()
+                updateProgressBar(minHours, maxHours, 0L)
             }
         }
-        minCountDownTimer.start() // Start the countdown timer
+        minCountDownTimer.start()
     }
 
     // Function to start the countdown timer for maximum hours
     private fun startMaxCountDownTimer(minHours: Double, maxHours: Double) {
-        // Retrieve remaining time from SharedPreferences if available
-        var remainingMillis = sharedPreferences.getLong("maxMillis", (maxHours * 60 * 60 * 1000).toLong())
+        val remainingMillis = (maxHours * 60 * 60 * 1000).toLong()
 
-        // Create a countdown timer with the specified remaining duration
         maxCountDownTimer = object : CountDownTimer(remainingMillis, 1000) {
             override fun onTick(millisUntilFinished: Long) {
-                // Calculate hours, minutes, and seconds from milliseconds
-                val hours = millisUntilFinished / (1000 * 60 * 60)
-                val minutes = (millisUntilFinished % (1000 * 60 * 60)) / (1000 * 60)
-                val seconds = (millisUntilFinished % (1000 * 60)) / 1000
-
-                // Format the time into a string (e.g., "02:30:15")
-                val timeLeftString = String.format("%02d:%02d:%02d", hours, minutes, seconds)
-
-                // Update the TextView with the time left for max hours
+                val timeLeftString = formatTime(millisUntilFinished)
                 TxtMaxTimer.text = timeLeftString
-
-                // Update the progress bar
+                val currentMaxHours = millisUntilFinished.toDouble() / (1000 * 60 * 60)
+                FirebaseHelper.saveCurrentMaxHours(currentMaxHours) { }
                 updateProgressBar(minHours, maxHours, millisUntilFinished)
-
-                // Save remaining time to SharedPreferences
-                sharedPreferences.edit().putLong("maxMillis", millisUntilFinished).apply()
             }
 
             override fun onFinish() {
-                // Notify the user when max countdown finishes
-                TxtMinTimer.text = "Time's up!"
-
-                // Show a toast message to indicate maximum time reached
+                TxtMaxTimer.text = "Time's up!"
                 Toast.makeText(requireContext(), "Maximum time reached!", Toast.LENGTH_SHORT).show()
-
-                // Clear remaining time from SharedPreferences
-                sharedPreferences.edit().remove("maxMillis").apply()
+                updateProgressBar(minHours, maxHours, 0L)
             }
         }
-        maxCountDownTimer.start() // Start the countdown timer
+        maxCountDownTimer.start()
+    }
+
+    private fun formatTime(millisUntilFinished: Long): String {
+        val hours = millisUntilFinished / (1000 * 60 * 60)
+        val minutes = (millisUntilFinished % (1000 * 60 * 60)) / (1000 * 60)
+        val seconds = (millisUntilFinished % (1000 * 60)) / 1000
+        return String.format("%02d:%02d:%02d", hours, minutes, seconds)
     }
 
     private fun updateProgressBar(minHours: Double, maxHours: Double, millisUntilFinished: Long) {
-        val totalMillis = (maxHours - minHours) * 60 * 60 * 1000
-        val progress = ((totalMillis - millisUntilFinished) / totalMillis * 100).toInt()
+        val totalMillis = ((maxHours - minHours) * 60 * 60 * 1000).toLong()
+        val progress = ((totalMillis - millisUntilFinished).toDouble() / totalMillis * 100).toInt()
         goalProgressBar.progress = progress
     }
-
 
     private fun filterTasksForToday(tasks: List<Task>): List<Task> {
         val currentDate = Worker.getCurrentDateInCorrectFormat()

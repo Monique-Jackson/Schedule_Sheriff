@@ -519,6 +519,45 @@ object FirebaseHelper {
             callback("00:00:00")
         }
     }
+    //Gets the number of trophies:
+    fun getTotalTrophies(callback: (Int) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val totalTrophiesRef = databaseReference.child(userId.toString()).child("Trophies")
+            totalTrophiesRef.addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(dataSnapshot: DataSnapshot) {
+                    val totalTrophies = dataSnapshot.getValue(Int::class.java) ?: 0
+                    callback(totalTrophies)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    // Handle database error
+                    callback(0)
+                }
+            })
+        } else {
+            // Handle case where user is not logged in
+            callback(0)
+        }
+    }
+    //function to save new number of trophies to the firebase
+    fun saveTotalTrophies(trophies: Int, callback: (Boolean) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val totalTrophiesRef = databaseReference.child(userId.toString()).child("Trophies")
+            totalTrophiesRef.setValue(trophies)
+                .addOnSuccessListener {
+                    callback(true) // Callback indicating success
+                }
+                .addOnFailureListener { exception ->
+                    // Handle failure
+                    callback(false)
+                }
+        } else {
+            // Handle case where user is not logged in
+            callback(false)
+        }
+    }
 
     fun getMaxHoursDouble(callback: (Double?) -> Unit) {
         val userId = getCurrentUser()
@@ -538,6 +577,81 @@ object FirebaseHelper {
             callback(null)
         }
     }
+    fun getCurrentMinHours(callback: (Double?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("currentMinHours").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    val currentMinHours = snapshot.getValue(Double::class.java)
+                    callback(currentMinHours)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    callback(null)
+                }
+            })
+        } else {
+            callback(null)
+        }
+    }
+
+    // Function to get the current maximum hours from Firebase
+    fun getCurrentMaxHours(callback: (Double?) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("currentMaxHours").addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    val currentMaxHours = snapshot.getValue(Double::class.java)
+                    callback(currentMaxHours)
+                }
+
+                override fun onCancelled(error: DatabaseError) {
+                    callback(null)
+                }
+            })
+        } else {
+            callback(null)
+        }
+    }
+
+    // Function to save the current minimum hours to Firebase
+    fun saveCurrentMinHours(minHours: Double?, callback: (Boolean) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("currentMinHours").setValue(minHours)
+                .addOnSuccessListener {
+                    callback(true) // Callback indicating success
+                }
+                .addOnFailureListener { exception ->
+                    // Handle failure
+                    callback(false)
+                }
+        } else {
+            callback(false)
+        }
+    }
+
+    // Function to save the current maximum hours to Firebase
+    fun saveCurrentMaxHours(maxHours: Double?, callback: (Boolean) -> Unit) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val userRef = databaseReference.child(userId)
+            userRef.child("currentMaxHours").setValue(maxHours)
+                .addOnSuccessListener {
+                    callback(true) // Callback indicating success
+                }
+                .addOnFailureListener { exception ->
+                    // Handle failure
+                    callback(false)
+                }
+        } else {
+            callback(false)
+        }
+    }
+
     fun getMinHoursDouble(callback: (Double?) -> Unit) {
         val userId = getCurrentUser()
         if (userId != null) {
@@ -554,24 +668,6 @@ object FirebaseHelper {
             })
         } else {
             callback(null)
-        }
-    }
-
-    // Function to update minimum hours in Firebase
-    fun updateMinHours(minHours: Double) {
-        val userId = getCurrentUser()
-        if (userId != null) {
-            val databaseReference = FirebaseDatabase.getInstance().getReference("users").child(userId)
-            databaseReference.child("minHours").setValue(minHours)
-        }
-    }
-
-    // Function to update maximum hours in Firebase
-    fun updateMaxHours(maxHours: Double) {
-        val userId = getCurrentUser()
-        if (userId != null) {
-            val databaseReference = FirebaseDatabase.getInstance().getReference("users").child(userId)
-            databaseReference.child("maxHours").setValue(maxHours)
         }
     }
 }
