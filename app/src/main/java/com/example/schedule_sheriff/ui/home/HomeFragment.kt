@@ -39,6 +39,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import android.content.Context
+import androidx.navigation.fragment.findNavController
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.ktx.database
 import com.google.firebase.ktx.Firebase
@@ -100,14 +101,7 @@ class HomeFragment : Fragment() {
 
         // Set an OnClickListener on the "View Report" button
         viewReportButton.setOnClickListener {
-            // Create an instance of ReportFragment
-            val fragment = ReportFragment()
-
-            // Replace the current fragment with ReportFragment
-            requireActivity().supportFragmentManager.beginTransaction()
-                .replace(R.id.container, fragment)
-                .addToBackStack(null)
-                .commit()
+            findNavController().navigate(R.id.navigation_Report)
         }
         //--------- For the Stats Report ------------------------------------
 

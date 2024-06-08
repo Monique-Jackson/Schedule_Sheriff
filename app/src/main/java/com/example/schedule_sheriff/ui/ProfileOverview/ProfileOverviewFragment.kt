@@ -11,6 +11,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.ProgressBar
+import android.widget.SeekBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
@@ -30,6 +31,7 @@ class ProfileOverviewFragment : Fragment() {
     private lateinit var profileAvatarImageView: ImageView
     private lateinit var saveButton: Button
     private lateinit var usernameTextView : TextView
+    private  lateinit var seekBar:SeekBar
     private lateinit var BtnTrophyPath : Button
 
     override fun onCreateView(
@@ -43,6 +45,7 @@ class ProfileOverviewFragment : Fragment() {
         profileAvatarImageView = rootView.findViewById(R.id.profileAvatarImageView)
         saveButton = rootView.findViewById(R.id.saveButton)
         BtnTrophyPath = rootView.findViewById(R.id.BtnTrophyPath)
+        seekBar = rootView.findViewById(R.id.seekBar)
         // Initialize views
         val minGoalEditText = rootView.findViewById<EditText>(R.id.minGoalEditTextNumber)
         val maxGoalEditText = rootView.findViewById<EditText>(R.id.maxGoalEditTextNumber)
@@ -168,6 +171,28 @@ class ProfileOverviewFragment : Fragment() {
         }
 
         return rootView
+    }
+    /// Displays Seekbar Values
+    private fun UpdateSeekBar(){
+        FirebaseHelper.getTotalTrophies { trophies:Int ->
+            if(trophies<=500)
+            {
+                seekBar.progress = 0
+            }
+            else if(trophies in 501..1000)
+            {
+                seekBar.progress = 1
+            }
+            else if (trophies in 1001..1500)
+            {
+                seekBar.progress = 2
+            }else if (trophies in 1501..2000){
+                seekBar.progress = 3
+            }
+            else if(trophies > 2001){
+                seekBar.progress = 4
+            }
+        }
     }
 
 

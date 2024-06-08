@@ -112,6 +112,7 @@ class TrophyPathFragment : Fragment() {
         TrophyBar = view.findViewById(R.id.TrophyBar)
         CalculateTrophyPath()
         setupBackButton(view)
+        CheckRank()
         return view
     }
 

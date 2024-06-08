@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.compose.foundation.Canvas
@@ -29,20 +30,26 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.ui.navigateUp
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
+import com.example.schedule_sheriff.ui.home.HomeFragment
 import java.text.SimpleDateFormat
+import java.time.LocalDate
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import com.google.firebase.database.FirebaseDatabase
 import java.io.File
 
+
 class ReportFragment : Fragment() {
 
     private lateinit var startDateButton: Button
     private lateinit var endDateButton: Button
     private lateinit var generateBtn: Button
+    private lateinit var btnMonthlyReport:Button
 
     private lateinit var totalHoursText : TextView
 
@@ -62,12 +69,17 @@ class ReportFragment : Fragment() {
         totalHoursText = view.findViewById(R.id.totalHoursTextView)
         val maxHoursLabel = view.findViewById<TextView>(R.id.maxHoursLabel)
         val minHoursLabel = view.findViewById<TextView>(R.id.minHoursLabel)
+        btnMonthlyReport = view.findViewById(R.id.BtnMonthlyReport)
+        setupBackButton(view)
 
         val currentDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
         startDate = currentDate
         endDate = currentDate
         startDateButton.text = startDate
         endDateButton.text = endDate
+        btnMonthlyReport.setOnClickListener{
+            monthlyReport(composeView)
+        }
 
         // Accessing exportBtn
         val exportButton = view.findViewById<Button>(R.id.exportBtn)
@@ -133,6 +145,14 @@ class ReportFragment : Fragment() {
 
         return view
     }
+    ///Generates a report for the current month
+    private fun monthlyReport(composeView: ComposeView) {
+        val startDate = LocalDate.now().withDayOfMonth(1).toString() // Start date of the month
+        val endDate = LocalDate.now().withDayOfMonth(LocalDate.now().lengthOfMonth()).toString() // End date of the month
+
+        generateReport(composeView,startDate,endDate)
+    }
+
 
 
 
@@ -176,6 +196,14 @@ class ReportFragment : Fragment() {
                     }
                 }
             }
+        }
+    }
+    ///Will navigate to Home fragment when clicked
+    private fun setupBackButton(view: View) {
+        val backButton = view.findViewById<ImageView>(R.id.BtnBackReport)
+        backButton.setOnClickListener {
+            // Navigate to the ProfileOverview fragment
+            findNavController().navigate(R.id.navigation_home)
         }
     }
 
