@@ -103,38 +103,58 @@ class ProfileOverviewFragment : Fragment() {
                     // Save profile data
                     val profileDataRef = FirebaseHelper.databaseReference.child(userId).child("profileData")
                     val profileData = mapOf(
-                        "min_goal" to minGoal.toInt(),
-                        "max_goal" to maxGoal.toInt(),
+                        "min_goal" to minGoal.toDouble(),
+                        "max_goal" to maxGoal.toDouble(),
                         "selected_Avatar" to selectedAvatar
                     )
-                    profileDataRef.setValue(profileData)
+                    profileDataRef.updateChildren(profileData)
                         .addOnSuccessListener {
-                            // Save minimum and maximum hours
-                            FirebaseHelper.saveHourData(0.0, minGoal.toDouble(), maxGoal.toDouble()) { success ->
-                                if (success) {
-                                    Toast.makeText(
-                                        requireContext(),
-                                        "Profile data added successfully",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
-                                } else {
-                                    Toast.makeText(
-                                        requireContext(),
-                                        "Failed to save minimum and maximum hours.",
-                                        Toast.LENGTH_SHORT
-                                    ).show()
+
+                            // Fetch both minimum and maximum hours
+                            FirebaseHelper.getMinHoursDouble { minHours ->
+                                FirebaseHelper.getMaxHoursDouble { maxHours ->
+                                    // Check if both minHours and maxHours are null
+                                    if (minHours == null && maxHours == null) {
+                                        // If both are null, save new minimum and maximum hours
+                                        FirebaseHelper.saveHourData(0.0, minGoal.toDouble(), maxGoal.toDouble()) { success ->
+                                            if (success) {
+                                                // Handle success, e.g., show a toast message
+                                                Toast.makeText(
+                                                    requireContext(),
+                                                    "Hour data saved successfully",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                            } else {
+                                                // Handle failure, e.g., show a toast message
+                                                Toast.makeText(
+                                                    requireContext(),
+                                                    "Failed to save hour data",
+                                                    Toast.LENGTH_SHORT
+                                                ).show()
+                                            }
+                                        }
+                                    } else {
+                                        FirebaseHelper.updateMinHours(minGoal.toDouble())
+                                        FirebaseHelper.updateMaxHours(maxGoal.toDouble())
+                                    }
                                 }
                             }
-                        }
-                        .addOnFailureListener {
-                            // Handle failure to save profile data
+
+
                             Toast.makeText(
                                 requireContext(),
-                                "Failed to save profile data.",
+                                "Profile data updated successfully",
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
-
+                        .addOnFailureListener {
+                            // Handle failure to update profile data
+                            Toast.makeText(
+                                requireContext(),
+                                "Failed to update profile data.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
                 }
             } else {
                 // Display error message if any field is empty
@@ -143,6 +163,7 @@ class ProfileOverviewFragment : Fragment() {
                     "Please fill in all fields.",
                     Toast.LENGTH_SHORT
                 ).show()
+
             }
         }
 

@@ -556,6 +556,24 @@ object FirebaseHelper {
             callback(null)
         }
     }
+
+    // Function to update minimum hours in Firebase
+    fun updateMinHours(minHours: Double) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val databaseReference = FirebaseDatabase.getInstance().getReference("users").child(userId)
+            databaseReference.child("minHours").setValue(minHours)
+        }
+    }
+
+    // Function to update maximum hours in Firebase
+    fun updateMaxHours(maxHours: Double) {
+        val userId = getCurrentUser()
+        if (userId != null) {
+            val databaseReference = FirebaseDatabase.getInstance().getReference("users").child(userId)
+            databaseReference.child("maxHours").setValue(maxHours)
+        }
+    }
 }
 
 

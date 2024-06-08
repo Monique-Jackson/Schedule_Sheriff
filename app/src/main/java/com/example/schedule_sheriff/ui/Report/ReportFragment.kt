@@ -275,9 +275,6 @@ class ReportFragment : Fragment() {
         }
     }
 
-
-
-
     private fun timeToMinutes(time: String): Int {
         val parts = time.split(":")
         return parts[0].toInt() * 60 + parts[1].toInt() + parts[2].toInt() / 60
