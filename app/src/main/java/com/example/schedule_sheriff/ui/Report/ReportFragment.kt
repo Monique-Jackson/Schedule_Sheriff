@@ -50,7 +50,10 @@ class ReportFragment : Fragment() {
     private lateinit var endDateButton: Button
     private lateinit var generateBtn: Button
     private lateinit var btnMonthlyReport:Button
-
+     var totalHoursRetrieved = false
+    var totalTrophiesRetrieved = false
+    var minHoursRetrieved = false
+    var maxHoursRetrieved = false
     private lateinit var totalHoursText : TextView
 
     private var startDate = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
@@ -90,7 +93,7 @@ class ReportFragment : Fragment() {
             if (userId != null) {
                 // Prepare CSV data
                 val csvContent = StringBuilder()
-                csvContent.append("Category,Task Name,Task Details,Date,Hours Worked,Total Hours,Trophies,Current Minimum Hours,Current Maximum Hours\n") // CSV header
+                csvContent.append(" , , , , , , , , \n") // CSV header
 
                 // Get categories with task data
                 FirebaseHelper.getCategoriesWithData { categoryDataList ->
@@ -99,11 +102,14 @@ class ReportFragment : Fragment() {
                         categoryData.tasks.forEach { task ->
                             val taskName = task.task_name
                             val taskDetails = task.task_description // Modify this according to your task data structure
+
+                            // Append initial data
                             csvContent.append("$categoryName,$taskName,$taskDetails,")
 
-                            // Get worked hours for each task
+                            val currentDate = FirebaseHelper.getCurrentDateString()
+
+                            // Get worked hours for each task (asynchronously)
                             FirebaseHelper.getAllWorkedHours(userId) { workedHoursMap ->
-                                val currentDate = FirebaseHelper.getCurrentDateString()
                                 val timeString = workedHoursMap[currentDate]
                                 val hoursWorked = if (timeString != null) {
                                     val parts = timeString.split(":")
@@ -114,56 +120,39 @@ class ReportFragment : Fragment() {
                                 } else {
                                     0.0
                                 }
+
+                                // Append hours worked only after retrieval
                                 csvContent.append("$currentDate,$hoursWorked,")
 
-
-                                // Get total hours
+                                // Get total hours (asynchronously)
                                 FirebaseHelper.getTotalHours { totalHours ->
                                     csvContent.append("$totalHours,")
+                                    totalHoursRetrieved = true
+                                    checkAndAppendRemainingData(csvContent, userId, currentDate)
+                                }
 
-                                    // Get trophies
-                                    FirebaseHelper.getTotalTrophies { totalTrophies ->
-                                        csvContent.append("$totalTrophies,")
+                                // Get trophies (asynchronously)
+                                FirebaseHelper.getTotalTrophies { totalTrophies ->
+                                    csvContent.append("$totalTrophies,")
+                                    totalTrophiesRetrieved = true
+                                    checkAndAppendRemainingData(csvContent, userId, currentDate)
+                                }
 
-                                        // Get current goals
-                                        FirebaseHelper.getCurrentMinHours { minHours ->
-                                            FirebaseHelper.getCurrentMaxHours { maxHours ->
-                                                csvContent.append("$minHours,$maxHours\n")
+                                // Get current minimum hours (asynchronously)
+                                FirebaseHelper.getCurrentMinHours { minHours ->
+                                    csvContent.append("$minHours,")
+                                    minHoursRetrieved = true
+                                    checkAndAppendRemainingData(csvContent, userId, currentDate)
+                                }
 
-                                                // Write CSV data to a file
-                                                val file = context?.getExternalFilesDir(null)?.let { externalFilesDir ->
-                                                    File(externalFilesDir, "user_data.csv")
-                                                }
-                                                file?.writeText(csvContent.toString())
-
-                                                // Notify the user that export is completed
-                                                Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
-
-
-                                                try {
-                                                    // Launch an intent to open the exported CSV file
-                                                    file?.let { safeFile ->
-                                                        context?.let { safeContext ->
-                                                            val uri = FileProvider.getUriForFile(safeContext, "com.example.schedule_sheriff.fileprovider", safeFile)
-                                                            val intent = Intent(Intent.ACTION_VIEW)
-                                                            intent.setDataAndType(uri, "text/csv")
-                                                            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                                            safeContext.startActivity(intent)
-                                                        }
-                                                    }
-                                                } catch (e: ActivityNotFoundException) {
-                                                    // Handle the case where no activity is found to handle the intent
-                                                    Toast.makeText(
-                                                        context,
-                                                        "No app available to handle this action",
-                                                        Toast.LENGTH_SHORT
-                                                    ).show()
-                                                }
-                                            }
-                                        }
-                                    }
+                                // Get current maximum hours (asynchronously)
+                                FirebaseHelper.getCurrentMaxHours { maxHours ->
+                                    csvContent.append("$maxHours\n") // Append data and line break
+                                    maxHoursRetrieved = true
+                                    checkAndAppendRemainingData(csvContent, userId, currentDate)
                                 }
                             }
+                            csvContent.append("\n") // Add line break after each task's data
                         }
                     }
                 }
@@ -206,7 +195,40 @@ class ReportFragment : Fragment() {
         generateReport(composeView,startDate,endDate)
     }
 
+    // Function to check if all data is retrieved and append remaining data
+    fun checkAndAppendRemainingData(csvContent: StringBuilder, userId: String, currentDate: String) {
 
+        if (totalHoursRetrieved && totalTrophiesRetrieved && minHoursRetrieved && maxHoursRetrieved) {
+            csvContent.append("\n") // Add line break after each task's data
+            val file = context?.getExternalFilesDir(null)?.let { externalFilesDir ->
+                File(externalFilesDir, "user_data.csv")
+            }
+            file?.writeText(csvContent.toString())
+
+            // Notify the user that export is completed
+            Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
+
+            try {
+                // Launch an intent to open the exported CSV file
+                file?.let { safeFile ->
+                    context?.let { safeContext ->
+                        val uri = FileProvider.getUriForFile(safeContext, "com.example.schedule_sheriff.fileprovider", safeFile)
+                        val intent = Intent(Intent.ACTION_VIEW)
+                        intent.setDataAndType(uri, "text/csv")
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        safeContext.startActivity(intent)
+                    }
+                }
+            } catch (e: ActivityNotFoundException) {
+                // Handle the case where no activity is found to handle the intent
+                Toast.makeText(
+                    context,
+                    "No app available to handle this action",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
 
 
     private fun showDatePickerDialog(isStartDate: Boolean) {
