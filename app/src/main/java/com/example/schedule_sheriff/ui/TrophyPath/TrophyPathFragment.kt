@@ -41,37 +41,30 @@ class TrophyPathFragment : Fragment() {
 
     /// Calculates the trophy bar value
     fun CalculateTrophyPath() {
-        val maxMargin = 2000
-        var trophyBarValue:Int =0
+
+        val maxMargin = 2001
+        var trophyBarValue:Int
 
         FirebaseHelper.getTotalTrophies {totalTrophies ->
-            //If trophies are greater than max on trophy bar the bar will be set to max
-            if (totalTrophies > 2001) {
-                trophyBarValue = 0
-            }
-            //If trophies are less than or = to 0 then trophy bar will be set to min value
-            else if(totalTrophies <= 0){
-                trophyBarValue = 1940
-            }
-            //If in between the value will be calculated
-            else {
-                val percentage = (totalTrophies.toDouble() / 2001) * 100
-                if(percentage < 0)
+
+                val percentage = (totalTrophies.toDouble() / 2001)
+                if(percentage > 0)
                 {
                     trophyBarValue=
-                        (maxMargin * (1 - percentage / 100)).toInt() // Calculate top margin based on percentage of trophies
+                        (maxMargin- (maxMargin * percentage)).toInt() // Calculate top margin based on percentage of trophies
+                    //Displays the data in the view by changing the marginTop
+                    val layoutParams = TrophyBar.layoutParams as ViewGroup.MarginLayoutParams
+                    layoutParams.topMargin = trophyBarValue // Set top margin
+                    TrophyBar.layoutParams = layoutParams // Apply the layout params
                 }
                 else if (percentage.toInt() <= 0){
                     trophyBarValue = 740
+                    //Displays the data in the view by changing the marginTop
+                    val layoutParams = TrophyBar.layoutParams as ViewGroup.MarginLayoutParams
+                    layoutParams.topMargin = trophyBarValue // Set top margin
+                    TrophyBar.layoutParams = layoutParams // Apply the layout params
                 }
-
             }
-            //Displays the data in the view by changing the marginTop
-            val layoutParams = TrophyBar.layoutParams as ViewGroup.MarginLayoutParams
-            layoutParams.topMargin = trophyBarValue // Set top margin
-            TrophyBar.layoutParams = layoutParams // Apply the layout params
-        }
-
 
     }
 

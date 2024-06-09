@@ -55,14 +55,14 @@
                 android:textAlignment="center"/>
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="800dp"
+                android:layout_height="2001px"
                 android:orientation="horizontal">
 
 
                 <LinearLayout
-                    android:id="@+id/Test123"
+                    android:id="@+id/TrophyBarContainer"
                     android:layout_width="60dp"
-                    android:layout_height="match_parent"
+                    android:layout_height="2001px"
                     android:layout_gravity="bottom"
                     android:orientation="vertical">
 
@@ -70,7 +70,7 @@
                         android:id="@+id/TrophyBar"
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:layout_marginTop="740dp"
+                        android:layout_marginTop="1850px"
                         android:layout_marginBottom="-1dp"
                         android:background="@drawable/trophy_solid"
                         android:backgroundTint="#D1B000" />
