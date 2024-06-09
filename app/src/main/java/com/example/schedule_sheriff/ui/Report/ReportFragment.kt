@@ -1,6 +1,8 @@
 package com.example.schedule_sheriff.ui.Report
 
 import android.app.DatePickerDialog
+import android.content.ActivityNotFoundException
+import android.content.Intent
 import android.graphics.Paint
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -29,16 +31,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.FileProvider
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
+import java.io.File
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import java.io.File
 
 
 class ReportFragment : Fragment() {
@@ -101,8 +104,18 @@ class ReportFragment : Fragment() {
                             // Get worked hours for each task
                             FirebaseHelper.getAllWorkedHours(userId) { workedHoursMap ->
                                 val currentDate = FirebaseHelper.getCurrentDateString()
-                                val hoursWorked = workedHoursMap[currentDate]?.toDouble() ?: 0.0
+                                val timeString = workedHoursMap[currentDate]
+                                val hoursWorked = if (timeString != null) {
+                                    val parts = timeString.split(":")
+                                    val hours = parts[0].toDoubleOrNull() ?: 0.0
+                                    val minutes = parts[1].toDoubleOrNull() ?: 0.0
+                                    val seconds = parts[2].toDoubleOrNull() ?: 0.0
+                                    hours + (minutes / 60) + (seconds / 3600)
+                                } else {
+                                    0.0
+                                }
                                 csvContent.append("$currentDate,$hoursWorked,")
+
 
                                 // Get total hours
                                 FirebaseHelper.getTotalHours { totalHours ->
@@ -125,6 +138,27 @@ class ReportFragment : Fragment() {
 
                                                 // Notify the user that export is completed
                                                 Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
+
+
+                                                try {
+                                                    // Launch an intent to open the exported CSV file
+                                                    file?.let { safeFile ->
+                                                        context?.let { safeContext ->
+                                                            val uri = FileProvider.getUriForFile(safeContext, "com.example.schedule_sheriff.fileprovider", safeFile)
+                                                            val intent = Intent(Intent.ACTION_VIEW)
+                                                            intent.setDataAndType(uri, "text/csv")
+                                                            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                                            safeContext.startActivity(intent)
+                                                        }
+                                                    }
+                                                } catch (e: ActivityNotFoundException) {
+                                                    // Handle the case where no activity is found to handle the intent
+                                                    Toast.makeText(
+                                                        context,
+                                                        "No app available to handle this action",
+                                                        Toast.LENGTH_SHORT
+                                                    ).show()
+                                                }
                                             }
                                         }
                                     }
