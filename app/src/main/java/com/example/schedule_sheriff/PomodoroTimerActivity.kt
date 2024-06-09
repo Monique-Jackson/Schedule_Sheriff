@@ -37,7 +37,6 @@ class PomodoroTimerActivity : AppCompatActivity() {
     // Number of complete sessions
     private var completedPomodoroSessions = 0
 
-
     // Duration of a pomodoro session in milliseconds
     private val pomodoroDuration: Long = 25 * 60 * 1000
 
@@ -69,6 +68,7 @@ class PomodoroTimerActivity : AppCompatActivity() {
 
     private var elapsedTime: Long = 0
     private var remainingTime: Long = 0
+    private var totalDuration: Long = pomodoroDuration
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,7 +113,6 @@ class PomodoroTimerActivity : AppCompatActivity() {
         val startBtn = findViewById<Button>(R.id.startBtn)
         startBtn.setOnClickListener {
             if (!timerRunning) {
-               // startPomodoroTimer()
                 resumeTimer()
                 updateButtons()
             }
@@ -125,18 +124,19 @@ class PomodoroTimerActivity : AppCompatActivity() {
         pauseBtn.setOnClickListener {
             if (timerRunning) {
 
-                elapsedTime += pomodoroDuration - remainingTime
+               // elapsedTime += pomodoroDuration - remainingTime
 
                 // Cancel the timer if it's running
                 pomodoroTimer.cancel()
                 timerRunning = false
                 updateButtons()
 
+                //Debug Statement for Logcat
                 // Log elapsed time and remaining time
                 Log.d("PauseButton", "Elapsed Time: $elapsedTime, Remaining Time: $remainingTime")
 
                 // Update progress bar with elapsed time
-                updateProgressBar(elapsedTime, pomodoroDuration)
+                updateProgressBar(elapsedTime, totalDuration)
             }
         }
         //--------------------------------------------------------------------
@@ -274,7 +274,15 @@ class PomodoroTimerActivity : AppCompatActivity() {
      * Updates the progress bar
      */
     private fun updateProgressBar(elapsedTime: Long, totalDuration: Long) {
-        val progress = ((elapsedTime.toFloat() / totalDuration.toFloat()) * 100).toInt()
+
+        val elapsedTimeFloat = elapsedTime.toFloat()
+        val totalDurationFloat = totalDuration.toFloat()
+        val progress = (elapsedTime.toFloat() / totalDuration.toFloat() * 100).toInt()
+
+        //Debug Statements for Logcat
+        Log.d("ProgressBar", "Elapsed Time: $elapsedTime, Total Duration: $totalDuration, Progress: $progress")
+        Log.d("ProgressBar", "Elapsed Time (Float): $elapsedTimeFloat, Total Duration (Float): $totalDurationFloat")
+
         progressBar.progress = progress
     }
     /**----------------------------------------------------------------------------------------------
@@ -285,20 +293,30 @@ class PomodoroTimerActivity : AppCompatActivity() {
     private fun startTimer(duration: Long) {
 
         timeLeftInMillis = duration
+        totalDuration = duration
+        elapsedTime = 0
+        remainingTime = duration
 
         if (::pomodoroTimer.isInitialized && timerRunning) {
             pomodoroTimer.cancel()
         }
 
-        pomodoroTimer = object : CountDownTimer(duration, 1000) {
+        pomodoroTimer = object : CountDownTimer(remainingTime, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 timeLeftInMillis = millisUntilFinished
+
+                remainingTime = millisUntilFinished
+                elapsedTime = totalDuration - remainingTime
+
                 updateTimerDisplay(millisUntilFinished)
-                updateProgressBar(millisUntilFinished, duration)
+                updateProgressBar(elapsedTime, totalDuration)
             }
 
             override fun onFinish() {
                 timerRunning = false
+
+                elapsedTime = totalDuration
+                updateProgressBar(elapsedTime, totalDuration)
 
                 if (currentSession % 2 != 0) { // Pomodoro session finished
                     completedPomodoroSessions++
