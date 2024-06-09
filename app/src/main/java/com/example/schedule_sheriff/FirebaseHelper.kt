@@ -219,7 +219,7 @@ object FirebaseHelper {
 
 
     // Helper function to get the current date string in the desired format
-    private fun getCurrentDateString(): String {
+    fun getCurrentDateString(): String {
         val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         return dateFormat.format(Date())
     }
@@ -253,47 +253,6 @@ object FirebaseHelper {
             callback(emptyList())
         }
     }
-
-    // Function to upload image to Firebase Storage
-    fun uploadImage(imageUri: Uri?, callback: (String?) -> Unit) {
-        if (imageUri == null) {
-            callback(null)
-            return
-        }
-
-        val userId = getCurrentUser()
-        if (userId != null) {
-            val storageRef: StorageReference = FirebaseStorage.getInstance().reference
-            val imagesRef = storageRef.child("images")
-            val imageFileName =
-                UUID.randomUUID().toString() // Generate a unique file name for the image
-
-            val imageRef = imagesRef.child("$userId/$imageFileName")
-
-            val uploadTask = imageRef.putFile(imageUri)
-            uploadTask.addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    // After successful download URL retrieval
-                    imageRef.downloadUrl.addOnSuccessListener { uri ->
-                        val imageUrl = uri.toString()
-                        // Call the callback function with the URL
-                        callback(imageUrl)
-                    }.addOnFailureListener {
-                        // Handle failure to get download URL
-                        callback(null)
-                    }
-                } else {
-                    // Handle failure to upload image
-                    callback(null)
-                }
-            }
-        } else {
-            // Handle case where user is not logged in
-            callback(null)
-        }
-    }
-
-
 
     fun getCategoriesWithData(callback: (List<CategoryData>) -> Unit) {
         val userId = getCurrentUser()
@@ -353,30 +312,6 @@ object FirebaseHelper {
             callback(emptyList())
         }
     }
-
-    // Function to get profile data by profile name
-    fun getProfileData(profileName: String, callback: (minGoal: Int?, maxGoal: Int?) -> Unit) {
-        val userId = getCurrentUser()
-        if (userId != null) {
-            val userRef = databaseReference.child(userId).child("profileData").child(profileName)
-            userRef.addListenerForSingleValueEvent(object : ValueEventListener {
-                override fun onDataChange(dataSnapshot: DataSnapshot) {
-                    val minGoal = dataSnapshot.child("min_goal").getValue(Int::class.java)
-                    val maxGoal = dataSnapshot.child("max_goal").getValue(Int::class.java)
-                    callback(minGoal, maxGoal)
-                }
-
-                override fun onCancelled(databaseError: DatabaseError) {
-                    // Handle error
-                    callback(null, null)
-                }
-            })
-        } else {
-            // Handle case where user is not logged in
-            callback(null, null)
-        }
-    }
-
 
     // Function to save total, minimum, and maximum hours to Firebase
     fun saveHourData(

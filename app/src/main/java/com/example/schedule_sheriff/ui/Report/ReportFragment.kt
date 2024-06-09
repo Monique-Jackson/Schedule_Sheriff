@@ -31,16 +31,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.ui.navigateUp
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
-import com.example.schedule_sheriff.ui.home.HomeFragment
 import java.text.SimpleDateFormat
 import java.time.LocalDate
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
-import com.google.firebase.database.FirebaseDatabase
 import java.io.File
 
 
@@ -88,35 +85,57 @@ class ReportFragment : Fragment() {
 
             // Check if user is logged in
             if (userId != null) {
-                // Query user data from Firebase
-                FirebaseHelper.getCategoriesWithData { categoryDataList ->
-                    // Prepare CSV data
-                    val csvContent = StringBuilder()
-                    csvContent.append("Category,Task Name,Task Description\n") // CSV header
+                // Prepare CSV data
+                val csvContent = StringBuilder()
+                csvContent.append("Category,Task Name,Task Details,Date,Hours Worked,Total Hours,Trophies,Current Minimum Hours,Current Maximum Hours\n") // CSV header
 
-                    //This is for testing purposes
+                // Get categories with task data
+                FirebaseHelper.getCategoriesWithData { categoryDataList ->
                     categoryDataList.forEach { categoryData ->
                         val categoryName = categoryData.categoryName
                         categoryData.tasks.forEach { task ->
                             val taskName = task.task_name
-                            val taskDescription = task.task_description
-                            //val taskPriority = task.task_priority
-                            csvContent.append("$categoryName,$taskName,$taskDescription\n")
+                            val taskDetails = task.task_description // Modify this according to your task data structure
+                            csvContent.append("$categoryName,$taskName,$taskDetails,")
+
+                            // Get worked hours for each task
+                            FirebaseHelper.getAllWorkedHours(userId) { workedHoursMap ->
+                                val currentDate = FirebaseHelper.getCurrentDateString()
+                                val hoursWorked = workedHoursMap[currentDate]?.toDouble() ?: 0.0
+                                csvContent.append("$currentDate,$hoursWorked,")
+
+                                // Get total hours
+                                FirebaseHelper.getTotalHours { totalHours ->
+                                    csvContent.append("$totalHours,")
+
+                                    // Get trophies
+                                    FirebaseHelper.getTotalTrophies { totalTrophies ->
+                                        csvContent.append("$totalTrophies,")
+
+                                        // Get current goals
+                                        FirebaseHelper.getCurrentMinHours { minHours ->
+                                            FirebaseHelper.getCurrentMaxHours { maxHours ->
+                                                csvContent.append("$minHours,$maxHours\n")
+
+                                                // Write CSV data to a file
+                                                val file = context?.getExternalFilesDir(null)?.let { externalFilesDir ->
+                                                    File(externalFilesDir, "user_data.csv")
+                                                }
+                                                file?.writeText(csvContent.toString())
+
+                                                // Notify the user that export is completed
+                                                Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
-
-                    // Write CSV data to a file
-                    val file = context?.getExternalFilesDir(null)?.let { externalFilesDir ->
-                        File(externalFilesDir, "user_data.csv")
-                    }
-                    file?.writeText(csvContent.toString())
-
-                    // Notify the user that export is completed
-                    Toast.makeText(context, "User data exported successfully", Toast.LENGTH_SHORT).show()
                 }
             } else {
                 // Handle case where no user is signed in
-                // You might want to show an error message or take appropriate action
+                Toast.makeText(context, "Error: No user signed in", Toast.LENGTH_SHORT).show()
             }
         }
 
