@@ -7,129 +7,27 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.ProgressBar
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.navigation.findNavController
+import androidx.navigation.ui.AppBarConfiguration
+import androidx.navigation.ui.setupActionBarWithNavController
+import androidx.navigation.ui.setupWithNavController
+import com.example.schedule_sheriff.FirebaseHelper.databaseReference
+import com.example.schedule_sheriff.FirebaseHelper.getCurrentUser
+import com.example.schedule_sheriff.databinding.ActivityMainBinding
+import com.example.schedule_sheriff.ui.TrophyPath.TrophyPathFragment
+import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.ValueEventListener
+import java.util.Calendar
 
 
 class ProfileOverviewActivity : AppCompatActivity() {
 
-    //private lateinit var numTrophiesTextView: TextView
-    //private lateinit var usernameTextView: TextView
-    private lateinit var profileNameEditText: EditText
-    private lateinit var profileAvatarSpinner: Spinner
-    private lateinit var availableThemesSpinner: Spinner
-    private lateinit var profileAvatarImageView: ImageView
-    private lateinit var saveButton: Button
-    private lateinit var usernameTextView : TextView
 
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_profile_overview)
-        // calling the action bar
-        var actionBar = supportActionBar
-
-        // showing the back button in action bar
-        actionBar?.setDisplayHomeAsUpEnabled(true)
-
-        actionBar?.setTitle("Profile Overview")
-
-        // Initialize views
-        val minGoalEditText = findViewById<EditText>(R.id.minGoalEditTextNumber)
-        val maxGoalEditText = findViewById<EditText>(R.id.maxGoalEditTextNumber)
-        profileNameEditText = findViewById(R.id.profileNameEditText)
-        profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
-        availableThemesSpinner = findViewById(R.id.availableThemesSpinner)
-        profileAvatarSpinner = findViewById(R.id.profileAvatarSpinner)
-        profileAvatarImageView = findViewById(R.id.profileAvatarImageView)
-        saveButton = findViewById(R.id.saveButton)
-
-        usernameTextView = findViewById(R.id.usernameTextView)
-
-
-        usernameTextView.text = FirebaseHelper.getCurrentUser()
-
-        // Populate the spinner with avatar names
-        val avatarNames = resources.getStringArray(R.array.avatar_names)
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, avatarNames)
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        profileAvatarSpinner.adapter = adapter
-
-        // Set an OnItemSelectedListener for the spinner
-        profileAvatarSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                // Update the profile avatar when an option is selected
-                val selectedAvatarName = avatarNames[position]
-                updateProfileAvatar(selectedAvatarName)
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-                // Handle case where nothing is selected
-            }
-        }
-
-        // Check if fields are not empty when save button is clicked or when required
-        saveButton.setOnClickListener {
-            val minGoal = minGoalEditText.text.toString()
-            val maxGoal = maxGoalEditText.text.toString()
-            val profileName = profileNameEditText.text.toString()
-            val selectedAvatar = profileAvatarSpinner.selectedItem.toString()
-            val selectedTheme = availableThemesSpinner.selectedItem.toString()
-
-            if (minGoal.isNotEmpty() && maxGoal.isNotEmpty() && profileName.isNotEmpty()) {
-                // Insert data into Firebase database
-                val userId = FirebaseHelper.getCurrentUser()
-
-                if (userId != null) {
-                    val userRef =
-                        FirebaseHelper.databaseReference.child(userId).child("profileData")
-                            .child(profileName)
-                    val profileData = HashMap<String, Any>()
-                    profileData["min_goal"] = minGoal
-                    profileData["max_goal"] = maxGoal
-                    profileData["profile_name"] = profileName
-                    profileData["selected_Avatar"] = selectedAvatar
-                    profileData["selected_Theme"] = selectedTheme
-                    userRef.setValue(profileData)
-                        .addOnSuccessListener {
-                            Toast.makeText(
-                                this@ProfileOverviewActivity,
-                                "Profile data added successfully",
-                                Toast.LENGTH_SHORT
-                            ).show()
-                        }
-                }
-                else {
-                    // Display error message if any field is empty
-                    Toast.makeText(
-                        this@ProfileOverviewActivity,
-                        "Please fill in all fields.",
-                        Toast.LENGTH_SHORT
-                    ).show()
-                }
-            }
-        }
-    }
-    private fun updateProfileAvatar(selectedAvatarName: String) {
-        // Assuming you have a method to get the avatar resource ID
-        val avatarResourceId = getAvatarResourceId(selectedAvatarName)
-
-        // Load the PNG into the ImageView
-        profileAvatarImageView.setImageResource(avatarResourceId)
-    }
-
-    private fun getAvatarResourceId(avatarName: String): Int {
-        // Assuming you have a mapping between avatar names and their resource IDs, replace this with your implementation
-        when (avatarName) {
-            "Mushroom Mike" -> return R.drawable.mushroom_mike
-            "Mushroom Gal" -> return R.drawable.mushroom_gal
-            "Hungry Henry" -> return R.drawable.hungry_henry
-            "Love Holster" -> return R.drawable.love_holster
-            "Sally the Seal" -> return R.drawable.sally_the_seal
-            else -> return R.drawable.mushroom_mike // Default avatar resource ID
-        }
-    }
 
 }

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -53,7 +54,7 @@
             <RelativeLayout
                 android:id="@+id/taskName_frame"
                 android:layout_width="379dp"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_marginLeft="15dp"
                 android:layout_marginTop="5dp"
                 android:background="@drawable/task_name_frame">
@@ -198,7 +199,7 @@
             <RelativeLayout
                 android:id="@+id/deadline_frame"
                 android:layout_width="379dp"
-                android:layout_height="44dp"
+                android:layout_height="40dp"
                 android:layout_marginLeft="15dp"
                 android:layout_marginTop="5dp"
                 android:background="@drawable/task_name_frame">
@@ -272,7 +273,7 @@
                     <RelativeLayout
                         android:id="@+id/start_frame"
                         android:layout_width="113dp"
-                        android:layout_height="44dp"
+                        android:layout_height="40dp"
                         android:layout_marginLeft="30dp"
                         android:layout_marginTop="17dp"
                         android:background="@drawable/times_frame" >
@@ -280,7 +281,7 @@
                         <Button
                             android:id="@+id/et_am"
                             android:layout_width="102dp"
-                            android:layout_height="40dp"
+                            android:layout_height="35dp"
                             android:layout_marginLeft="5dp"
                             android:layout_marginTop="5dp"
                             android:backgroundTint="#FFFEF7"
@@ -314,7 +315,7 @@
                     <RelativeLayout
                         android:id="@+id/end_frame"
                         android:layout_width="113dp"
-                        android:layout_height="45dp"
+                        android:layout_height="40dp"
                         android:layout_marginLeft="30dp"
                         android:layout_marginTop="80dp"
                         android:background="@drawable/times_frame" >
@@ -322,7 +323,7 @@
                         <Button
                             android:id="@+id/et_pm"
                             android:layout_width="102dp"
-                            android:layout_height="40dp"
+                            android:layout_height="35dp"
                             android:layout_marginLeft="5dp"
                             android:layout_marginTop="5dp"
                             android:backgroundTint="#FFFEF7"
@@ -357,38 +358,32 @@
 
                 <TextView
                     android:id="@+id/picture_meta"
-                    android:layout_width="200dp"
-                    android:layout_height="wrap_content"
+                    android:layout_width="148dp"
+                    android:layout_height="36dp"
                     android:layout_marginLeft="20dp"
-                    android:layout_marginTop="8dp"
-
-                    android:background="@drawable/picture_frame"
-                    />
+                    android:background="@drawable/picture_frame" />
 
 
-                <ImageButton
+                <Button
                     android:id="@+id/BtnAddPicture"
-                    android:layout_width="47dp"
-                    android:layout_height="37dp"
-                    android:backgroundTint="#2C502B"
-                    android:layout_marginLeft="30dp"
-                    android:background="@drawable/circle_plus_solid"
-                    android:layout_marginTop="8dp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-
-                <ImageButton
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:backgroundTint="#FFFEF7"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:textColor="#6B664A"
+                    app:icon="@drawable/circle_plus_solid"
+                    app:iconTint="#2C502B" />
+                <Button
                     android:id="@+id/photoFab"
-                    android:layout_width="52dp"
-                    android:layout_height="45dp"
+                    android:layout_width="55dp"
+                    android:layout_height="57dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="20dp"
                     android:layout_marginLeft="20dp"
-                    android:layout_marginTop="5dp"
-                    android:background="@drawable/baseline_camera_24"
-                    android:backgroundTint="#2C502B"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
+                    android:backgroundTint="#FFFEF7"
+                    android:clickable="true"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:icon="@drawable/camera_grab" />
 
             </LinearLayout>
 

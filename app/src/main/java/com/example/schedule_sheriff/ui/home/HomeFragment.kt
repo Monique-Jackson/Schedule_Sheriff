@@ -5,6 +5,7 @@ import android.content.res.ColorStateList
 import android.content.res.Resources
 import android.graphics.Color
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -14,13 +15,16 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.Spinner
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.example.schedule_sheriff.AddTaskActivity
 import com.example.schedule_sheriff.FirebaseHelper
 import com.example.schedule_sheriff.R
@@ -29,10 +33,12 @@ import com.example.schedule_sheriff.TimerActivity
 import com.example.schedule_sheriff.Worker
 import com.example.schedule_sheriff.databinding.FragmentHomeBinding
 import com.example.schedule_sheriff.ui.Notifications.NotificationsActivity
+import com.google.firebase.database.DatabaseReference
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+
 
 class HomeFragment : Fragment() {
 
@@ -46,9 +52,19 @@ class HomeFragment : Fragment() {
     private lateinit var numberOfCategoriesTextView: TextView
     private lateinit var numberOfTasksTextView: TextView
     private lateinit var completedTasksTextView: TextView
-    private lateinit var completedTotalHors: TextView
     private lateinit var totalHoursTextView: TextView
     private lateinit var spinner: Spinner
+
+    //POE Variables
+    private lateinit var minCountDownTimer: CountDownTimer
+    private lateinit var maxCountDownTimer: CountDownTimer
+    // Declare TxtMinTimer as a member variable
+    private lateinit var TxtMinTimer: TextView
+    // Declare TxtMaxTimer as a member variable
+    private lateinit var TxtMaxTimer: TextView
+    private lateinit var goalProgressBar: ProgressBar  // Declare goalProgressBar here
+    private lateinit var database: DatabaseReference
+
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -73,6 +89,17 @@ class HomeFragment : Fragment() {
                 .commit()
         }
 
+        //--------- For the Stats Report ------------------------------------
+        // Find the "View Report" button
+        val viewReportButton: Button = root.findViewById(R.id.btnViewReport)
+
+        // Set an OnClickListener on the "View Report" button
+        viewReportButton.setOnClickListener {
+            findNavController().navigate(R.id.navigation_Report)
+        }
+        //--------- For the Stats Report ------------------------------------
+
+        //------------------ Initialising Variables ----------------------------
         helloText = root.findViewById(R.id.textView2)
         dateText = root.findViewById(R.id.textView3)
         numberOfCategoriesTextView = root.findViewById(R.id.number_of_categories)
@@ -80,7 +107,7 @@ class HomeFragment : Fragment() {
         completedTasksTextView = root.findViewById(R.id.completed_tasks)
         totalHoursTextView = root.findViewById(R.id.total_hours_spent_on_task)
 
-
+        //------------------ Initialising Variables ----------------------------
 
         // Fetch data from Firebase and update the TextViews
         fetchCategoryCount()
@@ -100,7 +127,8 @@ class HomeFragment : Fragment() {
             val intent = Intent(requireActivity(), AddTaskActivity::class.java)
             startActivity(intent)
         }
-// Initialize the spinner
+
+        // Initialize the spinner
         spinner = root.findViewById(R.id.dashboard_spinner)
 
         // Define the items to be displayed in the spinner
@@ -144,8 +172,6 @@ class HomeFragment : Fragment() {
             }
         }
 
-
-        val parentLayout = root.findViewById<LinearLayout>(R.id.task_linear_layout)
         showAllTasksRadioButton = root.findViewById(R.id.show_all_tasks)
         showTasksInProgressRadioButton = root.findViewById(R.id.show_tasks_in_progress)
         showCompletedTasksRadioButton = root.findViewById(R.id.show_completed_tasks)
@@ -200,14 +226,134 @@ class HomeFragment : Fragment() {
 
             }
         }
-
-
         // Fetch all tasks by default
         fetchAllTasks()
 
+        //----------------------------- Daily Goal Timer ----------------------------------------//
+        // Initialize TxtMinTimer
+        TxtMinTimer = root.findViewById(R.id.TxtMinTimer)
+        // Initialize TxtMaxTimer
+        TxtMaxTimer = root.findViewById(R.id.TxtMaxTimer)
+        // Initialize your progress bar here
+        goalProgressBar = root.findViewById(R.id.goalProgressBar)
+
+        //database = Firebase.database.reference
+
+        // Initialize sharedPreferences
+        setupCountDownTimers()
+        //---------------------------------------------------------------------------------------//
+
         return root
     }
+    private fun setupCountDownTimers() {
+        FirebaseHelper.getCurrentMinHours { min ->
+            FirebaseHelper.getCurrentMaxHours { max ->
+                if (min == null && max == null) {
+                    FirebaseHelper.getMinHoursDouble { min ->
+                        min?.let {
+                            val minHours = it
+                            val totalSeconds = (minHours * 60 * 60).toInt()
 
+                            val hoursValue = totalSeconds / 3600
+                            val minutesValue = (totalSeconds % 3600) / 60
+                            val secondsValue = totalSeconds % 60
+
+                            val minMillis = hoursValue + (minutesValue.toDouble() / 60) + (secondsValue.toDouble() / 3600)
+                            FirebaseHelper.saveCurrentMinHours(minMillis) { success ->
+                                if (success) {
+                                    FirebaseHelper.getMaxHoursDouble { max ->
+                                        max?.let {
+                                            val maxHours = it
+                                            val totalSeconds = (maxHours * 60 * 60).toInt()
+
+                                            val hoursValue = totalSeconds / 3600
+                                            val minutesValue = (totalSeconds % 3600) / 60
+                                            val secondsValue = totalSeconds % 60
+
+                                            val maxMillis = hoursValue + (minutesValue.toDouble() / 60) + (secondsValue.toDouble() / 3600)
+                                            FirebaseHelper.saveCurrentMaxHours(maxMillis) { success ->
+                                                if (success) {
+                                                    // Start countdown timers with fetched values
+                                                    startMinCountDownTimer(minMillis, maxMillis)
+                                                    startMaxCountDownTimer(minMillis, maxMillis)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    min?.let {
+                        val minHours = it
+                        max?.let {
+                            val maxHours = it
+                            startMinCountDownTimer(minHours, maxHours)
+                            startMaxCountDownTimer(minHours, maxHours)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun startMinCountDownTimer(minHours: Double, maxHours: Double) {
+        val remainingMillis = (minHours * 60 * 60 * 1000).toLong()
+
+        minCountDownTimer = object : CountDownTimer(remainingMillis, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                val timeLeftString = formatTime(millisUntilFinished)
+                TxtMinTimer.text = timeLeftString
+                val currentMinHours = millisUntilFinished.toDouble() / (1000 * 60 * 60)
+                FirebaseHelper.saveCurrentMinHours(currentMinHours) { }
+
+                updateProgressBar(minHours, maxHours, millisUntilFinished)
+            }
+
+            override fun onFinish() {
+                TxtMinTimer.text = "Time's up!"
+                Toast.makeText(requireContext(), "Minimum time reached!", Toast.LENGTH_SHORT).show()
+                updateProgressBar(minHours, maxHours, 0L)
+            }
+        }
+        minCountDownTimer.start()
+    }
+
+    // Function to start the countdown timer for maximum hours
+    private fun startMaxCountDownTimer(minHours: Double, maxHours: Double) {
+        val remainingMillis = (maxHours * 60 * 60 * 1000).toLong()
+
+        maxCountDownTimer = object : CountDownTimer(remainingMillis, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                val timeLeftString = formatTime(millisUntilFinished)
+                TxtMaxTimer.text = timeLeftString
+                val currentMaxHours = millisUntilFinished.toDouble() / (1000 * 60 * 60)
+                FirebaseHelper.saveCurrentMaxHours(currentMaxHours) { }
+                updateProgressBar(minHours, maxHours, millisUntilFinished)
+            }
+
+            override fun onFinish() {
+                TxtMaxTimer.text = "Time's up!"
+                Toast.makeText(requireContext(), "Maximum time reached!", Toast.LENGTH_SHORT).show()
+                updateProgressBar(minHours, maxHours, 0L)
+            }
+        }
+        maxCountDownTimer.start()
+    }
+
+    private fun formatTime(millisUntilFinished: Long): String {
+        val hours = millisUntilFinished / (1000 * 60 * 60)
+        val minutes = (millisUntilFinished % (1000 * 60 * 60)) / (1000 * 60)
+        val seconds = (millisUntilFinished % (1000 * 60)) / 1000
+        return String.format("%02d:%02d:%02d", hours, minutes, seconds)
+    }
+
+    private fun updateProgressBar(minHours: Double, maxHours: Double, millisUntilFinished: Long) {
+        val totalMillis = ((maxHours - minHours) * 60 * 60 * 1000).toLong()
+        val progress = ((totalMillis - millisUntilFinished).toDouble() / totalMillis * 100).toInt()
+        goalProgressBar.progress = progress
+    }
 
     private fun filterTasksForToday(tasks: List<Task>): List<Task> {
         val currentDate = Worker.getCurrentDateInCorrectFormat()
@@ -242,9 +388,6 @@ class HomeFragment : Fragment() {
         }
     }
 
-
-
-
     private fun isDateInRange(dateToCheck: String, startDate: String, endDate: String): Boolean {
         val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         try {
@@ -257,9 +400,6 @@ class HomeFragment : Fragment() {
         }
         return false
     }
-
-
-
 
     private fun fetchAllTasks() {
         FirebaseHelper.getTasks { tasks ->
@@ -304,7 +444,6 @@ class HomeFragment : Fragment() {
         }
     }
 
-
     private fun fetchTasksInProgress() {
         FirebaseHelper.getTasks { tasks ->
             val currentMonth = Calendar.getInstance().get(Calendar.MONTH) + 1
@@ -330,7 +469,6 @@ class HomeFragment : Fragment() {
             displayTasks(completedTasks)
         }
     }
-
 
     private fun displayTasks(tasks: List<Task>) {
         val parentLayout = binding.taskLinearLayout
@@ -428,8 +566,6 @@ class HomeFragment : Fragment() {
         blockLayout.addView(dateTextView)
     }
 
-
-
     private fun convertDpToPx(dp: Int): Int {
         return TypedValue.applyDimension(
             TypedValue.COMPLEX_UNIT_DIP,
@@ -440,6 +576,12 @@ class HomeFragment : Fragment() {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null
+        // Stop countdown timers to avoid memory leaks
+        if (::minCountDownTimer.isInitialized) {
+            minCountDownTimer.cancel()
+        }
+        if (::maxCountDownTimer.isInitialized) {
+            maxCountDownTimer.cancel()
+        }
     }
 }

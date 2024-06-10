@@ -46,7 +46,7 @@
                     android:id="@+id/textView3"
                     android:layout_width="0dp"
                     android:layout_height="40dp"
-                    android:layout_marginStart="25dp"
+                    android:layout_marginStart="16dp"
                     android:layout_marginEnd="50dp"
                     android:layout_marginBottom="2dp"
                     android:fontFamily="@font/poppins"
@@ -66,8 +66,8 @@
                     android:layout_height="45dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="30dp"
-                    android:backgroundTint="@color/TxtPrimaryDark"
                     android:background="@drawable/ic_notifications_black_24dp"
+                    android:backgroundTint="@color/TxtPrimaryDark"
                     android:contentDescription="notification bell"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -79,39 +79,140 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/minGoalCountDownTxtView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/min_daily_goal_countdown" />
+
+
+                <TextView
+                    android:id="@+id/TxtMinTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:fontFamily="@font/rubik_medium"
+                    android:text="@string/activity_timer"
+                    android:textColor="@color/TxtPrimaryDark"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/maxGoalCountDownTxtView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/max_daily_goal_countdown" />
+
+                <TextView
+                    android:id="@+id/TxtMaxTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:fontFamily="@font/rubik_medium"
+                    android:text="@string/activity_timer"
+                    android:textColor="@color/TxtPrimaryDark"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/textView7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:layout_marginEnd="20dp"
+                    android:textColor="@color/TxtPrimaryDark"
+                    android:fontFamily="@font/poppins_medium"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="1dp"
+                    android:text="Progress bar from min to max goals:" />
+
+                <ProgressBar
+                    android:id="@+id/goalProgressBar"
+                    style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginRight="20dp"
+                    android:layout_marginBottom="8dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/dailygoals_progressbar_bg" />
+
+            </LinearLayout>
+
+            <!-- ___________________ View Report Temporary Btn ______________________  -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/btnViewReport"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_margin="10dp"
+                    android:backgroundTint="@color/TxtPrimaryDark"
+                    android:text="View Report" />
+
+
+            </LinearLayout>
+            <!-- ___________________________________________________________________  -->
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="37dp"
                 android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/textView5"
-                    android:layout_width="150dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="25dp"
+                    android:layout_marginLeft="35dp"
+                    android:layout_marginRight="50dp"
                     android:layout_weight="1"
                     android:importantForAccessibility="5"
-                    android:text="Summary"
-                    android:textColor="@color/black"
-                    android:textSize="16sp" />
+                    android:text="Summaray" />
 
-                <RelativeLayout
-                    android:id="@+id/category_frame"
-                    android:layout_width="268dp"
-                    android:layout_height="25dp"
-                    android:layout_marginLeft="15dp"
-                    android:layout_marginRight="25dp"
-                    android:background="@drawable/task_name_frame">
+                <Spinner
+                    android:id="@+id/dashboard_spinner"
+                    android:layout_width="150dp"
+                    android:layout_height="35dp"
+                    android:layout_marginBottom="338dp"
+                    android:spinnerMode="dropdown"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
 
-                    <Spinner
-                        android:id="@+id/dashboard_spinner"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:textColor="@color/black"
-                        android:textSize="16sp"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent" />
-                </RelativeLayout>
+                    />
+
             </LinearLayout>
-
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -131,7 +232,7 @@
                     android:text="Total hours spent on tasks today"
                     android:textAlignment="center"
                     android:textColor="#6B664A"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/textView8"
                     app:layout_constraintHorizontal_bias="0.0"
@@ -145,7 +246,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="52dp"
                     android:layout_marginBottom="16dp"
-                    android:text="0"
+                    android:text="5"
                     android:textAlignment="center"
                     android:textColor="#233F22"
                     android:textSize="20sp"
@@ -168,7 +269,7 @@
                     android:text="Amount of categories"
                     android:textAlignment="center"
                     android:textColor="#6B664A"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/textView10"
                     app:layout_constraintStart_toEndOf="@+id/textView4"
@@ -179,7 +280,7 @@
                     android:id="@+id/number_of_categories"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="0"
+                    android:text="3"
                     android:textAlignment="center"
                     android:textColor="#233F22"
                     android:textSize="20sp"
@@ -204,7 +305,7 @@
                     android:text="Total number of tasks"
                     android:textAlignment="center"
                     android:textColor="#6B664A"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toStartOf="@+id/textView12"
                     app:layout_constraintStart_toEndOf="@+id/textView8"
@@ -215,7 +316,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="0"
+                    android:text="21"
                     android:textAlignment="center"
                     android:textColor="#233F22"
                     android:textSize="20sp"
@@ -239,7 +340,7 @@
                     android:text="Completed tasks"
                     android:textAlignment="center"
                     android:textColor="#6B664A"
-                    android:textSize="10sp"
+                    android:textSize="11sp"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@+id/textView10"
@@ -251,7 +352,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins"
-                    android:text="0"
+                    android:text="31"
                     android:textAlignment="center"
                     android:textColor="#233F22"
                     android:textSize="20sp"
@@ -274,7 +375,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
                     android:fontFamily="@font/poppins_semibold"
-                    android:text="List of Tasks:        "
+                    android:text="Todays Tasks:"
                     android:textColor="#233F22"
                     android:textSize="20sp"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -290,7 +391,6 @@
                     android:fontFamily="@font/poppins_semibold"
                     android:text="New task"
                     android:textColor="#6B664A"
-                    android:textSize="12sp"
                     app:icon="@drawable/circle_plus_solid"
                     app:iconTint="#2C502B"
                     app:layout_constraintBottom_toBottomOf="parent"
@@ -319,27 +419,33 @@
 
                 <RadioButton
                     android:id="@+id/show_all_tasks"
-                    android:layout_width="115dp"
+                    android:layout_width="125dp"
                     android:layout_height="wrap_content"
                     android:background="@drawable/roundedstyle"
                     android:backgroundTint="@color/TxtPrimaryDark"
                     android:text="All tasks"
+                    android:button="@null"
+                    android:textAlignment="center"
                     android:textColor="@color/white" />
 
                 <RadioButton
                     android:id="@+id/show_tasks_in_progress"
-                    android:layout_width="115dp"
+                    android:layout_width="125dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
+                    android:button="@null"
+                    android:textAlignment="center"
                     android:background="@drawable/roundedstyle"
 
                     android:text="In Progress" />
 
                 <RadioButton
                     android:id="@+id/show_completed_tasks"
-                    android:layout_width="115dp"
+                    android:layout_width="125dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
+                    android:button="@null"
+                    android:textAlignment="center"
                     android:background="@drawable/roundedstyle"
                     android:text="Completed" />
             </RadioGroup>

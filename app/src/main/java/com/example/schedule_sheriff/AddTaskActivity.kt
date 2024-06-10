@@ -18,7 +18,6 @@ import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.DatePicker
 import android.widget.EditText
-import android.widget.ImageButton
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.TimePicker
@@ -39,6 +38,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.time.LocalDateTime
 import java.util.Calendar
+import java.util.concurrent.ExecutorService
 
 class AddTaskActivity : AppCompatActivity() {
     private lateinit var deadline: String
@@ -52,11 +52,13 @@ class AddTaskActivity : AppCompatActivity() {
     private lateinit var startTimeEditText: Button
     private lateinit var endTimeEditText: Button
     private lateinit var createNewButton: Button
-    private lateinit var photoFab: ImageButton
+    private lateinit var photoFab: Button
 
 
     private lateinit var cameraProviderFuture: ListenableFuture<ProcessCameraProvider>
     private lateinit var cameraSelector: CameraSelector
+    private var imageCapture: ImageCapture? = null
+    private lateinit var imgCaptureExecutor: ExecutorService
 
     // Request code for image pick
     private val IMAGE_PICK_CODE = 1002
@@ -73,7 +75,6 @@ class AddTaskActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_task)
-
         // calling the action bar
         var actionBar = getSupportActionBar()
 
@@ -135,7 +136,7 @@ class AddTaskActivity : AppCompatActivity() {
         }
 
         // Getting Image from user
-        val btnAddPicture = findViewById<ImageButton>(R.id.BtnAddPicture)
+        val btnAddPicture = findViewById<Button>(R.id.BtnAddPicture)
         pictureMeta = findViewById<Button>(R.id.picture_meta)
 
         btnAddPicture.setOnClickListener {
@@ -485,7 +486,6 @@ private val WRITE_EXTERNAL_STORAGE_PERMISSION_REQUEST_CODE = 1005
             "task_deadline" to deadline,
             "task_start_time" to startTime,
             "task_end_time" to endTime,
-            "task_category" to category,
             "task_image_url" to imageUrl as Any
         ).toMap()
 
@@ -495,15 +495,7 @@ private val WRITE_EXTERNAL_STORAGE_PERMISSION_REQUEST_CODE = 1005
             if (success) {
                 // Task saved successfully
                 Toast.makeText(this, "Task created successfully", Toast.LENGTH_SHORT).show()
-                taskNameEditText.text.clear()
-                taskDescEditText.text.clear()
-                deadlineEditText.text = ""
-                startTimeEditText.text = ""
-                endTimeEditText.text = ""
-
                 finish()
-                supportFragmentManager.popBackStack()
-
             } else {
                 // Failed to save task
                 Toast.makeText(this, "Failed to create task", Toast.LENGTH_SHORT).show()

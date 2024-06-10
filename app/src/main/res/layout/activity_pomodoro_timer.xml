@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_Timer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background_sunset"
+    android:orientation="vertical"
+    tools:context=".TimerActivity">
+
+
+    <TextView
+        android:id="@+id/TxtCategoryTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_bold"
+        android:text="Website Revamp"
+        android:textAlignment="center"
+        android:textColor="@color/TxtPrimaryDark"
+        android:textSize="25sp" />
+
+
+    <TextView
+        android:id="@+id/TxtTaskTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:text="Homepage Redesign"
+        android:textAlignment="center"
+        android:textColor="@color/TxtPrimaryDark"
+        android:textSize="18sp" />
+
+
+    <ScrollView
+        android:id="@+id/scrollView2"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1"
+        android:background="@drawable/roundedstyle"
+        android:backgroundTint="@color/light_green_7">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/roundedstyle"
+                android:backgroundTint="@color/white"
+                android:orientation="horizontal"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp">
+
+                <RadioGroup
+                    android:id="@+id/TimersRadioGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                <RadioButton
+                    android:id="@+id/RegTimerRadioBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_weight="1"
+                    android:text="Regular"
+                    android:textColor="@color/black"
+                    android:textAlignment="center"
+                    android:button="@null"
+                    android:background="@drawable/bg_radio_button"
+                    />
+
+                <RadioButton
+                    android:id="@+id/PomodoroRadioBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_radio_button"
+                    android:button="@null"
+                    android:checked="true"
+                    android:text="Pomodoro"
+                    android:textAlignment="center"
+                    android:textColor="@color/white"
+                    android:layout_marginRight="10dp"
+                    />
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                >
+
+                <Button
+                    android:id="@+id/PomodoroTimerBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/pomodoro_green"
+                    android:textColor="@color/white"
+                    android:text="Pomodoro Timer"
+                    android:textSize="12sp"
+                    android:enabled="false"
+                    />
+
+                <Button
+                    android:id="@+id/ShortBreakBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:backgroundTint="@color/pomodoro_green"
+                    android:textColor="@color/white"
+                    android:layout_weight="1"
+                    android:text="Short Break"
+                    android:textSize="12sp"
+                    android:enabled="false"
+                    />
+
+                <Button
+                    android:id="@+id/LongBreakBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/pomodoro_green"
+                    android:textColor="@color/white"
+                    android:text="Long Break"
+                    android:textSize="12sp"
+                    android:enabled="false"
+                    />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/timerTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/inter_bold"
+                        android:text="Timer"
+                        android:textAlignment="textStart"
+                        android:textColor="@color/TxtPrimaryDark"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/smallSessionCountTxtView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/inter_extrabold"
+                        android:textColor="@color/TxtPrimaryDark"
+                        android:text="1/4"
+                        android:textAlignment="textEnd"
+                        android:textSize="20sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/sm_timer_rectangle"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/pomodoroTimer"
+                    android:layout_width="250dp"
+                    android:layout_height="250dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginRight="10dp"
+
+                    android:layout_gravity="center"
+                    app:layout_constraintHorizontal_bias="0.496"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.308">
+
+                    <ProgressBar
+                        android:id="@+id/progressBar"
+                        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/gray_progressbar_bg"
+                        android:indeterminate="false"
+                        android:indeterminateDrawable="@android:drawable/progress_indeterminate_horizontal"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/green_progressbar_background"
+                        android:rotation="270" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/pomodoroTxtTimer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/rubik_bold"
+                            android:text="00:00"
+                            android:textColor="@color/TxtPrimaryDark"
+                            android:textSize="40sp" />
+
+                        <TextView
+                            android:id="@+id/sessionCountTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/rubik_medium"
+                            android:text="1 out of 4 sessions"
+                            android:textColor="@color/TxtPrimaryDark"
+                            android:textSize="15sp" />
+
+                    </LinearLayout>
+
+
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="5dp">
+
+                    <Button
+                        android:id="@+id/startBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:backgroundTint="@color/timer_buttons_tint"
+                        android:text="Start"
+                        android:layout_weight="1"
+                        android:textColor="@color/TxtPrimaryDark" />
+
+                    <Button
+                        android:id="@+id/pauseBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="10dp"
+                        android:backgroundTint="@color/timer_buttons_tint"
+                        android:layout_weight="1"
+                        android:text="Pause"
+                        android:textColor="@color/TxtPrimaryDark" />
+
+                    <Button
+                        android:id="@+id/skipBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Skip"
+                        android:textColor="#FFFEF7"
+                        android:backgroundTint="@color/TxtPrimaryDark"
+                        android:layout_marginEnd="10dp"
+                        />
+
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/roundedstyle"
+                android:backgroundTint="@color/pomodoro_green"
+                android:orientation="vertical"
+                android:padding="5dp">
+                <!-- Time -->
+                <LinearLayout
+                    android:layout_width="200dp"
+                    android:layout_height="30dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:text="It is now: "
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <TextClock
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/OffWhite"
+                        android:textSize="20sp" />
+                </LinearLayout>
+                <!-- Time Left -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:text="You have until:"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/TxtDeadline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:text="8hrs"
+                        android:textColor="@color/white"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="10dp"
+                android:background="@drawable/sm_timer_rectangle"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <TextView
+                    android:id="@+id/textView34"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textColor="@color/TxtPrimaryDark"
+                    android:text="Description:" />
+
+                <TextView
+                    android:id="@+id/TxtDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
+                    android:text="Redesign the homepage of our website to improve user engagement and align with our updated branding guidelines. Focus on creating an intuitive user interface with enhanced visual appeal." />
+
+            </LinearLayout>
+
+            <TextView
+                style="@style/TxtCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="20dp"
+                android:text="Picture:"
+                android:textColor="@color/TxtPrimaryDark" />
+
+            <ImageView
+                android:id="@+id/ImgTaskPic"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:scaleType="fitXY" />
+
+            <TextView
+                style="@style/TxtCategory"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="20dp"
+                android:text=""
+                android:textColor="@color/TxtPrimaryDark" />
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

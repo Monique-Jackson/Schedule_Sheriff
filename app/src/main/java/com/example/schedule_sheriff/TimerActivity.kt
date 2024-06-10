@@ -121,7 +121,7 @@ class TimerActivity : AppCompatActivity() {
                     val currentTime = Date().time
                     val elapsedTime = currentTime - startTime.time
                     taskTime = elapsedTime.toDouble() / (1000 * 60 * 60) // Convert milliseconds to hours
-                    CalculateTotalHrs(taskTime)
+
                     runOnUiThread {
                         binding.TxtTimer.text = FormatTime(elapsedTime)
                     }
@@ -129,29 +129,19 @@ class TimerActivity : AppCompatActivity() {
             }
         }
     }
-    //Calculates total hours
-    private fun CalculateTotalHrs(hrs:Double){
-        //getTotalHrs
-        FirebaseHelper.getTotalHours { totalHours ->
 
-            if (totalHours !=null){
-                val newTotalHrs = hrs + totalHours
-                saveTotalHours(newTotalHrs)
-
-            }
-        }
-
-    }
-    //Saves new total hours
-    fun saveTotalHours(totalHours: Double) {
-        FirebaseHelper.saveTotalHours(totalHours) { success ->
+    private fun SaveHrs(hrs: Double) {
+        FirebaseHelper.saveWorkedHoursWithDate(hrs) { success ->
             if (success) {
-                // Total hours saved successfully
+                // Handle success case
+                println("Worked hours saved successfully")
             } else {
-                // Failed to save total hours
+                // Handle failure case
+                println("Failed to save worked hours")
             }
         }
     }
+
 
 
     private fun loadImage(imageUri: String?) {
@@ -167,6 +157,8 @@ class TimerActivity : AppCompatActivity() {
 
     }
 
+
+
     //Reset and save the timer data
     private fun resetAction() {
         // Parse the text from TxtTimer into milliseconds
@@ -177,8 +169,12 @@ class TimerActivity : AppCompatActivity() {
         val totalHours = timeInMillis.toDouble() / (1000 * 60 * 60)
 
         // Save total hours to Firebase
-        saveTotalHours(totalHours)
+        SaveHrs(totalHours)
+        FirebaseHelper.saveTotalHours { success ->
+            if (success) {
 
+            } else { }
+        }
         // Reset timer and UI
         timerHelper.setStopTime(null)
         timerHelper.setStartTime(null)

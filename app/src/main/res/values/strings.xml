@@ -77,7 +77,6 @@
     </string>
 
 
-
     <string name="picture">
         Picture
     </string>
@@ -148,11 +147,13 @@
     <string name="save">Save</string>
     <string name="activity_timer">00:00:00</string>
     <string-array name="avatar_names">
-            <item>Mushroom Mike</item>
-            <item>Hungry Henry</item>
+        <item>Mushroom Mike</item>
+        <item>Hungry Henry</item>
         <item>Sally the Seal</item>
         <item>Love Holster</item>
         <item>Mushroom Gal</item>
     </string-array>
     <string name="notifications_title">Notifications</string>
+    <string name="min_daily_goal_countdown">Min Daily Goal Countdown:</string>
+    <string name="max_daily_goal_countdown">Max Daily Goal Countdown:</string>
 </resources>

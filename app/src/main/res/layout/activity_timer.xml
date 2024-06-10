@@ -65,23 +65,39 @@
                 android:paddingTop="5dp"
                 android:paddingBottom="5dp">
 
-                <RadioButton
-                    android:id="@+id/radioButton2"
-                    android:layout_width="wrap_content"
+                <RadioGroup
+                    android:id="@+id/TimersRadioGroup"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginLeft="30dp"
-                    android:layout_marginRight="20dp"
-                    android:textColor="@color/black"
-                    android:checked="true"
-                    android:text="Regular Timer" />
+                    android:orientation="horizontal">
 
-                <RadioButton
-                    android:id="@+id/radioButton3"
-                    android:textColor="@color/black"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Pomodoro" />
+                    <RadioButton
+                        android:id="@+id/radioButton2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:layout_weight="1"
+                        android:text="Regular"
+                        android:checked="true"
+                        android:textColor="@color/white"
+                        android:textAlignment="center"
+                        android:button="@null"
+                        android:background="@drawable/bg_radio_button"
+                        />
 
+                    <RadioButton
+                        android:id="@+id/radioButton3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_radio_button"
+                        android:button="@null"
+                        android:text="Pomodoro"
+                        android:textAlignment="center"
+                        android:textColor="@color/black"
+                        android:layout_marginRight="10dp"
+                        />
+                </RadioGroup>
             </LinearLayout>
 
             <LinearLayout

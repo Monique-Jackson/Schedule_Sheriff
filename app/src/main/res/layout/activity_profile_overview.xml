@@ -2,7 +2,6 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/profile_overview"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -94,6 +93,18 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/textView23" />
 
+                <Button
+                    android:id="@+id/BtnTrophyPath"
+                    android:layout_width="200dp"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="10dp"
+                    android:text="View Trophy Path"
+                    android:backgroundTint="@color/TxtPrimaryDark"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/seekBar"/>
+
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -163,7 +174,7 @@
                     android:textColor="@color/dark_blue"
                     android:textSize="14sp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/seekBar" />
+                    app:layout_constraintTop_toBottomOf="@+id/BtnTrophyPath" />
 
                 <LinearLayout
                     android:id="@+id/linearLayout2"
@@ -201,8 +212,7 @@
                             android:background="@drawable/textbox"
                             android:ems="10"
                             android:hint="@string/minimum_hours"
-                            android:inputType="number"
-                            android:paddingStart="10dp"
+                            android:inputType="numberDecimal"  android:paddingStart="10dp"
                             android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
                     </LinearLayout>
@@ -234,42 +244,16 @@
                             android:background="@drawable/textbox"
                             android:ems="10"
                             android:hint="@string/maximum_hours"
-                            android:inputType="number"
                             android:paddingStart="10dp"
+                            android:inputType="numberDecimal"
                             android:textAppearance="@style/TextAppearance.AppCompat.Large" />
 
                     </LinearLayout>
 
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/textView27"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="32dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_weight="1"
 
-                    android:fontFamily="@font/poppins_semibold"
-                    android:text="@string/edit_profile_name"
-                    android:textColor="@color/dark_blue"
-                    android:textSize="14sp"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/linearLayout2" />
 
-                <EditText
-                    android:id="@+id/profileNameEditText"
-                    android:layout_width="330dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="32dp"
-                    android:background="@drawable/textbox"
-                    android:ems="10"
-                    android:hint="@string/username"
-                    android:inputType="text"
-                    android:paddingStart="5dp"
-                    android:text=""
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/textView27" />
 
                 <TextView
                     android:id="@+id/textView37"
@@ -282,7 +266,7 @@
                     android:textColor="@color/dark_blue"
                     android:textSize="14sp"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/profileNameEditText" />
+                    app:layout_constraintTop_toBottomOf="@+id/linearLayout2"  />
 
                 <Spinner
                     android:id="@+id/profileAvatarSpinner"

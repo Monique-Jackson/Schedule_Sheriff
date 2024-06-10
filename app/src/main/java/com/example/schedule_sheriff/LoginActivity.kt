@@ -5,19 +5,20 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.ValueEventListener
 import java.security.MessageDigest
 
-//This is a test. Lord be with us.
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var usernameEditText: EditText
     private lateinit var passwordEditText: EditText
     private lateinit var loginButton: Button
-    private  lateinit var signUpBtn:Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,13 +28,6 @@ class LoginActivity : AppCompatActivity() {
         usernameEditText = findViewById(R.id.username)
         passwordEditText = findViewById(R.id.password)
         loginButton = findViewById(R.id.button)
-        signUpBtn = findViewById(R.id.btnSignUp)
-
-        //Click Listener for sign Up
-        signUpBtn.setOnClickListener{
-            val intent = Intent(this, SignUpActivity::class.java)
-            startActivity(intent)
-        }
 
         // Set click listener for login button
         loginButton.setOnClickListener {
@@ -54,15 +48,16 @@ class LoginActivity : AppCompatActivity() {
                             // Check if the hashed passwords match
                             if (hashedPassword == enteredHashedPassword) {
                                 // Passwords match, login successful
-                                val userId = username
-                                FirebaseHelper.setCurrentUser(userId)
-
                                 Toast.makeText(
                                     this@LoginActivity,
                                     "Login successful",
                                     Toast.LENGTH_SHORT
                                 ).show()
+                                FirebaseHelper.saveTotalHours { success ->
+                                    if (success) {
 
+                                    } else { }
+                                }
                                 navigateToMainActivity()// Redirect to Dashboard
                                 finish() // Close registration activity
                             } else {

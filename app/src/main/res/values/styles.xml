@@ -10,7 +10,7 @@
     </style>
     <style name="password">
         <item name="android:textSize">20sp</item>
-        <item name="android:textColor">#E69B84</item>
+        <item name="android:textColor">#FFFEF7</item>
     </style>
     <style name="NoAccount_Style">
         <item name="android:textSize">12sp</item>

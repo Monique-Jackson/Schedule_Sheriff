@@ -67,11 +67,6 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         populateSpinners()
-        // Set OnClickListener for the button with ID @id/saveButton
-        val saveButton = view.findViewById<Button>(R.id.profileOverviewButton)
-        saveButton.setOnClickListener {
-            openProfileOverviewActivity()
-        }
 
     }
     //Populates the spinners with options
@@ -127,12 +122,6 @@ class SettingsFragment : Fragment() {
         binding.DropNotifySound.adapter = notifySoundAdapter
     }
 
-
-    private fun openProfileOverviewActivity() {
-        //  Navigate to the profile overview activity here
-        val intent = Intent(context, ProfileOverviewActivity::class.java)
-        startActivity(intent)
-    }
 
     companion object {
         /**

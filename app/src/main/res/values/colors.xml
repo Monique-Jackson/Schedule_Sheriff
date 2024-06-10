@@ -27,4 +27,7 @@
     <color name="dark_yellow_10">#734B13</color>
     <color name="darkest_blue_13">#16697A</color>
     <color name="light_yellow_900">#6B664A</color>
+    <color name="blue">#5E17EB</color>
+    <color name="timer_buttons_tint">#FFFEF7</color>
+    <color name="pomodoro_green">#376435</color>
 </resources>

@@ -58,8 +58,7 @@
                 android:paddingLeft="10dp"
                 android:paddingTop="10dp"
                 android:hint="@string/username"
-                android:textColor="#FFFEF7"
-                android:textAppearance="@style/password" />
+                android:textAppearance="@style/username" />
         </RelativeLayout>
 
         <RelativeLayout
@@ -77,8 +76,7 @@
                 android:layout_gravity="center|top"
                 android:paddingLeft="10dp"
                 android:paddingTop="10dp"
-                android:hint="Password"
-                android:inputType="textPassword"
+                android:hint="password"
                 android:textAppearance="@style/password"
                 android:textColor="#FFFEF7"
                 android:textSize="20sp" />
@@ -88,36 +86,18 @@
 
         <Button
             android:id="@+id/button"
-            android:layout_width="157dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginLeft="135dp"
+            android:layout_marginLeft="115dp"
             android:layout_marginTop="20dp"
-            android:backgroundTint="#5F2B00"
+            android:background="@drawable/ui_button_login"
             android:text="@string/btnLogin"
             android:textAppearance="@style/btnStyle"
-            android:textColor="@color/SandyWhite"
-            android:textSize="20sp" />
-
-        <TextView
-            android:id="@+id/noAccount"
-            android:layout_width="241dp"
-            android:layout_height="36dp"
-            android:layout_marginLeft="110dp"
-            android:gravity="top"
-            android:text="Don't have an account?"
-            android:textAppearance="@style/password" />
-
-        <Button
-            android:id="@+id/btnSignUp"
-            android:layout_width="120dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="155dp"
-            android:text="Sign Up"
-            android:layout_marginBottom="40dp"
-            android:background="@android:color/transparent"
-            android:textAppearance="@style/password" />
+            android:textSize="20sp"/>
         <!--AS isn't listening to colour-->
 
-
+        <!--"No account" thingy needs to be added-->
+        <!-- Apparently there's a limited on how much can fit on a screen???-->
+        <!-- Unless scrollable...???-->
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
