@@ -1,10 +1,13 @@
 package com.example.schedule_sheriff
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.ImageView
 import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.example.schedule_sheriff.databinding.ActivityTimerBinding
@@ -62,7 +65,7 @@ class TimerActivity : AppCompatActivity() {
         TxtDescription = findViewById(R.id.TxtDescription)
         TxtDeadline = findViewById(R.id.TxtDeadline)
 
-        val regularTimerRadioButton = findViewById<RadioButton>(R.id.radioButton2)
+        /*        val regularTimerRadioButton = findViewById<RadioButton>(R.id.radioButton2)
         val pomodoroRadioButton = findViewById<RadioButton>(R.id.radioButton3)
 
         regularTimerRadioButton.isChecked = true
@@ -79,7 +82,7 @@ class TimerActivity : AppCompatActivity() {
                 pomodoroRadioButton.isChecked = true
                 regularTimerRadioButton.isChecked = false
             }
-        }
+        }*/
 
 
         //--------------------------------------------------------------------
@@ -101,6 +104,40 @@ class TimerActivity : AppCompatActivity() {
                 }
             }
         }
+
+        //--------------Radio Buttons------------------------------------------
+        var isActivityStarted = false
+
+        val radioGroup = findViewById<RadioGroup>(R.id.TimersRadioGroup)
+
+        radioGroup.setOnCheckedChangeListener { group, checkedId ->
+            when (checkedId) {
+                R.id.radioButton2 -> {
+                    // Already in the Regular Timer Activity, nothing to do here.
+                    // You can reset the flag if needed
+                    isActivityStarted = false
+                }
+
+                R.id.radioButton3 -> {
+                    // Check if the activity is not already started
+                    if (!isActivityStarted) {
+                        // Launch the PomodoroTimerActivity
+
+                        val pomodoroIntent = Intent(this, PomodoroTimerActivity::class.java)
+                        pomodoroIntent.putExtra("title", taskName)
+                        pomodoroIntent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                        startActivity(pomodoroIntent)
+                        // Set the flag to true indicating the activity is started
+                        isActivityStarted = true
+                    } else {
+                        // If the activity is already started, you can display a message or handle it in any other way
+                        Toast.makeText(this, " Timer Activity is already running", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+            //--------------Radio Buttons------------------------------------------
+        }
+
     }
 
     //For the back button
@@ -110,9 +147,11 @@ class TimerActivity : AppCompatActivity() {
                 finish()
                 true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
+
     private inner class TimeTask : TimerTask() {
         override fun run() {
             if (timerHelper.timerCounting()) {
@@ -129,7 +168,9 @@ class TimerActivity : AppCompatActivity() {
             }
         }
     }
+    //Calculates total hours
 
+    //Saves new total hours
     private fun SaveHrs(hrs: Double) {
         FirebaseHelper.saveWorkedHoursWithDate(hrs) { success ->
             if (success) {
@@ -141,7 +182,6 @@ class TimerActivity : AppCompatActivity() {
             }
         }
     }
-
 
 
     private fun loadImage(imageUri: String?) {
@@ -156,8 +196,6 @@ class TimerActivity : AppCompatActivity() {
         }
 
     }
-
-
 
     //Reset and save the timer data
     private fun resetAction() {
@@ -175,6 +213,7 @@ class TimerActivity : AppCompatActivity() {
 
             } else { }
         }
+        SaveTrophies(timeInMillis)
         // Reset timer and UI
         timerHelper.setStopTime(null)
         timerHelper.setStartTime(null)
@@ -191,42 +230,32 @@ class TimerActivity : AppCompatActivity() {
     }
 
 
-    private fun stopTimer()
-    {
+    private fun stopTimer() {
         timerHelper.setTimerCounting(false)
         binding.BtnPlay.text = "Start Timer"
     }
 
-    private fun startTimer()
-    {
+    private fun startTimer() {
         timerHelper.setTimerCounting(true)
         binding.BtnPlay.text = "Stop Timer"
     }
 
-    private fun startStopAction()
-    {
-        if(timerHelper.timerCounting())
-        {
+    private fun startStopAction() {
+        if (timerHelper.timerCounting()) {
             timerHelper.setStopTime(Date())
             stopTimer()
-        }
-        else
-        {
-            if(timerHelper.stopTime() != null)
-            {
+        } else {
+            if (timerHelper.stopTime() != null) {
                 timerHelper.setStartTime(calcRestartTime())
                 timerHelper.setStopTime(null)
-            }
-            else
-            {
+            } else {
                 timerHelper.setStartTime(Date())
             }
             startTimer()
         }
     }
 
-    private fun calcRestartTime(): Date
-    {
+    private fun calcRestartTime(): Date {
         val diff = timerHelper.startTime()!!.time - timerHelper.stopTime()!!.time
         return Date(System.currentTimeMillis() + diff)
     }
@@ -236,8 +265,26 @@ class TimerActivity : AppCompatActivity() {
         val hours = (ms / (1000 * 60 * 60) % 24)
         return makeTimeString(hours, minutes, seconds)
     }
-    private fun makeTimeString(hours: Long, minutes: Long, seconds: Long): String
-    {
+
+    /// Adds Trophies to database
+    private fun SaveTrophies(ms: Long) {
+        val minutes: Long = (ms / (1000 * 60) % 60)
+        var trophies: Int = minutes.toInt() * 25
+        // Fetch current trophies asynchronously
+        FirebaseHelper.getTotalTrophies { currentTrophies ->
+            // Add earned trophies to current trophies
+            val totalTrophies = trophies + currentTrophies
+
+            // Save total trophies to Firebase
+            FirebaseHelper.saveTotalTrophies(totalTrophies) {
+                // Optionally handle completion
+            }
+        }
+
+    }
+
+    ///Formats time
+    private fun makeTimeString(hours: Long, minutes: Long, seconds: Long): String {
         return String.format("%02d:%02d:%02d", hours, minutes, seconds)
     }
     //----------------------------------------------------------------------

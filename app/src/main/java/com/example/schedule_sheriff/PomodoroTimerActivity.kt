@@ -124,7 +124,7 @@ class PomodoroTimerActivity : AppCompatActivity() {
         pauseBtn.setOnClickListener {
             if (timerRunning) {
 
-               // elapsedTime += pomodoroDuration - remainingTime
+                // elapsedTime += pomodoroDuration - remainingTime
 
                 // Cancel the timer if it's running
                 pomodoroTimer.cancel()

@@ -69,32 +69,32 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
-                <RadioButton
-                    android:id="@+id/RegTimerRadioBtn"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp"
-                    android:layout_weight="1"
-                    android:text="Regular"
-                    android:textColor="@color/black"
-                    android:textAlignment="center"
-                    android:button="@null"
-                    android:background="@drawable/bg_radio_button"
-                    />
+                    <RadioButton
+                        android:id="@+id/RegTimerRadioBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="10dp"
+                        android:layout_weight="1"
+                        android:text="Regular"
+                        android:textColor="@color/black"
+                        android:textAlignment="center"
+                        android:button="@null"
+                        android:background="@drawable/bg_radio_button"
+                        />
 
-                <RadioButton
-                    android:id="@+id/PomodoroRadioBtn"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_radio_button"
-                    android:button="@null"
-                    android:checked="true"
-                    android:text="Pomodoro"
-                    android:textAlignment="center"
-                    android:textColor="@color/white"
-                    android:layout_marginRight="10dp"
-                    />
+                    <RadioButton
+                        android:id="@+id/PomodoroRadioBtn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_radio_button"
+                        android:button="@null"
+                        android:checked="true"
+                        android:text="Pomodoro"
+                        android:textAlignment="center"
+                        android:textColor="@color/white"
+                        android:layout_marginRight="10dp"
+                        />
                 </RadioGroup>
             </LinearLayout>
 

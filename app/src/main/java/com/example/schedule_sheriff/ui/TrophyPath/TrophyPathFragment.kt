@@ -47,24 +47,24 @@ class TrophyPathFragment : Fragment() {
 
         FirebaseHelper.getTotalTrophies {totalTrophies ->
 
-                val percentage = (totalTrophies.toDouble() / 2001)
-                if(percentage > 0)
-                {
-                    trophyBarValue=
-                        (maxMargin- (maxMargin * percentage)).toInt() // Calculate top margin based on percentage of trophies
-                    //Displays the data in the view by changing the marginTop
-                    val layoutParams = TrophyBar.layoutParams as ViewGroup.MarginLayoutParams
-                    layoutParams.topMargin = trophyBarValue // Set top margin
-                    TrophyBar.layoutParams = layoutParams // Apply the layout params
-                }
-                else if (percentage.toInt() <= 0){
-                    trophyBarValue = 740
-                    //Displays the data in the view by changing the marginTop
-                    val layoutParams = TrophyBar.layoutParams as ViewGroup.MarginLayoutParams
-                    layoutParams.topMargin = trophyBarValue // Set top margin
-                    TrophyBar.layoutParams = layoutParams // Apply the layout params
-                }
+            val percentage = (totalTrophies.toDouble() / 2001)
+            if(percentage > 0)
+            {
+                trophyBarValue=
+                    (maxMargin- (maxMargin * percentage)).toInt() // Calculate top margin based on percentage of trophies
+                //Displays the data in the view by changing the marginTop
+                val layoutParams = TrophyBar.layoutParams as ViewGroup.MarginLayoutParams
+                layoutParams.topMargin = trophyBarValue // Set top margin
+                TrophyBar.layoutParams = layoutParams // Apply the layout params
             }
+            else if (percentage.toInt() <= 0){
+                trophyBarValue = 740
+                //Displays the data in the view by changing the marginTop
+                val layoutParams = TrophyBar.layoutParams as ViewGroup.MarginLayoutParams
+                layoutParams.topMargin = trophyBarValue // Set top margin
+                TrophyBar.layoutParams = layoutParams // Apply the layout params
+            }
+        }
 
     }
 
@@ -72,23 +72,23 @@ class TrophyPathFragment : Fragment() {
     fun CheckRank()
     {
         FirebaseHelper.getTotalTrophies {totalTrophies ->
-           if(totalTrophies<=500)
-           {
-               Toast.makeText(requireContext(),"You are currently an outlaw!",Toast.LENGTH_LONG).show()
-           }
+            if(totalTrophies<=500)
+            {
+                Toast.makeText(requireContext(),"You are currently an outlaw!",Toast.LENGTH_LONG).show()
+            }
             else if(totalTrophies in 501..1000)
-           {
-               Toast.makeText(requireContext(),"Congratulations you are a CITIZEN!",Toast.LENGTH_LONG).show()
-           }
+            {
+                Toast.makeText(requireContext(),"Congratulations you are a CITIZEN!",Toast.LENGTH_LONG).show()
+            }
             else if (totalTrophies in 1001..1500)
             {
                 Toast.makeText(requireContext(),"Congratulations you are a BAR KEEP!",Toast.LENGTH_LONG).show()
-           }else if (totalTrophies in 1501..2000){
-               Toast.makeText(requireContext(),"Congratulations you are a COWBOY!",Toast.LENGTH_LONG).show()
-           }
+            }else if (totalTrophies in 1501..2000){
+                Toast.makeText(requireContext(),"Congratulations you are a COWBOY!",Toast.LENGTH_LONG).show()
+            }
             else if(totalTrophies > 2001){
-               Toast.makeText(requireContext(),"You are currently an SHERIFF!",Toast.LENGTH_LONG).show()
-           }
+                Toast.makeText(requireContext(),"You are currently an SHERIFF!",Toast.LENGTH_LONG).show()
+            }
 
         }
     }
