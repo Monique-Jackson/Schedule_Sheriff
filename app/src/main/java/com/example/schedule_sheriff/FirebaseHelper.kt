@@ -606,5 +606,3 @@ object FirebaseHelper {
         }
     }
 }
-
-

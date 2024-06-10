@@ -29,7 +29,7 @@ class SettingsFragment : Fragment() {
     private var param2: String? = null
     private lateinit var binding: FragmentSettingsBinding
     private fun signOutUser() {
-         // Launch the LoginActivity
+        // Launch the LoginActivity
         val intent = Intent(requireActivity(), LoginActivity::class.java)
         // Clear any existing activities on top (optional)
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
